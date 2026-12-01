@@ -1,0 +1,806 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_________________________________ test_flake8 __________________________________
+
+    @pytest.mark.flake8
+    @pytest.mark.linter
+    def test_flake8():
+        """Check Python style."""
+        return_code, errors = main_with_errors(argv=[])
+>       assert return_code == 0, '\n'.join(errors)
+E       AssertionError: ./robotbase_waypoint/elevator_task.py:4:1: I201 Missing newline between import groups. 'import yaml' is identified as Third Party and 'import math' is identified as Stdlib.
+E         ./robotbase_waypoint/elevator_task.py:5:1: I100 Import statements are in the wrong order. 'from pathlib import Path' should be before 'import yaml' and in a different group.
+E         ./robotbase_waypoint/elevator_task.py:5:1: I201 Missing newline between import groups. 'from pathlib import Path' is identified as Stdlib and 'import yaml' is identified as Third Party.
+E         ./robotbase_waypoint/elevator_task.py:11:1: I101 Imported names are in the wrong order. Should be load_waypoints, Waypoint
+E         ./robotbase_waypoint/elevator_task.py:61:100: E501 line too long (106 > 99 characters)
+E         ./robotbase_waypoint/elevator_task.py:63:100: E501 line too long (100 > 99 characters)
+E         ./robotbase_waypoint/elevator_task.py:70:100: E501 line too long (109 > 99 characters)
+E         ./robotbase_waypoint/elevator_task.py:96:100: E501 line too long (102 > 99 characters)
+E         ./robotbase_waypoint/elevator_task.py:109:16: C408 Unnecessary dict call - rewrite as a literal.
+E         ./robotbase_waypoint/elevator_task.py:112:100: E501 line too long (106 > 99 characters)
+E         ./robotbase_waypoint/elevator_task.py:179:43: E128 continuation line under-indented for visual indent
+E         ./robotbase_waypoint/elevator_task.py:184:100: E501 line too long (115 > 99 characters)
+E         ./robotbase_waypoint/elevator_task.py:189:100: E501 line too long (152 > 99 characters)
+E         ./robotbase_waypoint/elevator_task.py:207:100: E501 line too long (102 > 99 characters)
+E         ./robotbase_waypoint/elevator_task.py:211:100: E501 line too long (100 > 99 characters)
+E         ./robotbase_waypoint/elevator_task.py:217:100: E501 line too long (108 > 99 characters)
+E         ./robotbase_waypoint/elevator_task.py:221:100: E501 line too long (109 > 99 characters)
+E         ./robotbase_waypoint/elevator_task.py:226:100: E501 line too long (108 > 99 characters)
+E         ./robotbase_waypoint/hokuyo_voice.py:5:1: I100 Import statements are in the wrong order. 'from pathlib import Path' should be before 'import subprocess'
+E         ./robotbase_waypoint/map_switch_keepout.py:33:16: C408 Unnecessary dict call - rewrite as a literal.
+E         ./robotbase_waypoint/map_switch_keepout.py:59:47: E127 continuation line over-indented for visual indent
+E         ./robotbase_waypoint/waypoint_io.py:54:100: E501 line too long (107 > 99 characters)
+E         ./test/test_elevator_task.py:8:1: I101 Imported names are in the wrong order. Should be arrival_route_with_destination, ElevatorTaskLink
+E         ./test/test_elevator_task.py:10:1: I101 Imported names are in the wrong order. Should be load_waypoints, Waypoint, write_waypoints
+E         ./test/test_elevator_task.py:53:14: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:54:25: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:54:27: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:75:8: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:76:69: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:76:76: E231 missing whitespace after ':'
+E         ./test/test_elevator_task.py:77:6: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:80:39: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:82:13: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:86:9: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:86:10: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_elevator_task.py:86:41: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:86:58: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:86:73: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:87:51: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:87:65: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:88:35: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:88:61: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:89:22: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_elevator_task.py:95:6: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:95:8: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:98:22: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:99:22: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:101:22: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:103:22: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:107:6: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:107:8: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:111:47: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:125:16: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_elevator_task.py:134:35: E128 continuation line under-indented for visual indent
+E         ./test/test_elevator_task.py:135:35: E128 continuation line under-indented for visual indent
+E         ./test/test_elevator_task.py:141:20: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_elevator_task.py:146:38: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_elevator_task.py:146:70: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:146:71: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_elevator_task.py:146:100: E501 line too long (101 > 99 characters)
+E         ./test/test_elevator_task.py:147:5: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_elevator_task.py:147:5: E128 continuation line under-indented for visual indent
+E         ./test/test_elevator_task.py:147:25: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:147:26: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_elevator_task.py:147:50: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:147:51: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_elevator_task.py:148:5: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_elevator_task.py:148:17: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_elevator_task.py:148:47: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:148:48: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_elevator_task.py:148:80: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:148:81: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_elevator_task.py:148:100: E501 line too long (101 > 99 characters)
+E         ./test/test_elevator_task.py:149:65: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:150:6: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:150:8: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:156:6: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:156:10: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:157:48: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:158:11: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:159:48: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:161:51: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:162:53: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:166:6: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:166:8: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:168:60: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:173:69: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:173:76: E231 missing whitespace after ':'
+E         ./test/test_elevator_task.py:174:6: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:174:17: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_task.py:174:17: E231 missing whitespace after ';'
+E         ./test/test_elevator_task.py:174:37: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_task.py:174:37: E231 missing whitespace after ';'
+E         ./test/test_elevator_task.py:175:40: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:176:27: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_task.py:176:27: E231 missing whitespace after ';'
+E         ./test/test_elevator_task.py:177:22: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:181:10: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:181:22: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:181:25: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:181:28: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:181:32: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:181:43: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:181:46: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:181:49: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:181:52: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:181:67: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:181:78: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:181:81: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:181:84: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:182:40: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:182:43: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:183:47: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:183:50: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:183:54: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:184:6: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:184:28: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_task.py:184:28: E231 missing whitespace after ';'
+E         ./test/test_elevator_task.py:184:51: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:185:34: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:188:33: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:188:53: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:188:93: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:188:100: E501 line too long (134 > 99 characters)
+E         ./test/test_elevator_task.py:189:52: E231 missing whitespace after ','
+E         ./test/test_elevator_task.py:190:6: E225 missing whitespace around operator
+E         ./test/test_elevator_task.py:192:35: E701 multiple statements on one line (colon)
+E         ./test/test_elevator_task.py:192:35: E231 missing whitespace after ':'
+E         ./test/test_elevator_task.py:221:13: E128 continuation line under-indented for visual indent
+E         ./test/test_elevator_task.py:240:9: E128 continuation line under-indented for visual indent
+E         ./test/test_elevator_task.py:250:43: E127 continuation line over-indented for visual indent
+E         ./test/test_elevator_wait_budget.py:1:1: I101 Imported names are in the wrong order. Should be packet, running
+E         ./test/test_elevator_wait_budget.py:22:28: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_wait_budget.py:22:70: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_wait_budget.py:25:45: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_wait_budget.py:30:34: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_wait_budget.py:31:18: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_wait_budget.py:36:34: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_wait_budget.py:37:18: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_wait_budget.py:37:38: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_wait_budget.py:44:28: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_wait_budget.py:44:64: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_wait_budget.py:46:28: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_wait_budget.py:46:54: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_wait_budget.py:48:28: E702 multiple statements on one line (semicolon)
+E         ./test/test_elevator_wait_budget.py:48:66: E702 multiple statements on one line (semicolon)
+E         ./test/test_map_switch.py:109:12: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_map_switch.py:117:51: C408 Unnecessary dict call - rewrite as a literal.
+E         ./test/test_map_switch.py:119:22: C408 Unnecessary dict call - rewrite as a literal.
+E       assert 1 == 0
+
+../../../robotbase_ws/src/robotbase_waypoint/test/test_flake8.py:12: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+./robotbase_waypoint/elevator_task.py:4:1: I201 Missing newline between import groups. 'import yaml' is identified as Third Party and 'import math' is identified as Stdlib.
+import yaml
+^
+
+./robotbase_waypoint/elevator_task.py:5:1: I100 Import statements are in the wrong order. 'from pathlib import Path' should be before 'import yaml' and in a different group.
+from pathlib import Path
+^
+
+./robotbase_waypoint/elevator_task.py:5:1: I201 Missing newline between import groups. 'from pathlib import Path' is identified as Stdlib and 'import yaml' is identified as Third Party.
+from pathlib import Path
+^
+
+./robotbase_waypoint/elevator_task.py:11:1: I101 Imported names are in the wrong order. Should be load_waypoints, Waypoint
+from .waypoint_io import Waypoint, load_waypoints
+^
+
+./robotbase_waypoint/elevator_task.py:61:100: E501 line too long (106 > 99 characters)
+        if (bool(map_file) != bool(waypoint_file)) and not (bank_file and map_file and not waypoint_file):
+                                                                                                   ^
+
+./robotbase_waypoint/elevator_task.py:63:100: E501 line too long (100 > 99 characters)
+        self.elevator_arrival_map_file = Path(map_file).expanduser().resolve() if map_file else None
+                                                                                                   ^
+
+./robotbase_waypoint/elevator_task.py:70:100: E501 line too long (109 > 99 characters)
+                if any(w.elevator or w.change_map or w.person_area for w in self.elevator_arrival_waypoints):
+                                                                                                   ^
+
+./robotbase_waypoint/elevator_task.py:96:100: E501 line too long (102 > 99 characters)
+        self.elevator_cancel_publisher = self.create_publisher(String, '/elevator_manual_command', 10)
+                                                                                                   ^
+
+./robotbase_waypoint/elevator_task.py:109:16: C408 Unnecessary dict call - rewrite as a literal.
+        task = dict(stage='waiting_service', began=monotonic(), id=None, future=None,
+               ^
+
+./robotbase_waypoint/elevator_task.py:112:100: E501 line too long (106 > 99 characters)
+            self.get_logger().info(f'[WP:{self.waypoints[self.index].number}] waiting for elevator cycle')
+                                                                                                   ^
+
+./robotbase_waypoint/elevator_task.py:179:43: E128 continuation line under-indented for visual indent
+                                          'WAIT_SKIP_CLOSE', 'WAIT_SKIP_OPEN')
+                                          ^
+
+./robotbase_waypoint/elevator_task.py:184:100: E501 line too long (115 > 99 characters)
+            task['preboard_wait_total'] = task.get('preboard_wait_total', 0.) + now-task.pop('preboard_wait_since')
+                                                                                                   ^
+
+./robotbase_waypoint/elevator_task.py:189:100: E501 line too long (152 > 99 characters)
+                if selected not in self.elevator_bank_arrivals or (self.elevator_bank_selected is not None and selected != self.elevator_bank_selected):
+                                                                                                   ^
+
+./robotbase_waypoint/elevator_task.py:207:100: E501 line too long (102 > 99 characters)
+                    route_name = bank.get('arrival_waypoint_file') if isinstance(bank, dict) else None
+                                                                                                   ^
+
+./robotbase_waypoint/elevator_task.py:211:100: E501 line too long (100 > 99 characters)
+                        self._elevator_fault('Bank arrival route does not match the selected cabin')
+                                                                                                   ^
+
+./robotbase_waypoint/elevator_task.py:217:100: E501 line too long (108 > 99 characters)
+                            or Path(state['exit_map_yaml_path']).resolve() != self.elevator_arrival_map_file
+                                                                                                   ^
+
+./robotbase_waypoint/elevator_task.py:221:100: E501 line too long (109 > 99 characters)
+                        self._elevator_fault('Arrival map or safety state does not match the selected route')
+                                                                                                   ^
+
+./robotbase_waypoint/elevator_task.py:226:100: E501 line too long (108 > 99 characters)
+                    self.get_logger().info('Elevator exit completed on a new map; departure route finished')
+                                                                                                   ^
+
+./robotbase_waypoint/hokuyo_voice.py:5:1: I100 Import statements are in the wrong order. 'from pathlib import Path' should be before 'import subprocess'
+from pathlib import Path
+^
+
+./robotbase_waypoint/map_switch_keepout.py:33:16: C408 Unnecessary dict call - rewrite as a literal.
+    geometry = dict(resolution=meta['resolution'], origin=meta['origin'], size=size)
+               ^
+
+./robotbase_waypoint/map_switch_keepout.py:59:47: E127 continuation line over-indented for visual indent
+                                              info.origin.orientation.w),
+                                              ^
+
+./robotbase_waypoint/waypoint_io.py:54:100: E501 line too long (107 > 99 characters)
+        raise ValueError(f'waypoints[{index}]: elevator cannot be combined with change_map or person_area')
+                                                                                                   ^
+
+./test/test_elevator_task.py:8:1: I101 Imported names are in the wrong order. Should be arrival_route_with_destination, ElevatorTaskLink
+from robotbase_waypoint.elevator_task import ElevatorTaskLink, arrival_route_with_destination
+^
+
+./test/test_elevator_task.py:10:1: I101 Imported names are in the wrong order. Should be load_waypoints, Waypoint, write_waypoints
+from robotbase_waypoint.waypoint_io import Waypoint, load_waypoints, write_waypoints
+^
+
+./test/test_elevator_task.py:53:14: E231 missing whitespace after ','
+        for k,v in changes.items():
+             ^
+
+./test/test_elevator_task.py:54:25: E231 missing whitespace after ','
+            setattr(self,k,v)
+                        ^
+
+./test/test_elevator_task.py:54:27: E231 missing whitespace after ','
+            setattr(self,k,v)
+                          ^
+
+./test/test_elevator_task.py:75:8: E225 missing whitespace around operator
+    now=[100.]
+       ^
+
+./test/test_elevator_task.py:76:69: E231 missing whitespace after ','
+    monkeypatch.setattr('robotbase_waypoint.elevator_task.monotonic',lambda:now[0])
+                                                                    ^
+
+./test/test_elevator_task.py:76:76: E231 missing whitespace after ':'
+    monkeypatch.setattr('robotbase_waypoint.elevator_task.monotonic',lambda:now[0])
+                                                                           ^
+
+./test/test_elevator_task.py:77:6: E225 missing whitespace around operator
+    f=Follower()
+     ^
+
+./test/test_elevator_task.py:80:39: E231 missing whitespace after ','
+    f.reply.set_result(NS(success=True,message='new-id'))
+                                      ^
+
+./test/test_elevator_task.py:82:13: E231 missing whitespace after ','
+    return f,now
+            ^
+
+./test/test_elevator_task.py:86:9: E225 missing whitespace around operator
+    data=dict(waypoint_cycle_id='new-id',state_sequence=1,stamp_ros=100.,session_id='session',
+        ^
+
+./test/test_elevator_task.py:86:10: C408 Unnecessary dict call - rewrite as a literal.
+    data=dict(waypoint_cycle_id='new-id',state_sequence=1,stamp_ros=100.,session_id='session',
+         ^
+
+./test/test_elevator_task.py:86:41: E231 missing whitespace after ','
+    data=dict(waypoint_cycle_id='new-id',state_sequence=1,stamp_ros=100.,session_id='session',
+                                        ^
+
+./test/test_elevator_task.py:86:58: E231 missing whitespace after ','
+    data=dict(waypoint_cycle_id='new-id',state_sequence=1,stamp_ros=100.,session_id='session',
+                                                         ^
+
+./test/test_elevator_task.py:86:73: E231 missing whitespace after ','
+    data=dict(waypoint_cycle_id='new-id',state_sequence=1,stamp_ros=100.,session_id='session',
+                                                                        ^
+
+./test/test_elevator_task.py:87:51: E231 missing whitespace after ','
+              waypoint_cycle_result='GOAL_REACHED',finished=True,phase='FINISHED',
+                                                  ^
+
+./test/test_elevator_task.py:87:65: E231 missing whitespace after ','
+              waypoint_cycle_result='GOAL_REACHED',finished=True,phase='FINISHED',
+                                                                ^
+
+./test/test_elevator_task.py:88:35: E231 missing whitespace after ','
+              nav_unresolved=False,normal_profile_ready=True,shutdown_requested=False,
+                                  ^
+
+./test/test_elevator_task.py:88:61: E231 missing whitespace after ','
+              nav_unresolved=False,normal_profile_ready=True,shutdown_requested=False,
+                                                            ^
+
+./test/test_elevator_task.py:89:22: C408 Unnecessary dict call - rewrite as a literal.
+              safety=dict(doorway_region='OUTSIDE'))
+                     ^
+
+./test/test_elevator_task.py:95:6: E231 missing whitespace after ','
+    f,_=running(monkeypatch)
+     ^
+
+./test/test_elevator_task.py:95:8: E225 missing whitespace around operator
+    f,_=running(monkeypatch)
+       ^
+
+./test/test_elevator_task.py:98:22: E225 missing whitespace around operator
+    assert f.requests==['request']
+                     ^
+
+./test/test_elevator_task.py:99:22: E225 missing whitespace around operator
+    assert f.messages==[False] and not f.advances
+                     ^
+
+./test/test_elevator_task.py:101:22: E225 missing whitespace around operator
+    assert f.advances==['next']
+                     ^
+
+./test/test_elevator_task.py:103:22: E225 missing whitespace around operator
+    assert f.advances==['next']
+                     ^
+
+./test/test_elevator_task.py:107:6: E231 missing whitespace after ','
+    f,_=running(monkeypatch)
+     ^
+
+./test/test_elevator_task.py:107:8: E225 missing whitespace around operator
+    f,_=running(monkeypatch)
+       ^
+
+./test/test_elevator_task.py:111:47: E231 missing whitespace after ','
+    f._elevator_state(packet(map_switched=True,state_sequence=2))
+                                              ^
+
+./test/test_elevator_task.py:125:16: C408 Unnecessary dict call - rewrite as a literal.
+        safety=dict(doorway_region='OUTSIDE', stop_latched=False,
+               ^
+
+./test/test_elevator_task.py:134:35: E128 continuation line under-indented for visual indent
+                                  ('/tmp/1121.yaml', True, False),
+                                  ^
+
+./test/test_elevator_task.py:135:35: E128 continuation line under-indented for visual indent
+                                  ('/tmp/1121.yaml', False, True)):
+                                  ^
+
+./test/test_elevator_task.py:141:20: C408 Unnecessary dict call - rewrite as a literal.
+            safety=dict(doorway_region='OUTSIDE', stop_latched=locked,
+                   ^
+
+./test/test_elevator_task.py:146:38: C408 Unnecessary dict call - rewrite as a literal.
+@pytest.mark.parametrize('changes', [dict(waypoint_cycle_id='old-id'),dict(waypoint_cycle_result=''),
+                                     ^
+
+./test/test_elevator_task.py:146:70: E231 missing whitespace after ','
+@pytest.mark.parametrize('changes', [dict(waypoint_cycle_id='old-id'),dict(waypoint_cycle_result=''),
+                                                                     ^
+
+./test/test_elevator_task.py:146:71: C408 Unnecessary dict call - rewrite as a literal.
+@pytest.mark.parametrize('changes', [dict(waypoint_cycle_id='old-id'),dict(waypoint_cycle_result=''),
+                                                                      ^
+
+./test/test_elevator_task.py:146:100: E501 line too long (101 > 99 characters)
+@pytest.mark.parametrize('changes', [dict(waypoint_cycle_id='old-id'),dict(waypoint_cycle_result=''),
+                                                                                                   ^
+
+./test/test_elevator_task.py:147:5: C408 Unnecessary dict call - rewrite as a literal.
+    dict(finished=False),dict(phase='WAIT_CLOSE'),dict(nav_unresolved=True),
+    ^
+
+./test/test_elevator_task.py:147:5: E128 continuation line under-indented for visual indent
+    dict(finished=False),dict(phase='WAIT_CLOSE'),dict(nav_unresolved=True),
+    ^
+
+./test/test_elevator_task.py:147:25: E231 missing whitespace after ','
+    dict(finished=False),dict(phase='WAIT_CLOSE'),dict(nav_unresolved=True),
+                        ^
+
+./test/test_elevator_task.py:147:26: C408 Unnecessary dict call - rewrite as a literal.
+    dict(finished=False),dict(phase='WAIT_CLOSE'),dict(nav_unresolved=True),
+                         ^
+
+./test/test_elevator_task.py:147:50: E231 missing whitespace after ','
+    dict(finished=False),dict(phase='WAIT_CLOSE'),dict(nav_unresolved=True),
+                                                 ^
+
+./test/test_elevator_task.py:147:51: C408 Unnecessary dict call - rewrite as a literal.
+    dict(finished=False),dict(phase='WAIT_CLOSE'),dict(nav_unresolved=True),
+                                                  ^
+
+./test/test_elevator_task.py:148:5: C408 Unnecessary dict call - rewrite as a literal.
+    dict(safety=dict(doorway_region='INSIDE')),dict(normal_profile_ready=False),dict(stamp_ros=80.)])
+    ^
+
+./test/test_elevator_task.py:148:17: C408 Unnecessary dict call - rewrite as a literal.
+    dict(safety=dict(doorway_region='INSIDE')),dict(normal_profile_ready=False),dict(stamp_ros=80.)])
+                ^
+
+./test/test_elevator_task.py:148:47: E231 missing whitespace after ','
+    dict(safety=dict(doorway_region='INSIDE')),dict(normal_profile_ready=False),dict(stamp_ros=80.)])
+                                              ^
+
+./test/test_elevator_task.py:148:48: C408 Unnecessary dict call - rewrite as a literal.
+    dict(safety=dict(doorway_region='INSIDE')),dict(normal_profile_ready=False),dict(stamp_ros=80.)])
+                                               ^
+
+./test/test_elevator_task.py:148:80: E231 missing whitespace after ','
+    dict(safety=dict(doorway_region='INSIDE')),dict(normal_profile_ready=False),dict(stamp_ros=80.)])
+                                                                               ^
+
+./test/test_elevator_task.py:148:81: C408 Unnecessary dict call - rewrite as a literal.
+    dict(safety=dict(doorway_region='INSIDE')),dict(normal_profile_ready=False),dict(stamp_ros=80.)])
+                                                                                ^
+
+./test/test_elevator_task.py:148:100: E501 line too long (101 > 99 characters)
+    dict(safety=dict(doorway_region='INSIDE')),dict(normal_profile_ready=False),dict(stamp_ros=80.)])
+                                                                                                   ^
+
+./test/test_elevator_task.py:149:65: E231 missing whitespace after ','
+def test_incomplete_or_old_completion_never_advances(monkeypatch,changes):
+                                                                ^
+
+./test/test_elevator_task.py:150:6: E231 missing whitespace after ','
+    f,_=running(monkeypatch)
+     ^
+
+./test/test_elevator_task.py:150:8: E225 missing whitespace around operator
+    f,_=running(monkeypatch)
+       ^
+
+./test/test_elevator_task.py:156:6: E231 missing whitespace after ','
+    f,now=running(monkeypatch)
+     ^
+
+./test/test_elevator_task.py:156:10: E225 missing whitespace around operator
+    f,now=running(monkeypatch)
+         ^
+
+./test/test_elevator_task.py:157:48: E231 missing whitespace after ','
+    f._elevator_state(packet(phase='WAIT_CLOSE',finished=False))
+                                               ^
+
+./test/test_elevator_task.py:158:11: E225 missing whitespace around operator
+    now[0]=105.
+          ^
+
+./test/test_elevator_task.py:159:48: E231 missing whitespace after ','
+    f._elevator_state(packet(phase='WAIT_CLOSE',finished=False))
+                                               ^
+
+./test/test_elevator_task.py:161:51: E225 missing whitespace around operator
+    assert f.finished and f.elevator_task['stage']=='fault' and not f.advances
+                                                  ^
+
+./test/test_elevator_task.py:162:53: E225 missing whitespace around operator
+    assert True not in f.messages and f.messages[-1]=='stop'
+                                                    ^
+
+./test/test_elevator_task.py:166:6: E231 missing whitespace after ','
+    f,_=running(monkeypatch)
+     ^
+
+./test/test_elevator_task.py:166:8: E225 missing whitespace around operator
+    f,_=running(monkeypatch)
+       ^
+
+./test/test_elevator_task.py:168:60: E225 missing whitespace around operator
+    assert f.finished and not f.advances and f.messages[-1]=='stop'
+                                                           ^
+
+./test/test_elevator_task.py:173:69: E231 missing whitespace after ','
+    monkeypatch.setattr('robotbase_waypoint.elevator_task.monotonic',lambda:100.)
+                                                                    ^
+
+./test/test_elevator_task.py:173:76: E231 missing whitespace after ':'
+    monkeypatch.setattr('robotbase_waypoint.elevator_task.monotonic',lambda:100.)
+                                                                           ^
+
+./test/test_elevator_task.py:174:6: E225 missing whitespace around operator
+    f=Follower();f._start_elevator();f._continue_elevator()
+     ^
+
+./test/test_elevator_task.py:174:17: E702 multiple statements on one line (semicolon)
+    f=Follower();f._start_elevator();f._continue_elevator()
+                ^
+
+./test/test_elevator_task.py:174:17: E231 missing whitespace after ';'
+    f=Follower();f._start_elevator();f._continue_elevator()
+                ^
+
+./test/test_elevator_task.py:174:37: E702 multiple statements on one line (semicolon)
+    f=Follower();f._start_elevator();f._continue_elevator()
+                                    ^
+
+./test/test_elevator_task.py:174:37: E231 missing whitespace after ';'
+    f=Follower();f._start_elevator();f._continue_elevator()
+                                    ^
+
+./test/test_elevator_task.py:175:40: E231 missing whitespace after ','
+    f.reply.set_result(NS(success=False,message='busy'))
+                                       ^
+
+./test/test_elevator_task.py:176:27: E702 multiple statements on one line (semicolon)
+    f._continue_elevator();f._continue_elevator()
+                          ^
+
+./test/test_elevator_task.py:176:27: E231 missing whitespace after ';'
+    f._continue_elevator();f._continue_elevator()
+                          ^
+
+./test/test_elevator_task.py:177:22: E225 missing whitespace around operator
+    assert f.requests==['request'] and not f.advances and f.finished
+                     ^
+
+./test/test_elevator_task.py:181:10: E225 missing whitespace around operator
+    route=[Waypoint(1,0.,0.,0.),Waypoint(2,1.,0.,0.,elevator=True),Waypoint(3,2.,0.,0.)]
+         ^
+
+./test/test_elevator_task.py:181:22: E231 missing whitespace after ','
+    route=[Waypoint(1,0.,0.,0.),Waypoint(2,1.,0.,0.,elevator=True),Waypoint(3,2.,0.,0.)]
+                     ^
+
+./test/test_elevator_task.py:181:25: E231 missing whitespace after ','
+    route=[Waypoint(1,0.,0.,0.),Waypoint(2,1.,0.,0.,elevator=True),Waypoint(3,2.,0.,0.)]
+                        ^
+
+./test/test_elevator_task.py:181:28: E231 missing whitespace after ','
+    route=[Waypoint(1,0.,0.,0.),Waypoint(2,1.,0.,0.,elevator=True),Waypoint(3,2.,0.,0.)]
+                           ^
+
+./test/test_elevator_task.py:181:32: E231 missing whitespace after ','
+    route=[Waypoint(1,0.,0.,0.),Waypoint(2,1.,0.,0.,elevator=True),Waypoint(3,2.,0.,0.)]
+                               ^
+
+./test/test_elevator_task.py:181:43: E231 missing whitespace after ','
+    route=[Waypoint(1,0.,0.,0.),Waypoint(2,1.,0.,0.,elevator=True),Waypoint(3,2.,0.,0.)]
+                                          ^
+
+./test/test_elevator_task.py:181:46: E231 missing whitespace after ','
+    route=[Waypoint(1,0.,0.,0.),Waypoint(2,1.,0.,0.,elevator=True),Waypoint(3,2.,0.,0.)]
+                                             ^
+
+./test/test_elevator_task.py:181:49: E231 missing whitespace after ','
+    route=[Waypoint(1,0.,0.,0.),Waypoint(2,1.,0.,0.,elevator=True),Waypoint(3,2.,0.,0.)]
+                                                ^
+
+./test/test_elevator_task.py:181:52: E231 missing whitespace after ','
+    route=[Waypoint(1,0.,0.,0.),Waypoint(2,1.,0.,0.,elevator=True),Waypoint(3,2.,0.,0.)]
+                                                   ^
+
+./test/test_elevator_task.py:181:67: E231 missing whitespace after ','
+    route=[Waypoint(1,0.,0.,0.),Waypoint(2,1.,0.,0.,elevator=True),Waypoint(3,2.,0.,0.)]
+                                                                  ^
+
+./test/test_elevator_task.py:181:78: E231 missing whitespace after ','
+    route=[Waypoint(1,0.,0.,0.),Waypoint(2,1.,0.,0.,elevator=True),Waypoint(3,2.,0.,0.)]
+                                                                             ^
+
+./test/test_elevator_task.py:181:81: E231 missing whitespace after ','
+    route=[Waypoint(1,0.,0.,0.),Waypoint(2,1.,0.,0.,elevator=True),Waypoint(3,2.,0.,0.)]
+                                                                                ^
+
+./test/test_elevator_task.py:181:84: E231 missing whitespace after ','
+    route=[Waypoint(1,0.,0.,0.),Waypoint(2,1.,0.,0.,elevator=True),Waypoint(3,2.,0.,0.)]
+                                                                                   ^
+
+./test/test_elevator_task.py:182:40: E231 missing whitespace after ','
+    assert navigation_segment_end(route,0)==1
+                                       ^
+
+./test/test_elevator_task.py:182:43: E225 missing whitespace around operator
+    assert navigation_segment_end(route,0)==1
+                                          ^
+
+./test/test_elevator_task.py:183:47: E231 missing whitespace after ','
+    assert waypoint_arrival_threshold(route[1],1.,.2)==.2
+                                              ^
+
+./test/test_elevator_task.py:183:50: E231 missing whitespace after ','
+    assert waypoint_arrival_threshold(route[1],1.,.2)==.2
+                                                 ^
+
+./test/test_elevator_task.py:183:54: E225 missing whitespace around operator
+    assert waypoint_arrival_threshold(route[1],1.,.2)==.2
+                                                     ^
+
+./test/test_elevator_task.py:184:6: E225 missing whitespace around operator
+    p=tmp_path/'route.yaml';write_waypoints(str(p),route)
+     ^
+
+./test/test_elevator_task.py:184:28: E702 multiple statements on one line (semicolon)
+    p=tmp_path/'route.yaml';write_waypoints(str(p),route)
+                           ^
+
+./test/test_elevator_task.py:184:28: E231 missing whitespace after ';'
+    p=tmp_path/'route.yaml';write_waypoints(str(p),route)
+                           ^
+
+./test/test_elevator_task.py:184:51: E231 missing whitespace after ','
+    p=tmp_path/'route.yaml';write_waypoints(str(p),route)
+                                                  ^
+
+./test/test_elevator_task.py:185:34: E225 missing whitespace around operator
+    assert load_waypoints(str(p))==route
+                                 ^
+
+./test/test_elevator_task.py:188:33: E231 missing whitespace after ','
+@pytest.mark.parametrize('extra',['elevator: "true"','elevator: true\n    person_area: true','elevator: true\n    change_map: other'])
+                                ^
+
+./test/test_elevator_task.py:188:53: E231 missing whitespace after ','
+@pytest.mark.parametrize('extra',['elevator: "true"','elevator: true\n    person_area: true','elevator: true\n    change_map: other'])
+                                                    ^
+
+./test/test_elevator_task.py:188:93: E231 missing whitespace after ','
+@pytest.mark.parametrize('extra',['elevator: "true"','elevator: true\n    person_area: true','elevator: true\n    change_map: other'])
+                                                                                            ^
+
+./test/test_elevator_task.py:188:100: E501 line too long (134 > 99 characters)
+@pytest.mark.parametrize('extra',['elevator: "true"','elevator: true\n    person_area: true','elevator: true\n    change_map: other'])
+                                                                                                   ^
+
+./test/test_elevator_task.py:189:52: E231 missing whitespace after ','
+def test_invalid_task_combination_rejected(tmp_path,extra):
+                                                   ^
+
+./test/test_elevator_task.py:190:6: E225 missing whitespace around operator
+    p=tmp_path/'bad.yaml'
+     ^
+
+./test/test_elevator_task.py:192:35: E701 multiple statements on one line (colon)
+    with pytest.raises(ValueError):load_waypoints(str(p))
+                                  ^
+
+./test/test_elevator_task.py:192:35: E231 missing whitespace after ':'
+    with pytest.raises(ValueError):load_waypoints(str(p))
+                                  ^
+
+./test/test_elevator_task.py:221:13: E128 continuation line under-indented for visual indent
+            bank={'selected_id': 2, 'arrival_waypoint_file': route_file},
+            ^
+
+./test/test_elevator_task.py:240:9: E128 continuation line under-indented for visual indent
+        bank={'selected_id': 2, 'arrival_waypoint_file': '/tmp/cabin_2.yaml'},
+        ^
+
+./test/test_elevator_task.py:250:43: E127 continuation line over-indented for visual indent
+                                          (True, 1., 0.), (1., float('inf'), 0.)])
+                                          ^
+
+./test/test_elevator_wait_budget.py:1:1: I101 Imported names are in the wrong order. Should be packet, running
+from test_elevator_task import running, packet
+^
+
+./test/test_elevator_wait_budget.py:22:28: E702 multiple statements on one line (semicolon)
+        now[0] = 100. + seq; publish_wait(f, seq+1, 'WAIT_SKIP_OPEN'); f._continue_elevator()
+                           ^
+
+./test/test_elevator_wait_budget.py:22:70: E702 multiple statements on one line (semicolon)
+        now[0] = 100. + seq; publish_wait(f, seq+1, 'WAIT_SKIP_OPEN'); f._continue_elevator()
+                                                                     ^
+
+./test/test_elevator_wait_budget.py:25:45: E702 multiple statements on one line (semicolon)
+        publish_wait(f, 601+seq, 'ENTERING'); f._continue_elevator()
+                                            ^
+
+./test/test_elevator_wait_budget.py:30:34: E702 multiple statements on one line (semicolon)
+    f, now = running(monkeypatch); publish_wait(f, 1)
+                                 ^
+
+./test/test_elevator_wait_budget.py:31:18: E702 multiple statements on one line (semicolon)
+    now[0] += 4.1; f._continue_elevator()
+                 ^
+
+./test/test_elevator_wait_budget.py:36:34: E702 multiple statements on one line (semicolon)
+    f, now = running(monkeypatch); publish_wait(f, 1)
+                                 ^
+
+./test/test_elevator_wait_budget.py:37:18: E702 multiple statements on one line (semicolon)
+    now[0] += 4.1; publish_wait(f, 1); f._continue_elevator()
+                 ^
+
+./test/test_elevator_wait_budget.py:37:38: E702 multiple statements on one line (semicolon)
+    now[0] += 4.1; publish_wait(f, 1); f._continue_elevator()
+                                     ^
+
+./test/test_elevator_wait_budget.py:44:28: E702 multiple statements on one line (semicolon)
+        now[0] = 100. + seq; publish_wait(f, seq+1, 'ENTERING'); f._continue_elevator()
+                           ^
+
+./test/test_elevator_wait_budget.py:44:64: E702 multiple statements on one line (semicolon)
+        now[0] = 100. + seq; publish_wait(f, seq+1, 'ENTERING'); f._continue_elevator()
+                                                               ^
+
+./test/test_elevator_wait_budget.py:46:28: E702 multiple statements on one line (semicolon)
+        now[0] = 250. + seq; publish_wait(f, seq+152); f._continue_elevator()
+                           ^
+
+./test/test_elevator_wait_budget.py:46:54: E702 multiple statements on one line (semicolon)
+        now[0] = 250. + seq; publish_wait(f, seq+152); f._continue_elevator()
+                                                     ^
+
+./test/test_elevator_wait_budget.py:48:28: E702 multiple statements on one line (semicolon)
+        now[0] = 850. + seq; publish_wait(f, seq+753, 'ENTERING'); f._continue_elevator()
+                           ^
+
+./test/test_elevator_wait_budget.py:48:66: E702 multiple statements on one line (semicolon)
+        now[0] = 850. + seq; publish_wait(f, seq+753, 'ENTERING'); f._continue_elevator()
+                                                                 ^
+
+./test/test_map_switch.py:109:12: C408 Unnecessary dict call - rewrite as a literal.
+    meta = dict(image='next.pgm', mode='trinary', resolution=0.05,
+           ^
+
+./test/test_map_switch.py:117:51: C408 Unnecessary dict call - rewrite as a literal.
+    (out / 'settings.json').write_text(json.dumps(dict(
+                                                  ^
+
+./test/test_map_switch.py:119:22: C408 Unnecessary dict call - rewrite as a literal.
+        map_metadata=dict(resolution=0.05, origin=[-1.0, -2.0, 0.0],
+                     ^
+
+18    C408 Unnecessary dict call - rewrite as a literal.
+2     E127 continuation line over-indented for visual indent
+6     E128 continuation line under-indented for visual indent
+24    E225 missing whitespace around operator
+56    E231 missing whitespace after ','
+16    E501 line too long (106 > 99 characters)
+1     E701 multiple statements on one line (colon)
+18    E702 multiple statements on one line (semicolon)
+2     I100 Import statements are in the wrong order. 'from pathlib import Path' should be before 'import yaml' and in a different group.
+4     I101 Imported names are in the wrong order. Should be load_waypoints, Waypoint
+2     I201 Missing newline between import groups. 'import yaml' is identified as Third Party and 'import math' is identified as Stdlib.
+
+22 files checked
+149 errors
+
+'C'-type errors: 18
+'E'-type errors: 123
+'I'-type errors: 8
+
+Checked files:
+
+* ./setup.py
+* ./robotbase_waypoint/waypoint_visualize.py
+* ./robotbase_waypoint/elevator_task.py
+* ./robotbase_waypoint/waypoint_io.py
+* ./robotbase_waypoint/hokuyo_voice.py
+* ./robotbase_waypoint/waypoint_record.py
+* ./robotbase_waypoint/map_switch_keepout.py
+* ./robotbase_waypoint/navigation_guard.py
+* ./robotbase_waypoint/__init__.py
+* ./robotbase_waypoint/waypoint_follow.py
+* ./test/test_pep257.py
+* ./test/test_waypoint_record.py
+* ./test/test_waypoint_io.py
+* ./test/test_map_switch.py
+* ./test/test_navigation_guard.py
+* ./test/test_elevator_wait_budget.py
+* ./test/test_waypoint_follow.py
+* ./test/test_elevator_task.py
+* ./test/test_waypoint_visualize.py
+* ./test/test_flake8.py
+* ./test/test_hokuyo_intervals.py
+* ./test/test_through_poses.py
+=========================== short test summary info ============================
+FAILED test/test_flake8.py::test_flake8 - AssertionError: ./robotbase_waypoin...
+1 failed, 1 passed in 1.05s

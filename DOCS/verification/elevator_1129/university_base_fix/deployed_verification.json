@@ -1,0 +1,51 @@
+{
+  "deployed_hashes": {
+    "config/profiles/nakanoshima/entry.local.yaml": true,
+    "config/profiles/nakanoshima/imu.local.yaml": true,
+    "config/profiles/nakanoshima/README.md": true,
+    "tests/test_profiles.py": true,
+    "src/elevator_space_navigation/test/test_exit_map_switch.py": true,
+    "src/elevator_space_navigation/test/test_nakanoshima_auto_exit.py": true,
+    "src/elevator_space_navigation/test/test_arrival_geometry.py": true
+  },
+  "unchanged_reference_and_geometry": {
+    "config/entry.local.yaml": true,
+    "config/imu.local.yaml": true,
+    "config/site.yaml": true,
+    "config/profiles/nakanoshima/site.yaml": true,
+    "config/profiles/nakanoshima/arrival.local.yaml": true
+  },
+  "behavior": {
+    "switch_map_before_exit": {
+      "university": false,
+      "nakanoshima": false
+    },
+    "switch_map_after_exit": {
+      "university": true,
+      "nakanoshima": true
+    },
+    "lift_auto_exit_after_stop_open": {
+      "university": true,
+      "nakanoshima": true
+    },
+    "exit_keep_inward_heading": {
+      "university": true,
+      "nakanoshima": true
+    },
+    "main_loop_period_sec": {
+      "university": 0.5,
+      "nakanoshima": 0.5
+    },
+    "entry_prefer_forward_cost_weight": {
+      "university": 5.0,
+      "nakanoshima": 5.0
+    },
+    "lift_allow_closed_continuation": {
+      "university": false,
+      "nakanoshima": false
+    }
+  },
+  "exit_map": "/home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/maps/atc6.yaml",
+  "departure_map": "/home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/maps/atc4.yaml",
+  "no_ros_commands": true
+}

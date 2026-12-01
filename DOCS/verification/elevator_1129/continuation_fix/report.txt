@@ -1,0 +1,87 @@
+2026-11-29 開扉前の再昇降で停止する問題の修正
+
+結果
+
+kuwa_ws2の実行ソースとnakanoshimaプロファイルに修正を反映した。
+退出未承認・開扉未確認の状態で、閉扉、入力健全性、車体停止、
+車体全体のかご内位置を確認できる場合は、再昇降を次の行程として監視する。
+1129ele_2の13:47:26.199の入力でLIFT_MOVED_AFTER_STOPになる問題を
+記録入力によるオフライン比較で解消した。実機走行による検証は未実施。
+
+変更内容
+
+・lift_allow_closed_continuationを追加。既定false、nakanoshimaのみtrue。
+・適用はWAIT_DESTINATION、未承認、停止後の開扉未確認の場合に限定。
+・停止後に受信した新鮮なconfirmed CLOSED、新しいACCELERATING推定、
+  scan/poseの健全性、車体停止、INSIDE、未解決Nav2ゴールなし、
+  経路確認なし、他者のactive goalなし、地図切替未開始を要求する。
+・条件成立時は旧arrival_idを破棄し、leg_idを増やしてWAIT_LIFT_STOPへ。
+  再び加速→減速→停止継続を確認してから、新しい到着候補を作る。
+  元の180秒上限は延長しない。lift_closed_continuationイベントを記録する。
+・古い到着候補の確認、退出承認後の再移動、開扉を既に確認した後の再移動、
+  不明・古いドア入力、車体移動、ドア通過中、未解決ゴール、IMU異常は
+  継続の例外に入らない。手動STOP・既存の安全停止を解除しない。
+・自動退出OFF、目的階の人による確認、manualの退出許可を維持した。
+
+検証
+
+・作業コピーのエレベーター制御・IMU監視パッケージ：563件成功。
+  配布にないanalysis/thesis_comparisonへ依存する研究用3モジュールは除外。
+  これらを含めると既存のモジュール単位skipと収集プラグインの組合せで
+  全体の収集が止まるため、上記件数はそれらを除いた実行の結果。
+・追加試験は上下の再昇降、古い到着確認の拒否、閉扉の欠測・古さ・未来時刻、
+  承認済み・開扉済み・Nav2未解決・車体移動・かご通過中の拒否、
+  IMU異常、手動停止、再減速を伴わない停止拒否、元の時間上限を含む。
+・反映先の昇降テスト90件成功。反映先のconfigure.py check成功。
+・反映先の5ファイルは作業コピーの検証済みSHA256と一致。
+  Python構文、kuwa_ws2のgit diff --check成功。
+
+1129ele_2のオフライン比較
+
+・実行ソースのLiftCycleLink.lift_imu_callback / lift_tick、独立DoorNodeの
+  記録を受けるdoor_state_callback、InputHealth、車体寸法とAMCL姿勢による
+  doorway_region、odomによる車体停止確認を使用した。
+・bagの/scan3、/amcl_pose、/odom、/elevator_door_state、
+  /elevator_imu_monitor/stateを受信順に入力した。
+  開始は原記録のWAIT_CLOSE遷移。0.1秒ドア配信時刻をtimer刻みとして代用。
+・修正前は13:47:26.199の下降開始入力でLIFT_MOVED_AFTER_STOPを再現。
+・修正後は同時刻にMOTION_RESUMED_BEFORE_OPEN、leg_id=2、
+  WAIT_LIFT_STOPへ進んだ。
+・元の手動STOPも含めた比較では、13:47:26.722にOPERATOR_STOPで停止。
+  操作を無視して成功したという結果にはしていない。
+・後続センサー入力を調べる別の診断比較だけ、明示的に元の手動STOPを除外。
+  その場合は13:47:38.198に次の停止継続を確認してWAIT_DESTINATION、
+  13:47:39.251に停止後の開扉を確認した。confirmed=falseのままなので、
+  人による目的階確認を待つ。退出許可や退出ゴールは生成していない。
+・反映先の実行ソースでも同じ比較結果を確認した。
+・この比較は実機・Nav2/AMCLを動かした再現や全行程の成功を示さない。
+  扉・階数の真値を与える映像や接点はなく、記録された推定・分類への比較。
+  ROS context、DDS、bag再生、速度・アクション送信は使っていない。
+
+反映先（~/kuwa_ws2配下）
+
+src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py
+src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py
+src/elevator_space_navigation/test/test_lift_cycle.py
+tools/configure.py
+config/profiles/nakanoshima/entry.local.yaml
+
+反映と次回確認
+
+・書き込み許可範囲外のkuwa_ws2への反映は権限付きで実施。
+  変更前ハッシュを確認し、対象5ファイルだけを反映した。
+・既存installはsrcを参照する構成。Python変更のため再ビルドは不要。
+  起動中プロセスは再起動していないため、制御を停止して起動し直してから使う。
+・次回は操作GUIでnakanoshimaを選び、新しい実行manifestの
+  lift_allow_closed_continuation=trueを確認する。
+  目的階確認待ちまで進んだら、現地で目的階を確認して③、地図・位置・
+  退出目標の確認後に④を行う現在の運用条件が引き続き必要。
+
+成果物
+
+before/、baseline_sha256.json：反映前の対象ファイルとハッシュ。
+workspace/、after_sha256.json：検証に使用した作業コピーと対象ハッシュ。
+closed_continuation.patch：今回だけの変更差分。
+package_tests.log、deployed_tests.log：検証ログ。
+replay.py、replay_result.json、deployed_replay.json：記録入力の比較。
+deploy.py、deployment.json：反映処理と結果。

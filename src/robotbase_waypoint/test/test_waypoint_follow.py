@@ -173,6 +173,21 @@ def test_timer_switches_normal_intermediate_waypoint_continuously():
     assert calls == ['advance']
 
 
+def test_cached_nearby_transform_cannot_consume_waypoint_during_tf_gap():
+    """A valid cached pose near the target is insufficient when TF stops updating."""
+    follower = make_timer_follower([
+        make_waypoint(number=74, x=0.5, threshold=0.6),
+        make_waypoint(number=75, x=2.0),
+    ])
+    follower.tf_edges = {}
+    follower._sample_tf_health = lambda: (False, 'map->odom stale')
+    calls = []
+    follower._advance = lambda: calls.append('advance')
+    follower._arrive_at_waypoint = lambda **kwargs: calls.append('arrive')
+    follower._timer_callback()
+    assert follower.index == 0 and calls == []
+
+
 def test_hokuyo_boundaries_ignore_large_intermediate_switch_distance():
     """Both the start and restoration point require proximity, even with YAML overrides."""
     points = [make_waypoint(number=i + 1, x=float(i + 1), threshold=5.0,

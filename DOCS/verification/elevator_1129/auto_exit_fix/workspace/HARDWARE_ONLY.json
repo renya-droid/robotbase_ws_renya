@@ -1,0 +1,18 @@
+{
+  "removed": [
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_kanri_real.py",
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_kanri.py",
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_real.py",
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_kanri_map_diff.py",
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff_auto.py",
+    "src/elevator_space_navigation/models",
+    "src/elevator_space_navigation/docs",
+    "src/elevator_space_navigation/config"
+  ],
+  "packaging_modified": [
+    "src/elevator_space_navigation/setup.py",
+    "src/elevator_space_navigation/package.xml",
+    "src/elevator_space_navigation/README.md"
+  ],
+  "gazebo_required": false
+}

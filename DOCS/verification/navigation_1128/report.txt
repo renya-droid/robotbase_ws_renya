@@ -1,0 +1,239 @@
+2026-11-28 Waypoint連続スキップ・地図切替 修正／検証報告
+
+修正を実機の起動経路へ反映し、対象2パッケージをビルドした。
+Pythonの起動・追従・障害注入テスト208件、実costmapレイヤーのC++テスト、
+実map_serverのlifecycle試験、該当bag区間の隔離再生が成功した。
+実機走行や、本番Domainへのゴール・速度指令送信は行っていない。
+
+参照したデータと保持した差分
+
+・このworkspaceには analysis/1128_1/report.txt と analysis/1128_2/report.txt はなかった。
+・原本 /home/koko-chan-nuc/rosbag2_data/1128_1/1128_1_0.mcap と
+  /home/koko-chan-nuc/rosbag2_data/1128_2/1128_2_0.mcap を読み取り専用で解析・再生した。
+・作業開始前からあった maps_waypoints/maps/atc2.pgm、atc4.pgm、atc4.yaml の
+  作業差分は編集・復元していない。原本bagも変更していない。
+・集計は同じフォルダの1128_1.json/txt、1128_2.json/txt、図はmap_boundary.png。
+  以下の観測時刻はbag先頭からの秒数。
+
+実機ランチャーと有効な設定
+
+・Desktop/koko_launcher2.desktop
+  → このworkspaceの bash/start_launcher2.sh
+  → other_programs/sirius_launcher/robot_launcher.py
+  → sirius_launcher.py / process_manager.py。
+  子端末はこのworkspaceのbash_alias1.sh/2.shを読み直し、activate_koko_env.shで
+  ROBOTBASE_PARAMS_DIR=<このworkspace>/params、実機Domain 54を設定する。
+・koko_nav2_real → bash/startup_bash/nav2_bringup_real.sh
+  → ros2 launch robotbase_bringup nav2.launch.py localization:=amcl map:=選択YAML
+  → params/real/nav2.yaml。map_server、amcl、lifecycle_manager_localizationと
+  Nav2のplanner/controller/bt_navigator/global_costmap等を起動する。
+  起動時のmap引数がmap_serverのyaml_filenameになる。
+・koko_waypoint_follow → bash/startup_bash/waypoint_follow.sh real
+  → このworkspaceの install/robotbase_waypoint/lib/robotbase_waypoint/waypoint_follow
+  → src/robotbase_waypoint/robotbase_waypoint/waypoint_follow.py。
+  使用アクションはNavigateToPoseまたはNavigateThroughPoses。
+  実際の経路進行を担うのはkoko_waypoint_followerであり、Nav2側の別ノード
+  waypoint_followerの設定だけを変えても本件は止まらない。
+・旧実装は通常経路でstop_on_failureの既定値false。起動スクリプトでは特定の
+  elevator bank経路のみtrueを上書きしていた。_handle_failureのfalse分岐が
+  _advance()で番号を進め、次ゴールを即送信していた。
+・koko_sf_real → sensor_fusion.launch.py → params/real/ekf.yaml、ekf_node。
+  フレームはmap → robot/odom → robot/base_footprint、出力は/odom/filtered。
+・別のDesktop「ココちゃんナビ」はv8_camera_eval配下のmode chooser
+  → run_ar_with_v8_share.sh → run_kokochan_navi_launcher2
+  → launcher2_reference_ar.launch.py。これは参照plannerと表示側を起動する経路。
+  外部AR側のソースは今回は変更していない。bag内の起動ログにも、このworkspaceの
+  atc2地図とatc1経路を選択した記録がある。
+
+Waypoint失敗処理の変更
+
+・ノードのstop_on_failure既定値をtrueにし、実機／simの選択スクリプトも全経路で
+  stop_on_failure:=trueを明示する。
+・確認済みABORTED結果に対して、実在するComputePathToPose/ComputePathThroughPoses/
+  FollowPathのResult.TF_ERROR、またはerror_code=NONEと同時に実測したTF不健全が
+  ある場合だけ、同じ未通過Waypointを保持して復旧待ちに入る。
+  NavigateToPoseに存在しないTF_ERROR定数を仮定せず、ログ文字列は判定に使わない。
+  結果のerror_code、error_msg、TF不健全の内容をログへ残す。
+  NONEとTF不健全の組合せは相関に基づく限定的な再試行であり、原因確定の主張ではない。
+・再送前にmap→odomの現在時刻の変換、odom→baseの新鮮さ、/scan3の時刻における
+  map/odom←scanフレームの変換を調べる。/tfの受信時刻と増加するTF stampも監視し、
+  キャッシュ済みTFや同じstampの繰返しを「更新が回復した」と数えない。
+・既定値はtf_retry_interval_sec=2、tf_recovery_stable_sec=2、tf_retry_limit=3、
+  tf_retry_timeout_sec=20、tf_freshness_sec=0.5。
+  2秒以上継続して条件を満たすまで再送せず、途中の再途絶で安定時間をリセットする。
+  復旧しない待機は20秒で停止、復旧しても再失敗を繰り返す場合は再送3回で停止する。
+・CANCELED、未知／非TFエラーコード、TFが健全な原因不明ABORT、拒否、結果取得不能は
+  番号を保持して停止する。stop_on_failure=falseを明示してもこれらを連続消費しない。
+・距離閾値による通過判定とThroughPosesの進捗も、TFが不健全なら番号を進めない。
+  古いTFキャッシュの位置が閾値内でも消費せず、TFを検証できない成功結果でも停止する。
+  固定map→odomを使う既存のstatic localizationでは、静的TFに周期更新を要求しない。
+・停止、~/set_paused、地図切替で世代を無効化し、古い結果で到達や再試行を進めない。
+  所有する未解決ゴールをキャンセルし、遅れて受理されたゴールも停止処理で回収する。
+
+地図切替の原因と変更
+
+・1128_2の/mapの内容ハッシュは、1.000秒と1303.662秒が同じatc2、
+  1297.167秒だけがatc4だった。1301.563秒のAMCL heartbeat異常の後、
+  lifecycle managerがmap_serverをcleanup/configureしていた。
+・Nav2 MapServer::loadMapCallbackは配信地図を変更するが、yaml_filenameを変更しない。
+  on_configureはyaml_filenameを読むため、旧コードではatc2を再読込みする。
+・旧準備判定は初期姿勢送信後の/amcl_poseが最初のWaypoint近くかどうかを一度ラッチし、
+  settle時間経過で再開していた。/mapの実体、lifecycle世代、TF更新、costmapの地図は
+  調べず、一度得たpose_confirmedも再初期化で破棄しなかった。
+・新処理はLoadMap前にmap_serverのyaml_filenameを切替先へ設定し、成功応答を確認する。
+  Keepoutがある場合はfilter_mask_serverのパスも同様に保存する。
+  実map_serverをcleanup/configureした試験で、atc4が再ロードされることを確認した。
+・LoadMapの応答だけでは再開しない。/mapの全セル・geometry・frameのハッシュと
+  配信stampが応答の地図に一致してから、新しい初期姿勢を送る。
+・AMCL、map_server、global_costmapのactive状態をサービスで定期確認し、遷移通知も監視。
+  今回送った初期姿勢より新しいAMCL姿勢、初期姿勢後のTF、TF上の車体位置・向き、
+  継続更新、該当地図を使ったglobal costmapの静的レイヤー更新を確認する。
+・新しいAcknowledgedStaticLayerは、地図を受信しただけでは通知しない。
+  updateBoundsで反映した地図をupdateCostsでmasterへコピーした後に、元地図のstampを
+  /global_costmap/static_map_appliedへ通知する。rolling windowの固定サイズや
+  /costmapが配信されたことだけを地図の一致とは扱わない。
+・全条件がmap_switch_settle_sec（既定2秒）そろってから新経路WP1を許可する。
+  不一致やlifecycle再初期化では古い姿勢・TF・costmap確認を破棄し、待機／再ロードへ戻る。
+  map_reload_limit=3、map_switch_timeout_sec=60。復旧しなければ理由を残して停止する。
+  切替終了後にも地図やlifecycleが変われば、古い初期姿勢を再利用せず停止する。
+・TF許容時間、AMCL heartbeat timeoutの延長は行っていない。
+
+atc4の位置・向きの検証範囲
+
+・map_boundary.pngは、記録されたatc2の境界WP253、記録されたatc4のWP1付近、
+  作業開始時点のatc4地図を、それぞれ経路と車体方位を重ねて比較したもの。
+・atc2境界は(-108.406,-393.742)、経路方位67.61°。
+  atc4 WP1は(0,0)、-0.3438°。次のWP2は(1.9,-0.65)で、最初の線分は-18.886°。
+  新地図の出発点は周囲の壁・境界に対して別の地図軸で記録されている。
+  壁の配置と出発方向を図上で確認し、角度差だけから補正はしていない。
+・bagのatc4 originは(-75.474,-70.014)、現ファイルは(-75.45,-70.0)。
+  この約2.8cmの差を含む既存編集も保持した。
+・地図と経路の整合は確認材料になるが、共通の測量点や切替地点での車体方位の真値は
+  bagにない。WP1の位置・方位の絶対的な正しさまでは確定できない。
+  現地でatc2境界の実地点とatc4の(0,0)を対応付け、前方の目標物で向きを確認する。
+
+TF途絶・負荷の切り分け
+
+・1128_1の590～600秒ではmap→robot/odomの最大受信間隔3.180858秒。
+  同じ区間の/scan3は99件、受信間隔中央値0.100698秒、最大0.222640秒、
+  scan stamp間隔最大0.104396秒、受信遅れ最大0.169861秒。
+  robot/odom→robot/base_footprintは300件、受信間隔中央値0.033335秒、最大0.047726秒。
+・map→odomのstamp間隔最大は2.319662秒で、受信間隔と同じではない。
+  AMCLのTFは約1秒未来にstampされるため、受信の空白、stampの空白、変換可能期間は
+  分けて評価する必要がある。今回の復旧判定も受信継続と変換可能性を別々に確認する。
+・580.666秒に参照planner再起動の選択ログ、592.171秒に参照plannerの起動・活性化、
+  592.172秒に参照global costmapが4647×11285セルへ拡張、592.946秒にAMCLの
+  scanキュー満杯ログがある。時刻的な重なりはあるが、CPU記録がなく原因断定はできない。
+・tools/navigation_audit/record_health.pyを追加した。/procからPID別CPU差分と
+  __node名／実行コマンドを記録し、/tfの受信間隔・stamp間隔・遅れ、scan/IMU/odomの
+  header時刻、/rosoutをCSVへ保存する。CPUの100%は1コア相当。
+  複数ノードが同一プロセスに合成されている場合のCPUはPID単位であり、ノード別分離は
+  別プロセスで起動する必要がある。2秒の隔離smoke試験でCPU差分の記録も確認した。
+・reference_comparison.launch.pyは、インストール済みAR launchの参照planner supervisor
+  だけをON/OFFする比較用ラッパー。既存ARソースを変更せず、引数表示とOFF/ON条件を検証。
+  次回はNav2、センサー、経路、表示条件を固定し、既存ARスタックを重複起動せずに比較する。
+
+  source /opt/ros/jazzy/setup.bash
+  source bash/activate_koko_env.sh
+  source install/setup.bash
+  source ~/v8_camera_eval/nakanoshima-robot-challenge/ar_ws/install/setup.bash
+  # 以下は実機で比較を行う際の手順。本作業では実行していない。
+  ros2 launch tools/navigation_audit/reference_comparison.launch.py start_viewer:=false reference_planner_enabled:=false
+  # 別端末：source bash/activate_koko_env.sh と source install/setup.bash の後
+  python3 tools/navigation_audit/record_health.py --planner absent --output analysis/next_no_reference
+  # 同じ走行・停止条件で比較launchを終了し、reference_planner_enabled:=trueで再起動。
+  # recorderの--plannerをpresent、出力をanalysis/next_with_referenceにする。
+  # 参照plannerの実際のactive状態・CPU・TF/scan間隔を照合する。
+  # 通常のAR表示も加えた比較は、同じカメラ入力とoverlay設定を両条件で固定する。
+
+静止中yawドリフトの切り分けと未変更のEKF
+
+・実機EKFは車輪/odomのvxと、生IMU/imuのwzだけを融合し、車輪yaw/角速度も
+  IMUの絶対姿勢も融合していない。two_d_mode=true、30Hz。
+・1128_2の連続静止1296.5～1537.4秒（約240.9秒）で車輪の位置・yawは一定、
+  /odom/filteredとodom→baseのyawはともに約11.836°変化。
+  生IMUのwz積分は約11.919°、平均wzは正の微小値で、EKFの積分とほぼ一致する。
+  指摘された1310～1530秒の220秒窓では、車輪yawは0°変化、EKFとTFは10.7518°、
+  生IMUの角速度積分は10.8168°（平均0.00085334 rad/s）。
+  同窓の生IMU姿勢yawは0.0604°変化。1128_2.jsonのwindow_1310_1530に原本から集計した。
+・1128_1の約237.4秒の静止ではEKF約8.942°、IMU積分約8.975°。
+  別区間でも同じ傾向があり、TF途絶そのものがyaw積分を発生させたとは考えにくい。
+・IMUの角速度Z共分散0.0378、姿勢yaw共分散0.0041はbagでも一定。
+  IMUのstampは静止240.9秒区間で増加し、stamp間隔中央値約0.009823秒、
+  最大約0.019202秒。受信遅れ最大約0.020788秒。
+  記録されたbase_footprint→imu_linkは回転なしで、設定の取付回転と一致する。
+・同じ240.9秒区間のIMU姿勢yaw変化は約1.50°だが、別の149秒静止では約14.27°。
+  姿勢をそのまま強く融合すれば直る、とは結論できない。
+  車輪のtwist yaw共分散はbag・driverとも1000であり、融合フラグを足すだけでは
+  現在のIMUに対する有効な拘束にならない。
+・微小なwzの積分がEKF yaw変化に対応することは裏付けられたが、物理的な静止方位の
+  真値、IMUの温度依存バイアス、車輪旋回時の誤差・滑りを分離した校正データはない。
+  したがってEKF／IMU共分散・融合項目は今回は変更していない。
+  今後は暖機・温度条件を記録した静止5分以上、左右の既知角度・既知速度の旋回を記録し、
+  生IMU角速度／姿勢／stamp／共分散、車輪角速度・encoder、/odom/filtered、TF、
+  外部方位の真値をそろえてから、バイアス補償と融合重みを決める。
+  設定を変更した段階で同一データの静止yawと旋回追従を前後比較する。
+
+実行した検証
+
+・colcon build --symlink-install --executor sequential
+  --packages-select robotbase_costmap_plugins robotbase_waypoint：成功。
+・pytest：起動スクリプト、通常到達、連続走行、人物探索／elevator既存契約、
+  TF障害注入、地図切替・再初期化注入、停止／キャンセルを含む208件成功。
+  test_flake8.py/test_pep257.pyの全体lintはこの件数に含めていない。
+  最終ログ：python_tests.log。再送3回を実際に繰り返してから上限停止する個別試験も成功。
+・C++ AcknowledgedStaticLayer：受信だけでは通知しない、master更新後に通知する、
+  同じgeometryでセルとstampの異なる地図に置換したときも新しい更新を待つことを確認。
+  static_layer_test.log参照。
+・実WaypointFollowerをWP74から初期化し、stop_on_failure=trueと新guard設定を確認。
+・実Nav2 map_serverを小さなatc2/atc4 fixtureで起動し、yaml_filename更新とLoadMap後に
+  deactivate→cleanup→configure→activateを実施。実配信セルがatc4のままになることを確認。
+・原本bagの1128_1は588～602秒、1128_2は1294～1312秒を実再生。
+  Domain 169、ROS_LOCALHOST_ONLY=1、ドライバーなし、再生topicは
+  /tf /scan3 /imu /odom /odom/filteredのみ。seek前の/tf_staticは原本からBufferへ直接投入。
+  速度・/stop・action・/initialposeは再生対象外。
+  TF途絶とその後の回復を実Bufferで検出でき、両再生で速度トピック受信0件。
+・過去bagの再生だけではNav2アクションサーバーの失敗やAMCL heartbeat異常を起こせない。
+  ABORTED/Resultは実メッセージ型とFuture、AMCL再初期化はlifecycle遷移／状態応答を
+  注入して本番の結果コールバック・状態機械を試験した。実機Nav2全体を走らせた再現ではない。
+・実行用 tools/navigation_audit/run_isolated_checks.py、結果 isolated_checks.json。
+  ROSソケットはsandbox内で拒否されたため、DDSを要する隔離試験だけ権限付きで実行した。
+・Bash構文、Pythonコンパイル、git diff --check：成功。
+・別途、パッケージのdocstring検査は成功。パッケージ全体のflake8は既存の
+  elevator_task.py、hokuyo_voice.pyや既存テスト等の指摘で不成功（package_lint.log）。
+  今回のnavigation_guard.py、waypoint_follow.py、test_navigation_guard.pyを指定した
+  flake8は3ファイルとも成功。既存の全体lint修正には範囲を広げていない。
+
+変更ファイル
+
+・bash/startup_bash/waypoint_follow.sh：全経路stop_on_failure=true。
+・src/robotbase_waypoint/robotbase_waypoint/waypoint_follow.py：安全な既定値、TF再試行接続、
+  地図切替の永続パラメーター更新／配信確認／再確認、ゴール世代の無効化。
+・src/robotbase_waypoint/robotbase_waypoint/navigation_guard.py：TF実測、有限再試行、
+  map identity、lifecycle監視、AMCL/TF/costmapの再開バリア。
+・src/robotbase_waypoint/package.xml：追加使用メッセージの実行依存を明示。
+・src/robotbase_costmap_plugins/include/robotbase_costmap_plugins/acknowledged_static_layer.hpp
+・src/robotbase_costmap_plugins/src/acknowledged_static_layer.cpp：静的地図反映通知。
+・src/robotbase_costmap_plugins/CMakeLists.txt、plugins.xml：ビルド／プラグイン登録。
+・params/real/nav2.yaml、params/sim/nav2.yaml：global static_layerを通知付きレイヤーに変更。
+・src/robotbase_costmap_plugins/test/test_acknowledged_static_layer.cpp：実レイヤー試験。
+・src/robotbase_waypoint/test/test_navigation_guard.py、test_map_switch.py、test_through_poses.py、
+  test_waypoint_follow.py
+  およびtests/test_waypoint_startup.py：失敗保持、復旧、停止、再初期化、旧通知の遮断。
+・tools/navigation_audit/analyze_bags.py：原本bagの再集計。
+・tools/navigation_audit/boundary_geometry.py：地図／境界図とgeometry集計。
+・tools/navigation_audit/record_health.py：次回用CPU／TF／センサー時刻記録。
+・tools/navigation_audit/reference_comparison.launch.py：参照planner有無の比較。
+・tools/navigation_audit/run_isolated_checks.py：実ノード／lifecycle／bag再生の隔離試験。
+・DOCS/verification/navigation_1128/：本報告、解析結果、図、検証ログ。
+
+実機で残る確認
+
+・既に動いているプロセスには修正が入らないため、変更済みworkspaceからNav2と
+  WaypointFollowerを再起動する。実機で新プラグインと全guardパラメーターを確認する。
+・車輪を浮かせる等の無走行条件で、一時TF遮断、Nav2失敗、AMCL lifecycle再初期化、
+  操作者pause／停止、復旧しないmap切替を再確認する。
+・atc4境界の同一実地点と車体前方向を確認し、地図編集後の位置関係も点検する。
+・参照plannerの有無をそろえたCPU／TF／scan時刻比較と、IMUバイアス・旋回校正を行う。
+・本件は負荷原因の解消やIMUドリフト自体を保証するものではない。
+  TFや地図の不整合が発生しても経路を連続消費せず、安全に待機・停止する変更である。

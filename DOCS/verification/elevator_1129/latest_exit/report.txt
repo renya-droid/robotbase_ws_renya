@@ -1,0 +1,107 @@
+2026-11-29 最新rosbagの昇降・退出待ち調査
+
+結論
+
+最新1129ele_2では、入室成功→閉扉確認→上昇開始→減速→停止確認まで進んだ。
+その後のWAIT_DESTINATION（目的階の明示確認待ち）中に、閉扉判定のまま
+DOWN_ACCELERATING_ESTIMATEDを受け、LIFT_MOVED_AFTER_STOPで安全停止した。
+到着地図切替・退出ゴールの送信には到達していない。
+ドアノードの配信停止や、入室後の閉扉見逃しで止まった今回の記録ではない。
+
+対象と確認範囲
+
+・原本 ~/rosbag2_data/1129ele_2 を読み取り専用で解析。
+  開始13:44:41.472 JST、全476.563秒、終了13:52:38.035 JST。
+・調査開始時は記録中でmetadataがなく、取得時点のコピーを/tmpへ作成し、
+  コピーだけをrecoverして解析した。末尾の不完全レコードはコピー上で除外。
+  その後、記録終了した原本全区間を再抽出し、同じ原因と最終状態を確認した。
+  原本の修復・再生、ROS接続、制御送信、設定変更は行っていない。
+・run_lrmiy0jr/manifest.jsonと実行ソースを照合。
+  lift_cycle、lift_cycle_ros、door_plane、elevator_door_node、arrival_map、
+  IMU detector/nodeのSHA256は一致。
+・実行プロファイルはnakanoshima。ドア内側面補正0.21mと
+  door_front_local_y_max=1.0mは今回の起動設定へ反映済み。
+
+最新1129ele_2の時系列（すべてJST）
+
+13:46:37.878　入室ゴールを要求、直後に受理。
+13:46:46.729　Nav2結果status=4（SUCCEEDED）、error_code=0。
+13:46:47.633　車体の停止・INSIDE確認を得てWAIT_CLOSE。
+13:47:01.521　閉扉確定を得てWAIT_LIFT_START。
+13:47:04.198　IMUがUP_ACCELERATING_ESTIMATED。
+13:47:04.322　制御側もWAIT_LIFT_STOPへ。
+13:47:07.198　UP_CRUISING_ESTIMATED。
+13:47:14.698　UP_BRAKING_ESTIMATED。
+13:47:18.199　IMUがSTOPPED_ESTIMATED。
+13:47:19.322　停止継続の条件を満たしWAIT_DESTINATION。
+13:47:26.199　IMUがDOWN_ACCELERATING_ESTIMATED。
+13:47:26.201　LIFT_MOVED_AFTER_STOPでSTOP_LATCHED。
+13:47:26.722　手動stop。最初の安全停止の約0.52秒後。
+13:47:33.198　IMUはDOWN_BRAKING_ESTIMATED。
+13:47:36.698　IMUは再びSTOPPED_ESTIMATED。
+13:47:38.251　出発側ドアノードがraw OPENを配信。
+13:47:39.251　OPENの連続1秒確認が成立。
+13:52:37.718　最終の制御状態もSTOP_LATCHED / FAULT。
+
+なぜ退出処理へ入らないか
+
+1. 昇降状態機械が、最初の停止後の再移動でFAULTになった。
+
+lift_cycle.pyのreceiveでは、WAIT_DESTINATIONまたはREADY_EXIT中に
+STOPPED_ESTIMATED以外を受けるとLIFT_MOVED_AFTER_STOPで停止する。
+次の行程へ戻れるのは、停止後にOPENを確認し、その後CLOSEDを確認した場合。
+今回の最初の停止後6.88秒間はドア判定67件すべてCLOSED、
+confirmed_open=0、inputs_valid=1だった。新たな開閉の確認がないため
+次行程のWAIT_LIFT_STARTに戻れず、下降開始推定でFAULTになった。
+
+2. 開扉確定が安全停止より遅かった。
+
+最初の停止後の開扉確定は13:47:39.251、安全停止の13.05秒後。
+FAULTとstop latchを保持するため、その後に開扉・停止が観測されても
+自動で復帰して退出には進まない。
+入力欠測ではなく、停止前はscan/poseとも有効な状態でCLOSEDを配信している。
+このbagだけで物理的な扉の開閉や到着階の真値までは確定できない。
+ここで述べた上下・停止はIMU推定、開閉はドアノードの分類結果である。
+
+3. 今回の設定では目的階の明示確認と退出許可も必要。
+
+lift_auto_exit_after_stop_open=false、require_human_destination=true、
+arrival_exit_mode=manual。停止確認だけで自動退出する設定ではない。
+制御側のfloor_confirmation、automatic_exit_authorized、
+arrival_map_begin、arrival_exit_releasedイベントはいずれも0件。
+状態配信でもlift_cycle.confirmedは全件false。
+目的階確認を受理してREADY_EXITに進む条件が成立していない。
+このbagにはfloor confirmationトピック自体の記録がないため、
+GUI操作の有無そのものは断定せず、制御側に受理記録がないことを確認した。
+
+到着側ドアノードについて
+
+・/elevator_door_stateは4567件配信され、最初の閉扉を確定し、後の開扉も確定した。
+・/elevator_arrival_door_stateも4559件配信されており、全件UNKNOWN。
+・到着側の認識座標はATC6用だが、arrival_map_stageは全件null、
+  arrival_map_ready=false、map_switched=false。到着地図切替は開始していない。
+・退出の進行を担うのはelevator_entry_map_diff側の状態機械。
+  ドアノード単体が退出ゴールを出す構成ではない。
+  READY_EXIT／開扉／IMU停止等の条件を満たしてから到着地図を切り替え、
+  到着側の位置・開扉・退出許可を確認する段階より手前で止まっている。
+
+直前2本との違い
+
+・1129ele：入室後WAIT_CLOSEのまま、SHUTDOWNで停止。
+・1129ele_1：閉扉後WAIT_LIFT_STARTまで進んだが、記録されたIMUは
+  初期校正以降ずっとSTOPPED_ESTIMATED。昇降開始が得られず180秒で
+  LIFT_WAIT_TIMEOUT。最新1129ele_2の再移動停止とは原因が異なる。
+・1129ele_2：昇降開始・減速・停止は制御へ届いている。
+  調整対象は、停止後に開扉を確認しないまま再移動した際の扱いと、
+  明示確認／退出許可を含む運用の対応付け。
+  最初の停止が目的階だったか、途中停止か、IMUの誤推定かは
+  現地の階表示・扉の映像等と照合する必要がある。
+
+成果物
+
+・1129ele_2_complete.json：終了済み最新bag全区間の診断メッセージ。
+・1129ele_2.json / snapshot.json：初回取得時点の抽出とコピー取得情報。
+・1129ele_1.json / 1129ele.json：直前2本の抽出。
+・summary.json：状態遷移、待機中ドア集計、ソース照合、最終状態。
+・exit_timeline.png：昇降・制御・ドア判定の時系列。
+・extract.py / summarize.py：再実行用のオフライン抽出・集計スクリプト。

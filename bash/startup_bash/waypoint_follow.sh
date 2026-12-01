@@ -203,7 +203,7 @@ fi
 # The 1018_2 route must never drive towards the bank when the matching
 # controller is absent. It also must stop at the first Nav2 failure instead
 # of skipping several points and failing at the elevator waypoint.
-failure_args=()
+failure_args=(-p 'stop_on_failure:=true')
 if [ -n "${elevator_bank_file}" ]; then
     if ! /usr/bin/python3 "${kuwa_root}/tools/check_live_controller.py" \
         "${ELEVATOR_PROFILE}" "${elevator_bank_file}"; then

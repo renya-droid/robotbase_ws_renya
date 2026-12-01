@@ -1,0 +1,5 @@
+/tmp/atc6_exit_snapshot_recovered.mcap duration 282.762920085 counts {'/rosout': 2786, '/parameter_events': 10}
+/elevator_entry_state first [] last []
+/elevator_safety_events first [] last []
+/elevator_manual_command first [] last []
+/elevator_experiment_result first [] last []

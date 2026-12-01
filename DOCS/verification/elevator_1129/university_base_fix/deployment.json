@@ -1,0 +1,14 @@
+{
+  "stamp_utc": "2026-11-29T09:26:41.103260+00:00",
+  "target": "/home/koko-chan-nuc/kuwa_ws2",
+  "sha256": {
+    "config/profiles/nakanoshima/entry.local.yaml": "6405e5a44a13659e16985e66eb7bfba6de8d9ef8461d3edf5a397d568b3eb371",
+    "config/profiles/nakanoshima/imu.local.yaml": "9cdae85f327435102f4100c556c7dbae69ae274785b7e358ef249bf0dd2e8eb0",
+    "config/profiles/nakanoshima/README.md": "5c384bbd8541c9c0f919a01fe4aa33afc7f4508c707230534af363562ca25f7a",
+    "tests/test_profiles.py": "7616cbc3fe887fcb4b23cd7adcba170ccd6406cd10eee441abf420b10b097046",
+    "src/elevator_space_navigation/test/test_exit_map_switch.py": "8f00d4814fca3cb17e35aaaa30f625d09085ba375f2e79a48ff8696d1d3e7906",
+    "src/elevator_space_navigation/test/test_nakanoshima_auto_exit.py": "ff2ffa54898b610938c3d5f8af60a9169bec06b330721cf5ef48d56daa42ca7a",
+    "src/elevator_space_navigation/test/test_arrival_geometry.py": "39dd512d233f83dbb946e3765eb329123bf2b3c750ed9c28742f66683ba97971"
+  },
+  "note": "Aligned nakanoshima behavior with current university profile; ATC6 map switch only after whole-body exit and stop. No ROS commands, node launch or process restart."
+}

@@ -1,0 +1,29 @@
+{
+  "bag": "/home/koko-chan-nuc/rosbag2_data/1129-2",
+  "counts": {
+    "recorded": {
+      "UNKNOWN": 7935
+    },
+    "before": {
+      "UNKNOWN": 7935
+    },
+    "after": {
+      "UNKNOWN": 7935
+    }
+  },
+  "window_counts": {
+    "recorded": {},
+    "before": {},
+    "after": {}
+  },
+  "original_raw_agreement": {
+    "True": 7935
+  },
+  "recomputed_health_agreement": {
+    "True": 7935
+  },
+  "gate_history": {
+    "before": [],
+    "after": []
+  }
+}

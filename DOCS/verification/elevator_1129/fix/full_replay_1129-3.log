@@ -1,0 +1,240 @@
+{
+  "bag": "/home/koko-chan-nuc/rosbag2_data/1129-3",
+  "counts": {
+    "recorded": {
+      "UNKNOWN": 11445,
+      "BLOCKED": 2925,
+      "OPEN": 1697,
+      "CLOSED": 1105
+    },
+    "before": {
+      "UNKNOWN": 11444,
+      "BLOCKED": 2926,
+      "OPEN": 1694,
+      "CLOSED": 1108
+    },
+    "after": {
+      "UNKNOWN": 11601,
+      "BLOCKED": 2585,
+      "OPEN": 1647,
+      "CLOSED": 1339
+    }
+  },
+  "window_counts": {
+    "recorded": {
+      "outside_closed": {
+        "CLOSED": 299
+      },
+      "outside_open": {
+        "OPEN": 40
+      },
+      "inside_closed": {
+        "BLOCKED": 80
+      },
+      "inside_open": {
+        "OPEN": 50
+      },
+      "after_first_stop": {
+        "BLOCKED": 201,
+        "CLOSED": 32,
+        "OPEN": 450
+      },
+      "yaw_change": {
+        "BLOCKED": 27,
+        "OPEN": 148,
+        "CLOSED": 5
+      },
+      "later_motion": {
+        "OPEN": 234,
+        "BLOCKED": 567,
+        "UNKNOWN": 169,
+        "CLOSED": 3
+      }
+    },
+    "before": {
+      "outside_closed": {
+        "CLOSED": 299
+      },
+      "outside_open": {
+        "OPEN": 40
+      },
+      "inside_closed": {
+        "BLOCKED": 80
+      },
+      "inside_open": {
+        "OPEN": 50
+      },
+      "after_first_stop": {
+        "BLOCKED": 201,
+        "CLOSED": 32,
+        "OPEN": 450
+      },
+      "yaw_change": {
+        "BLOCKED": 27,
+        "OPEN": 148,
+        "CLOSED": 5
+      },
+      "later_motion": {
+        "OPEN": 234,
+        "BLOCKED": 567,
+        "UNKNOWN": 169,
+        "CLOSED": 3
+      }
+    },
+    "after": {
+      "outside_closed": {
+        "CLOSED": 299
+      },
+      "outside_open": {
+        "OPEN": 40
+      },
+      "inside_closed": {
+        "CLOSED": 80
+      },
+      "inside_open": {
+        "OPEN": 50
+      },
+      "after_first_stop": {
+        "CLOSED": 111,
+        "BLOCKED": 101,
+        "OPEN": 471
+      },
+      "yaw_change": {
+        "BLOCKED": 28,
+        "OPEN": 152
+      },
+      "later_motion": {
+        "OPEN": 219,
+        "BLOCKED": 553,
+        "CLOSED": 6,
+        "UNKNOWN": 195
+      }
+    }
+  },
+  "original_raw_agreement": {
+    "True": 17165,
+    "False": 7
+  },
+  "recomputed_health_agreement": {
+    "False": 8,
+    "True": 17164
+  },
+  "gate_history": {
+    "before": [
+      {
+        "t": 1519.8387579917908,
+        "jst": "2026-11-29T12:00:12.242+09:00",
+        "phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR",
+        "leg_id": 0,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1699.9264731407166,
+        "jst": "2026-11-29T12:03:12.330+09:00",
+        "phase": "FAULT",
+        "reason": "LIFT_WAIT_TIMEOUT",
+        "leg_id": 0,
+        "exit_door_observed_after_stop": false
+      }
+    ],
+    "after": [
+      {
+        "t": 1519.8387579917908,
+        "jst": "2026-11-29T12:00:12.242+09:00",
+        "phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR",
+        "leg_id": 0,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1522.626939535141,
+        "jst": "2026-11-29T12:00:15.030+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_FRESH_STOPPED_BASELINE",
+        "leg_id": 1,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1522.6873807907104,
+        "jst": "2026-11-29T12:00:15.091+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_ACCELERATION_AFTER_CLOSED",
+        "leg_id": 1,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1527.6872386932373,
+        "jst": "2026-11-29T12:00:20.091+09:00",
+        "phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_STARTED",
+        "leg_id": 1,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1536.1873304843903,
+        "jst": "2026-11-29T12:00:28.591+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "leg_id": 1,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1538.6269071102142,
+        "jst": "2026-11-29T12:00:31.030+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "leg_id": 1,
+        "exit_door_observed_after_stop": true
+      },
+      {
+        "t": 1563.126940727234,
+        "jst": "2026-11-29T12:00:55.530+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "NEXT_LEG_NEEDS_NEW_EVIDENCE",
+        "leg_id": 2,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1563.1870906352997,
+        "jst": "2026-11-29T12:00:55.591+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_ACCELERATION_AFTER_CLOSED",
+        "leg_id": 2,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1607.1871140003204,
+        "jst": "2026-11-29T12:01:39.591+09:00",
+        "phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_STARTED",
+        "leg_id": 2,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1611.6871592998505,
+        "jst": "2026-11-29T12:01:44.091+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "leg_id": 2,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1611.7264504432678,
+        "jst": "2026-11-29T12:01:44.130+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "leg_id": 2,
+        "exit_door_observed_after_stop": true
+      },
+      {
+        "t": 1618.1870913505554,
+        "jst": "2026-11-29T12:01:50.591+09:00",
+        "phase": "FAULT",
+        "reason": "LIFT_MOVED_AFTER_STOP",
+        "leg_id": 2,
+        "exit_door_observed_after_stop": true
+      }
+    ]
+  }
+}

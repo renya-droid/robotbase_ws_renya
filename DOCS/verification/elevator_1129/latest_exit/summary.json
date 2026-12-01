@@ -1,0 +1,169 @@
+{
+  "bag": "/home/koko-chan-nuc/rosbag2_data/1129ele_2",
+  "duration_sec": 476.563058867,
+  "end_jst": "2026-11-29T13:52:38.035287+09:00",
+  "transitions": [
+    {
+      "t": 110.247023679,
+      "jst": "2026-11-29T13:46:31.719+09:00",
+      "phase": "WAIT_INITIAL_OPEN",
+      "reason": null
+    },
+    {
+      "t": 116.450032964,
+      "jst": "2026-11-29T13:46:37.922+09:00",
+      "phase": "ENTERING",
+      "reason": null
+    },
+    {
+      "t": 125.260784955,
+      "jst": "2026-11-29T13:46:46.733+09:00",
+      "phase": "WAIT_BOARD_STOP",
+      "reason": null
+    },
+    {
+      "t": 126.161087912,
+      "jst": "2026-11-29T13:46:47.633+09:00",
+      "phase": "WAIT_CLOSE",
+      "reason": null
+    },
+    {
+      "t": 140.049712741,
+      "jst": "2026-11-29T13:47:01.521+09:00",
+      "phase": "WAIT_LIFT_START",
+      "reason": null
+    },
+    {
+      "t": 142.850365159,
+      "jst": "2026-11-29T13:47:04.322+09:00",
+      "phase": "WAIT_LIFT_STOP",
+      "reason": null
+    },
+    {
+      "t": 157.849942077,
+      "jst": "2026-11-29T13:47:19.322+09:00",
+      "phase": "WAIT_DESTINATION",
+      "reason": null
+    },
+    {
+      "t": 164.72879138,
+      "jst": "2026-11-29T13:47:26.201+09:00",
+      "phase": "STOP_LATCHED",
+      "reason": "LIFT_MOVED_AFTER_STOP"
+    }
+  ],
+  "first_confirmed_open_after_stop": {
+    "t": 177.779637278,
+    "jst": "2026-11-29T13:47:39.251+09:00"
+  },
+  "open_confirmation_seconds_after_fault": 13.050845898000006,
+  "door_while_waiting": {
+    "count": 67,
+    "raw_counts": {
+      "CLOSED": 67
+    },
+    "inputs_valid_counts": {
+      "1": 67
+    },
+    "confirmed_open_counts": {
+      "0": 67
+    }
+  },
+  "event_counts": {
+    "watchdog_sample": 434,
+    "phase_transition": 8,
+    "controller_weights_captured": 1,
+    "controller_weights_requested": 2,
+    "nav_requested": 1,
+    "nav_accepted": 1,
+    "nav_terminal_result": 1,
+    "stop_requested": 1
+  },
+  "arrival_door_states": {
+    "UNKNOWN": 4559
+  },
+  "final_state": {
+    "phase": "STOP_LATCHED",
+    "lift_cycle": {
+      "phase": "FAULT",
+      "reason": "LIFT_MOVED_AFTER_STOP",
+      "operation_id": "23dddb9865364fec9d2854686005e3b4",
+      "leg_id": 1,
+      "arrival_id": "",
+      "confirmed": false,
+      "packet_state": "DOWN_ACCELERATING_ESTIMATED",
+      "last_stamp": 1795927646.1970448,
+      "exit_door_after_stop": true,
+      "auto_exit_after_stop_open": false,
+      "stop_confirmed_at": 12049.930954989,
+      "exit_door_observed_after_stop": false
+    },
+    "arrival_map_stage": null,
+    "arrival_map_ready": false,
+    "map_switched": false
+  },
+  "source_matches_run": {
+    "src/elevator_imu_monitor/elevator_imu_monitor/detector.py": true,
+    "src/elevator_imu_monitor/elevator_imu_monitor/node.py": true,
+    "src/elevator_space_navigation/elevator_space_navigation/arrival_map.py": true,
+    "src/elevator_space_navigation/elevator_space_navigation/door_plane.py": true,
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_door_node.py": true,
+    "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py": true,
+    "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py": true
+  },
+  "previous_bags": {
+    "1129ele": {
+      "duration_sec": 272.233973044,
+      "entry_phases": [
+        "WAIT_START",
+        "WAIT_INITIAL_OPEN",
+        "WAIT_SKIP_CLOSE",
+        "WAIT_SKIP_OPEN",
+        "ENTERING",
+        "WAIT_BOARD_STOP",
+        "WAIT_CLOSE"
+      ],
+      "last_lift_cycle": {
+        "phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR",
+        "operation_id": "c4a3bfc147414063ade3b6c22a3dd8f9",
+        "leg_id": 0,
+        "arrival_id": "",
+        "confirmed": false,
+        "packet_state": "STOPPED_ESTIMATED",
+        "last_stamp": 1795926831.6295552,
+        "exit_door_after_stop": true,
+        "auto_exit_after_stop_open": false,
+        "stop_confirmed_at": null,
+        "exit_door_observed_after_stop": false
+      }
+    },
+    "1129ele_1": {
+      "duration_sec": 468.122695827,
+      "entry_phases": [
+        "WAIT_START",
+        "WAIT_INITIAL_OPEN",
+        "ENTERING",
+        "WAIT_BOARD_STOP",
+        "WAIT_CLOSE",
+        "WAIT_LIFT_START",
+        "STOP_LATCHED"
+      ],
+      "last_lift_cycle": {
+        "phase": "FAULT",
+        "reason": "LIFT_WAIT_TIMEOUT",
+        "operation_id": "4b843d3a78fd418584cc390d53e74107",
+        "leg_id": 1,
+        "arrival_id": "",
+        "confirmed": false,
+        "packet_state": "STOPPED_ESTIMATED",
+        "last_stamp": 1795927283.251731,
+        "exit_door_after_stop": true,
+        "auto_exit_after_stop_open": false,
+        "stop_confirmed_at": null,
+        "exit_door_observed_after_stop": false
+      }
+    }
+  },
+  "limits": "Recorded classifications and controller states; no independent physical floor, door contact or video ground truth. No ROS context, replay, commands or configuration changes."
+}

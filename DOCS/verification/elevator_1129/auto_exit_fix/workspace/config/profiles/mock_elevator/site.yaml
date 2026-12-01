@@ -1,0 +1,9 @@
+# 1119ele画像から推定した地上模擬かご。原点0、解像度0.05は仮定。
+robot_workspace: ~/robotbase_ws_renya
+ros_domain_id: 54
+destination_floor: ''
+measurements_reviewed: false
+mux_config: ~/robotbase_ws_renya/params/real/twist_mux.yaml
+require_human_destination: false
+stationary_mock_elevator: true
+mock_geometry_reviewed: true

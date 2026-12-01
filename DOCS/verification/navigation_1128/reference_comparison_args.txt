@@ -1,0 +1,49 @@
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'reference_planner_enabled':
+        no description given
+        (default: 'false')
+
+    'launcher_map_state_file':
+        no description given
+        (default: '')
+
+    'map_state_max_initial_age_sec':
+        no description given
+        (default: '86400.0')
+
+    'follower_node_name':
+        no description given
+        (default: '/koko_waypoint_follower')
+
+    'reference_namespace':
+        no description given
+        (default: 'ar_reference')
+
+    'robot_base_frame':
+        no description given
+        (default: EnvVar('ROBOTBASE_TF_PREFIX') + '/base_footprint')
+
+    'use_sim_time':
+        no description given
+        (default: 'false')
+
+    'start_viewer':
+        no description given
+        (default: 'true')
+
+    'viewer_config_file':
+        no description given
+        (default: '/home/koko-chan-nuc/v8_camera_eval/nakanoshima-robot-challenge/ar_ws/install/ar_path_viewer/share/ar_path_viewer/config/ar_path_viewer_c920.yaml')
+
+    'viewer_runtime_overlay_file':
+        no description given
+        (default: '')
+
+    'viewer_perception_overlay_file':
+        no description given
+        (default: '')
+
+    'viewer_calibration_overlay_file':
+        no description given
+        (default: '')

@@ -1,0 +1,9 @@
+{
+  "source": "/home/koko-chan-nuc/rosbag2_data/1129 atc6/1129 atc6_0.mcap",
+  "bytes": 60997632,
+  "captured_utc": "2026-11-29T05:17:18.606576+00:00",
+  "sha256": "b8a37f0ad18ebdd6f7754f0645cdc9ead8e2832d474043cec07811fe2fb832d2",
+  "recovered": "/tmp/atc6_exit_snapshot_recovered.mcap",
+  "recovery_exit": 3,
+  "recovery_log": "[WARN] MCAP file ended in the middle of a record -- stopping recovery scan\nRecovered 118771 messages, 0 attachments, and 1 metadata record.\nRecovery was lossy: stopped early (input truncated), so trailing data may be lost.\n"
+}

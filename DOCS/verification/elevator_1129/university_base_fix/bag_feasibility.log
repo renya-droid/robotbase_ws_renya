@@ -1,0 +1,382 @@
+{
+  "replay": {
+    "bag": "/home/koko-chan-nuc/rosbag2_data/1129\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",
+    "recorded_entry": {
+      "t": 103.89939761161804,
+      "pose": [
+        227.81341381762286,
+        13.011899209366652,
+        -0.007290710268135946
+      ]
+    },
+    "history": [
+      {
+        "t": 103.9,
+        "jst": "2026-11-29T14:06:58.437+09:00",
+        "phase": "WAIT_BOARD_STOP",
+        "lift_phase": "IDLE",
+        "reason": "NOT_BOARDED"
+      },
+      {
+        "t": 104.79999999999995,
+        "jst": "2026-11-29T14:06:59.337+09:00",
+        "phase": "WAIT_CLOSE",
+        "lift_phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR"
+      },
+      {
+        "t": 113.29999999999947,
+        "jst": "2026-11-29T14:07:07.837+09:00",
+        "phase": "WAIT_LIFT_START",
+        "lift_phase": "WAIT_LIFT_START",
+        "reason": "WAIT_FRESH_STOPPED_BASELINE"
+      },
+      {
+        "t": 113.79999999999944,
+        "jst": "2026-11-29T14:07:08.337+09:00",
+        "phase": "WAIT_LIFT_START",
+        "lift_phase": "WAIT_LIFT_START",
+        "reason": "WAIT_ACCELERATION_AFTER_CLOSED"
+      },
+      {
+        "t": 118.29999999999919,
+        "jst": "2026-11-29T14:07:12.837+09:00",
+        "phase": "WAIT_LIFT_STOP",
+        "lift_phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_STARTED"
+      },
+      {
+        "t": 126.7999999999987,
+        "jst": "2026-11-29T14:07:21.337+09:00",
+        "phase": "WAIT_DESTINATION",
+        "lift_phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION"
+      },
+      {
+        "t": 128.19999999999862,
+        "jst": "2026-11-29T14:07:22.737+09:00",
+        "phase": "WAIT_REOPEN",
+        "lift_phase": "READY_EXIT",
+        "reason": "IMU_STOP_AND_OPEN_CONFIRMED_WAIT_EXIT"
+      },
+      {
+        "t": 131.5,
+        "jst": "2026-11-29T14:07:26.037+09:00",
+        "phase": "EXITING",
+        "lift_phase": "READY_EXIT",
+        "reason": "IMU_STOP_AND_OPEN_CONFIRMED_WAIT_EXIT"
+      }
+    ],
+    "events": [
+      {
+        "t": 128.19999999999862,
+        "event": "automatic_exit_authorized"
+      }
+    ],
+    "captured_exit": {
+      "t": 131.5,
+      "jst": "2026-11-29T14:07:26.037+09:00",
+      "x": 225.80100000000002,
+      "y": 13.061,
+      "yaw": 0.0,
+      "mode": "force_exit",
+      "pose": [
+        227.8200767039709,
+        13.032630282021525,
+        0.012678852292233261
+      ],
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.024724245071411133,
+          "stamp_age_sec": 0.03580737113952637,
+          "stamp_progress_age_sec": 0.024724245071411133,
+          "stamp_sec": 1795928846.001402
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.007658720016479492,
+          "stamp_age_sec": 0.03580737113952637,
+          "stamp_progress_age_sec": 0.007658720016479492,
+          "stamp_sec": 1795928846.001402
+        }
+      },
+      "door": [
+        "OPEN",
+        true,
+        false,
+        {
+          "observed": 123,
+          "open": 122,
+          "closed": 0,
+          "blocked": 1
+        }
+      ],
+      "body_stopped": true
+    },
+    "final_lift": {
+      "phase": "READY_EXIT",
+      "reason": "IMU_STOP_AND_OPEN_CONFIRMED_WAIT_EXIT",
+      "operation_id": "84cdde93faa441c4a63485976164aac0",
+      "leg_id": 1,
+      "arrival_id": "dbae0ac6142f44e8ba4dc0e4ad99bc2c",
+      "confirmed": true,
+      "packet_state": "STOPPED_ESTIMATED",
+      "last_stamp": 1795928854.317051,
+      "exit_door_after_stop": true,
+      "auto_exit_after_stop_open": true,
+      "allow_closed_continuation": false,
+      "stop_confirmed_at": 126.78274369239807,
+      "exit_door_observed_after_stop": true
+    },
+    "timer_phase_assumption": "0.1s watchdog and 0.5s main timer; assumed main phase 0.0s relative to bag zero. Exact restarted timer phase is unknown",
+    "boundary": "Stops counterfactual control progression at Nav2 submission; profile service/action responses and robot motion are not replayed."
+  },
+  "exit_goal_departure": [
+    225.80100000000002,
+    13.061,
+    0.0
+  ],
+  "predicted_exit_stop_target": [
+    0.8060000000000112,
+    -0.025999999999999995,
+    0.0
+  ],
+  "candidate_reverse_path_length_m": 2.019276003278427,
+  "doorway_width_m": 0.8000000000000007,
+  "source_static_sweep": {
+    "samples": 88970,
+    "occupied": 0,
+    "unknown": 0,
+    "outside": 0,
+    "maximum": 0,
+    "free": 88970
+  },
+  "target_static_sweep": {
+    "samples": 88970,
+    "occupied": 142,
+    "unknown": 0,
+    "outside": 0,
+    "maximum": 100,
+    "free": 88828
+  },
+  "aligned_corridor_map_agreement": 0.9984039563897943,
+  "source_goal": {
+    "samples": 1085,
+    "occupied": 0,
+    "unknown": 0,
+    "outside": 0,
+    "maximum": 0,
+    "free": 1085
+  },
+  "target_goal": {
+    "samples": 1085,
+    "occupied": 0,
+    "unknown": 0,
+    "outside": 0,
+    "maximum": 0,
+    "free": 1085
+  },
+  "source_map_recording_matches_current": true,
+  "/global_costmap/costmap": {
+    "received_t": 131.19288539886475,
+    "frame": "map",
+    "age_sec": 0.3071146011352539,
+    "candidate_sweep": {
+      "samples": 88970,
+      "occupied": 0,
+      "unknown": 0,
+      "outside": 0,
+      "maximum": 99,
+      "free": 31459
+    },
+    "goal_footprint": {
+      "samples": 1085,
+      "occupied": 0,
+      "unknown": 0,
+      "outside": 0,
+      "maximum": 99,
+      "free": 959
+    },
+    "centerline": {
+      "samples": 82,
+      "occupied": 0,
+      "unknown": 0,
+      "outside": 0,
+      "maximum": 47,
+      "free": 69
+    }
+  },
+  "/local_costmap/costmap": {
+    "received_t": 131.3430597782135,
+    "frame": "robot/odom",
+    "age_sec": 0.15694022178649902,
+    "candidate_sweep": {
+      "samples": 88970,
+      "occupied": 0,
+      "unknown": 0,
+      "outside": 0,
+      "maximum": 99,
+      "free": 29407
+    },
+    "goal_footprint": {
+      "samples": 1085,
+      "occupied": 0,
+      "unknown": 0,
+      "outside": 0,
+      "maximum": 99,
+      "free": 977
+    },
+    "centerline": {
+      "samples": 82,
+      "occupied": 0,
+      "unknown": 0,
+      "outside": 0,
+      "maximum": 55,
+      "free": 72
+    }
+  },
+  "/scan3": {
+    "received_t": 131.4752757549286,
+    "frame": "robot/lidar_link",
+    "valid_returns": 897,
+    "extrinsic_xy": [
+      0.0,
+      0.0
+    ],
+    "returns_in_nominal_swept_body": 0,
+    "intersecting_points": [],
+    "interpretation": "One fixed-view raw scan snapshot. Returns may be walls or obstacles; unobserved/newly exposed space and motion are not simulated.",
+    "age_sec": 0.024724245071411133
+  },
+  "/hokuyo_scan": {
+    "received_t": 131.47504448890686,
+    "frame": "robot/hokuyo_link",
+    "valid_returns": 719,
+    "extrinsic_xy": [
+      0.196,
+      0.0
+    ],
+    "returns_in_nominal_swept_body": 0,
+    "intersecting_points": [],
+    "interpretation": "One fixed-view raw scan snapshot. Returns may be walls or obstacles; unobserved/newly exposed space and motion are not simulated.",
+    "age_sec": 0.02495551109313965
+  },
+  "map_switch_limit": "The ATC6 stop pose is the transform of the proposed goal, assuming it is reached. No new target-map AMCL/TF, map-service response or physical exit is recorded.",
+  "arrival_waypoint_1": {
+    "x": 0.45,
+    "y": -2.0
+  },
+  "distance_target_stop_to_waypoint1_m": 2.005844460570163,
+  "timer_phase_sensitivity": [
+    {
+      "main_phase": 0.0,
+      "exit_jst": "2026-11-29T14:07:26.037+09:00",
+      "exit_t": 131.5
+    },
+    {
+      "main_phase": 0.125,
+      "exit_jst": "2026-11-29T14:07:26.162+09:00",
+      "exit_t": 131.625
+    },
+    {
+      "main_phase": 0.25,
+      "exit_jst": "2026-11-29T14:07:25.787+09:00",
+      "exit_t": 131.25
+    },
+    {
+      "main_phase": 0.375,
+      "exit_jst": "2026-11-29T14:07:25.912+09:00",
+      "exit_t": 131.375
+    }
+  ],
+  "earlier_1347_trial_same_university_policy": {
+    "bag": "/home/koko-chan-nuc/rosbag2_data/1129ele_2",
+    "recorded_entry": {
+      "t": 125.2566750049591,
+      "pose": [
+        227.8287741928038,
+        13.00093638626928,
+        -0.046005535447330326
+      ]
+    },
+    "history": [
+      {
+        "t": 125.3,
+        "jst": "2026-11-29T13:46:46.772+09:00",
+        "phase": "WAIT_BOARD_STOP",
+        "lift_phase": "IDLE",
+        "reason": "NOT_BOARDED"
+      },
+      {
+        "t": 126.09999999999995,
+        "jst": "2026-11-29T13:46:47.572+09:00",
+        "phase": "WAIT_CLOSE",
+        "lift_phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR"
+      },
+      {
+        "t": 139.89999999999918,
+        "jst": "2026-11-29T13:47:01.372+09:00",
+        "phase": "WAIT_LIFT_START",
+        "lift_phase": "WAIT_LIFT_START",
+        "reason": "WAIT_FRESH_STOPPED_BASELINE"
+      },
+      {
+        "t": 140.29999999999916,
+        "jst": "2026-11-29T13:47:01.772+09:00",
+        "phase": "WAIT_LIFT_START",
+        "lift_phase": "WAIT_LIFT_START",
+        "reason": "WAIT_ACCELERATION_AFTER_CLOSED"
+      },
+      {
+        "t": 142.79999999999902,
+        "jst": "2026-11-29T13:47:04.272+09:00",
+        "phase": "WAIT_LIFT_STOP",
+        "lift_phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_STARTED"
+      },
+      {
+        "t": 157.79999999999816,
+        "jst": "2026-11-29T13:47:19.272+09:00",
+        "phase": "WAIT_DESTINATION",
+        "lift_phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION"
+      },
+      {
+        "t": 164.79999999999777,
+        "jst": "2026-11-29T13:47:26.272+09:00",
+        "phase": "STOP_LATCHED",
+        "lift_phase": "FAULT",
+        "reason": "LIFT_MOVED_AFTER_STOP"
+      }
+    ],
+    "events": [
+      {
+        "t": 164.72701859474182,
+        "event": "stop",
+        "reason": "LIFT_MOVED_AFTER_STOP"
+      }
+    ],
+    "captured_exit": null,
+    "final_lift": {
+      "phase": "FAULT",
+      "reason": "LIFT_MOVED_AFTER_STOP",
+      "operation_id": "97712b623f124806bc1ff65e3055844c",
+      "leg_id": 1,
+      "arrival_id": "",
+      "confirmed": false,
+      "packet_state": "DOWN_ACCELERATING_ESTIMATED",
+      "last_stamp": 1795927646.1970448,
+      "exit_door_after_stop": true,
+      "auto_exit_after_stop_open": true,
+      "allow_closed_continuation": false,
+      "stop_confirmed_at": 157.72681069374084,
+      "exit_door_observed_after_stop": false
+    },
+    "timer_phase_assumption": "0.1s watchdog and 0.5s main timer; assumed main phase 0.0s relative to bag zero. Exact restarted timer phase is unknown",
+    "boundary": "Stops counterfactual control progression at Nav2 submission; profile service/action responses and robot motion are not replayed."
+  }
+}

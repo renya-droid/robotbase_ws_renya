@@ -1,0 +1,33 @@
+{
+  "lifecycle": {
+    "reconfigured_map": "atc4",
+    "publications": [
+      [
+        10,
+        10,
+        0
+      ],
+      [
+        10,
+        10,
+        100
+      ],
+      [
+        10,
+        10,
+        100
+      ]
+    ],
+    "motion_messages": 0
+  },
+  "1128_1": {
+    "healthy_samples": 1672,
+    "samples": 2444,
+    "motion_messages": 0
+  },
+  "1128_2": {
+    "healthy_samples": 1221,
+    "samples": 3221,
+    "motion_messages": 0
+  }
+}

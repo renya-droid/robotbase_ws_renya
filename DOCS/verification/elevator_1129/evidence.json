@@ -1,0 +1,193 @@
+{
+  "bag": "/home/koko-chan-nuc/rosbag2_data/1129-3",
+  "time_origin_jst": "2026-11-29 11:34:52.403942+09:00",
+  "method": "Read-only bag extraction. Scan endpoint map coordinates use the most recently received AMCL pose, matching the legacy classifier assumption. Fit limited to 1527-1535 s, configured door rays and x=227.1..227.35. Counterfactual is a diagnostic, not approved calibration or a complete-controller replay.",
+  "door_fit": {
+    "points": 3815,
+    "x_at_configured_door_center_y_m": 227.2118923695115,
+    "slope_dx_dy": 0.06335591154915154,
+    "offset_from_configured_x_m": 0.21089236951149815,
+    "residual_quantiles_m": [
+      -0.0077216247714204655,
+      -0.0005712071002221819,
+      0.007151373233062939
+    ]
+  },
+  "counterfactual": [
+    {
+      "door_x_m": 227.001,
+      "runs": [
+        [
+          1527.0241432189941,
+          1534.9914708137512,
+          "BLOCKED"
+        ]
+      ],
+      "max_closed_duration_s": 0
+    },
+    {
+      "door_x_m": 227.2118923695115,
+      "runs": [
+        [
+          1527.0241432189941,
+          1534.9914708137512,
+          "CLOSED"
+        ]
+      ],
+      "max_closed_duration_s": 7.96732759475708
+    }
+  ],
+  "door_counts": {
+    "1446-1507": {
+      "total": 609,
+      "states": {
+        "OPEN": 156,
+        "CLOSED": 435,
+        "BLOCKED": 18
+      },
+      "confirmed_closed_count": 418,
+      "inputs_invalid_count": 0
+    },
+    "1507-1519.84": {
+      "total": 126,
+      "states": {
+        "OPEN": 83,
+        "UNKNOWN": 4,
+        "BLOCKED": 24,
+        "CLOSED": 15
+      },
+      "confirmed_closed_count": 0,
+      "inputs_invalid_count": 0
+    },
+    "1519.84-1699.85": {
+      "total": 1790,
+      "states": {
+        "BLOCKED": 768,
+        "OPEN": 813,
+        "CLOSED": 40,
+        "UNKNOWN": 169
+      },
+      "confirmed_closed_count": 0,
+      "inputs_invalid_count": 0
+    }
+  },
+  "timeline": [
+    {
+      "t": 1446.130371,
+      "event": "phase_transition",
+      "phase": "WAIT_INITIAL_OPEN",
+      "reason": null,
+      "status_reason": "実験用リセット：再判定します"
+    },
+    {
+      "t": 1507.366648,
+      "event": "nav_requested",
+      "phase": "ENTERING",
+      "reason": null,
+      "status_reason": "経路確認OK：エレベータへ進入します"
+    },
+    {
+      "t": 1507.429922,
+      "event": "phase_transition",
+      "phase": "ENTERING",
+      "reason": null,
+      "status_reason": "経路確認OK：エレベータへ進入します"
+    },
+    {
+      "t": 1519.021887,
+      "event": "nav_terminal_result",
+      "phase": "ENTERING",
+      "reason": null,
+      "status_reason": "経路確認OK：エレベータへ進入します",
+      "result_status": 4,
+      "error_code": 0
+    },
+    {
+      "t": 1519.026075,
+      "event": "phase_transition",
+      "phase": "WAIT_BOARD_STOP",
+      "reason": null,
+      "status_reason": "入室完了：停止してドアが閉まるのを待ちます"
+    },
+    {
+      "t": 1519.838758,
+      "event": "phase_transition",
+      "phase": "WAIT_CLOSE",
+      "reason": null,
+      "status_reason": "乗車・車体停止を確認：閉扉と新しいIMU観測を待ちます"
+    },
+    {
+      "t": 1699.848701,
+      "event": "phase_transition",
+      "phase": "STOP_LATCHED",
+      "reason": "LIFT_WAIT_TIMEOUT",
+      "status_reason": "安全停止要求を保持：LIFT_WAIT_TIMEOUT（実停止は未確認）"
+    },
+    {
+      "t": 1699.848774,
+      "event": "stop_requested",
+      "phase": "STOP_LATCHED",
+      "reason": "LIFT_WAIT_TIMEOUT",
+      "status_reason": "安全停止要求を保持：LIFT_WAIT_TIMEOUT（実停止は未確認）"
+    }
+  ],
+  "imu_changes": [
+    [
+      1519.187774,
+      "STOPPED_ESTIMATED"
+    ],
+    [
+      1527.687239,
+      "UP_ACCELERATING_ESTIMATED"
+    ],
+    [
+      1530.687171,
+      "UP_CRUISING_ESTIMATED"
+    ],
+    [
+      1531.187415,
+      "UP_BRAKING_ESTIMATED"
+    ],
+    [
+      1535.187274,
+      "STOPPED_ESTIMATED"
+    ],
+    [
+      1607.187114,
+      "UP_ACCELERATING_ESTIMATED"
+    ],
+    [
+      1607.68719,
+      "UP_BRAKING_ESTIMATED"
+    ],
+    [
+      1610.687082,
+      "STOPPED_ESTIMATED"
+    ],
+    [
+      1618.187091,
+      "DOWN_ACCELERATING_ESTIMATED"
+    ],
+    [
+      1618.687081,
+      "DOWN_CRUISING_ESTIMATED"
+    ],
+    [
+      1619.187203,
+      "DOWN_BRAKING_ESTIMATED"
+    ],
+    [
+      1621.187151,
+      "STOPPED_ESTIMATED"
+    ]
+  ],
+  "recorded_config": {
+    "lift_wait_timeout_sec": 180.0,
+    "lift_auto_exit_after_stop_open": false,
+    "amcl_refresh_enabled": true,
+    "door_left_x": 227.001,
+    "door_right_x": 227.001,
+    "robot_front_length": 0.3,
+    "robot_rear_length": 0.3
+  }
+}

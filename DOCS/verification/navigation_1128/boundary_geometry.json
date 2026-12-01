@@ -1,0 +1,26 @@
+{
+  "atc2_boundary": {
+    "number": 253,
+    "x": -108.40580404384616,
+    "y": -393.74208754909864,
+    "angle_radians": 1.1800123058308847,
+    "change_map": "atc4"
+  },
+  "atc4_initial": {
+    "number": 1,
+    "x": 0.0,
+    "y": 0.0,
+    "angle_radians": -0.006
+  },
+  "atc4_first_segment_heading_deg": -18.886087369709294,
+  "atc4_recorded_origin": [
+    -75.474,
+    -70.014
+  ],
+  "atc4_current_origin": [
+    -75.45,
+    -70.0,
+    0
+  ],
+  "decision": "No angle correction: local map axes differ. Route tangent is not body pose ground truth. Confirm the shared physical boundary and body heading on the real robot."
+}

@@ -1,0 +1,106 @@
+2026-11-29 中之島の退出待ち解消と地図切替後の車体判定修正
+
+結果
+
+kuwa_ws2のnakanoshimaを、昇降停止・停止後の新しい開扉確認から
+到着地図切替・自己位置確認・退出へ自動で進む設定に変更した。
+③の端末でのEXIT入力、④の退出許可の待機を外した。
+あわせて、退出前の地図切替後に車体位置がUNKNOWNになる実装不具合を修正した。
+検証済みの6ファイルを実行先へ反映し、ハッシュ一致・設定検証を確認済み。
+プロセスの起動・再起動や、実機への速度・アクション送信は行っていない。
+
+設定変更
+
+config/profiles/nakanoshima/entry.local.yaml
+  lift_auto_exit_after_stop_open: false -> true
+  arrival_exit_mode: manual -> auto
+config/profiles/nakanoshima/site.yaml
+  require_human_destination: true -> false
+
+既存のlift_allow_closed_continuation=true、ドア内側面補正0.21m、
+ドア前奥行き1.0m、閉扉・加速・減速・停止継続・停止後の開扉確認を維持。
+到着側の新しいAMCL/scan、TF、地図一致、かご内の車体全体、車体停止、
+開扉、costmap消去、既存Nav2ゴール等の確認条件は引き続き必要。
+手動STOPや異常による停止保持を自動解除しない。
+
+追加で見つかった車体位置判定の不具合
+
+・ArrivalMapHandoffは退出前の地図切替でもexit_map_switched=trueを設定する。
+・MotionWatchdog.doorway_regionは、その場合に退出後の地図切替専用の
+  exit_map_pose_requested_ros / exit_map_geometryだけを参照していた。
+・退出前の切替はarrival_pose_request_ros / arrival_geometryを使うため、
+  前者は未設定。結果は常にUNKNOWNとなり、arrival_pose_readyの
+  BODY_NOT_INSIDEが解消せず、到着側の確認を完了できない。
+・switch_map_before_exit=trueの場合は、対応するarrival側の初期姿勢要求時刻と
+  幾何座標を用いるように修正した。要求時刻より古い姿勢は依然UNKNOWN。
+  退出後切替の既存の判定はその方式の変数を使う。
+・同じATC6側の姿勢(3.3, -0.026, 0rad)で修正前UNKNOWN、修正後INSIDEを確認。
+  doorway_comparison.json参照。
+
+今回の記録入力での比較
+
+・直前の乗車bag（atc6_exit_latest/previous_0.jsonに原本パスを保存）で比較。
+・実装のLiftCycleへ記録されたIMU、ドア状態、閉扉・開扉の確定、
+  inputs_validを入力し、原記録のWAIT_CLOSE遷移時刻で開始した。
+・14:07:22.694 JSTの停止後の開扉確定で、旧設定はWAIT_DESTINATION、
+  新設定はREADY_EXIT / confirmed=trueとなり、地図切替へ進む条件が成立した。
+・人による承認データは注入していない。
+・このbagには実際の到着地図切替後のAMCL/TF/ドア判定・退出がない。
+  したがって記録だけで物理的な退出完了を実証したものではない。
+
+退出完了までのオフライン試験
+
+・nakanoshimaの設定・かご形状を読み、実際のLiftCycleとLiftCycleLink、
+  ArrivalMapHandoff、doorway_region、arrival_pose_ready、退出処理を使用。
+・Nav2/地図/初期位置/costmapサービスと、到着側のAMCL/TF/ドア/車体停止を
+  模擬し、ROS contextや実機を起動せずに検証した。
+・停止後の開扉 -> 自動承認 -> ATC6のLoadMap要求 -> 初期姿勢設定 ->
+  新しいAMCL/scan/TF/開扉・車体位置の安定確認 -> global/local costmap消去 ->
+  WAIT_REOPEN -> 退出ゴールを1回だけ生成 -> Nav2成功 -> WAIT_EXIT_STOP ->
+  車体全体がOUTSIDEかつ停止 -> FINISHED / COMPLETEまで進むことを確認。
+・Nav2成功だけでは完了にしない。車体の停止前はWAIT_EXIT_STOPを維持。
+・AMCLが初期姿勢要求より古い、TFが古い、ドアUNKNOWN、車体停止未確認の
+  各条件で退出ゴールが出ないことも確認した。
+・退出前切替後のINSIDE/OUTSIDE/STRADDLING、古い姿勢・未設定の要求時刻を確認。
+
+実行した検証
+
+・作業コピー：制御・IMUパッケージ571件成功。
+  配布されていないanalysis/thesis_comparisonに依存する研究用3モジュールは除外。
+・更新したnakanoshimaプロファイルの選択・検証テスト1件成功。
+  同テストの古い実測未確認/manual前提も現設定へ合わせ、未確認なら拒否する条件を保持。
+・反映後：自動退出の統合・車体位置・プロファイルの9件成功。
+・作業コピーと反映後のconfigure.py check、記録入力比較が成功。
+・6ファイルのSHA256、Python構文、kuwa_ws2のgit diff --checkが成功。
+
+反映ファイル（~/kuwa_ws2配下）
+
+config/profiles/nakanoshima/entry.local.yaml
+config/profiles/nakanoshima/site.yaml
+config/profiles/nakanoshima/README.md
+src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py
+src/elevator_space_navigation/test/test_nakanoshima_auto_exit.py（新規）
+tests/test_profiles.py
+
+適用と実機で残る確認
+
+・既存installはsrcを参照する構成のため、今回のPython変更に再ビルドは不要。
+・操作GUIと制御を起動し直し、nakanoshimaを選択する。
+  新しい実行manifestでauto_exit=true、arrival_exit_mode=auto、
+  lift_require_human_destination=falseを確認する。
+・GUIは設定選択時に退出方式を保持するため、既に開いている画面も起動し直す。
+・実機走行は未実施。到着側のAMCL/TF/scan/ドア判定が成立するか、退出経路、
+  退出後の車体全体の停止までの確認は現地に残る。
+・IMUは階数を識別しない。この自動設定は、昇降後の最初の停止・開扉を
+  ATC6への到着候補とする。到着側の地図・位置・開扉等の条件は検証するが、
+  途中階と目的階を区別できる独立した階数信号は使用していない。
+
+成果物
+
+before/、baseline_sha256.json：変更前ファイルとハッシュ。
+workspace/、after_sha256.json：検証済みコピーと対象ハッシュ。
+auto_exit.patch：今回の変更差分。
+package_tests.log、profile_tests.log、deployed_tests.log：検証ログ。
+replay.py、replay_result.json、deployed_replay.json：記録入力比較。
+doorway_comparison.json：車体位置判定の変更前後。
+deploy.py、deployment.json：変更前ハッシュ照合付きの反映処理と結果。

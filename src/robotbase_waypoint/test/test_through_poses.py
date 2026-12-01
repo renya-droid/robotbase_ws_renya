@@ -62,6 +62,7 @@ def follower():
     node.precise_threshold = .35
     node.stop_duration = 5.0
     node.stop_on_failure = False
+    node._begin_tf_retry = lambda serial, result: False
     node.person_area_cancel_timeout_sec = 3.0
     node.person_area_zero_settle_sec = .5
     node.map_frame = 'map'
@@ -124,7 +125,8 @@ def feedback(sent, remaining):
 
 
 def finish(handle, status=GoalStatus.STATUS_SUCCEEDED):
-    handle.result.set_result(SimpleNamespace(status=status))
+    handle.result.set_result(SimpleNamespace(status=status, result=SimpleNamespace(
+        error_code=0, error_msg='')))
 
 
 def test_sections_include_stop_and_person_endpoints_and_respect_navigation_only():
@@ -506,16 +508,23 @@ def test_person_search_is_started_at_section_end_and_blocks_next_section(followe
     assert len(follower.sent) == 1
 
 
-def test_batch_failure_retries_next_point_without_skipping_task(follower):
+def test_unknown_batch_failure_stops_without_skipping_task(follower):
     follower.waypoints = [wp(1), wp(2, person_area=True), wp(3)]
     follower._send_current_goal()
     finish(accept(follower.sent[0]), GoalStatus.STATUS_ABORTED)
     assert follower.index == 0
-    assert len(follower.sent[1].goal.poses) == 1
-    finish(accept(follower.sent[1]), GoalStatus.STATUS_ABORTED)
-    assert follower.index == 1
-    assert follower.sent[-1].goal.poses[0].pose.position.x == 4.0
-    assert len(follower.sent[-1].goal.poses) == 1
+    assert len(follower.sent) == 1
+    assert follower.finished
+    assert follower.shutdown_request.requested
+
+
+def test_stale_tf_blocks_remaining_pose_feedback_progress(follower):
+    follower._send_current_goal()
+    accept(follower.sent[0])
+    follower.tf_edges = {}
+    follower._sample_tf_health = lambda: (False, 'map->odom stale')
+    feedback(follower.sent[0], 1)
+    assert follower.index == 0
 
 
 def test_manual_pause_owns_late_acceptance_and_resumes_unpassed_points(follower, monkeypatch):

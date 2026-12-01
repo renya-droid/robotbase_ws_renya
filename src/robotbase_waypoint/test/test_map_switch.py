@@ -4,19 +4,20 @@ from concurrent.futures import Future
 import json
 from types import SimpleNamespace
 
-from PIL import Image
 from geometry_msgs.msg import PoseWithCovarianceStamped
-from nav_msgs.msg import OccupancyGrid
+from lifecycle_msgs.msg import State, TransitionEvent
 from nav2_msgs.srv import LoadMap
+from nav_msgs.msg import OccupancyGrid
+from PIL import Image
 import pytest
 from rclpy.time import Time
-import yaml
-
+from robotbase_waypoint import navigation_guard as guard
 from robotbase_waypoint import waypoint_follow as module
 from robotbase_waypoint.waypoint_follow import (
     navigation_segment_end, waypoint_arrival_threshold, WaypointFollower,
 )
 from robotbase_waypoint.waypoint_io import Waypoint, write_waypoints
+import yaml
 
 
 def wp(number=1, **kwargs):
@@ -28,6 +29,7 @@ def wp(number=1, **kwargs):
 def follower(tmp_path, monkeypatch):
     """Exercise the state machine without ROS nodes or robot commands."""
     monkeypatch.setattr(module, 'monotonic', lambda: 100.0)
+    monkeypatch.setattr(guard, 'monotonic', lambda: module.monotonic())
     node = WaypointFollower.__new__(WaypointFollower)
     node._init_shutdown_state()
     node.waypoints = [wp(change_map='next')]
@@ -55,7 +57,27 @@ def follower(tmp_path, monkeypatch):
     node.get_node_names = lambda: ['amcl', 'map_server']
     node.get_clock = lambda: SimpleNamespace(now=lambda: Time(seconds=10))
     node.get_logger = lambda: SimpleNamespace(
-        info=lambda *args: None, error=lambda *args: None)
+        info=lambda *args: None, error=lambda *args: None, warning=lambda *args: None)
+    node.tf_retry_interval_sec = 2.0
+    node.map_reload_limit = 3
+    node.tf_edges = {}
+    node.localization_states = {}
+    node.lifecycle_pending = {}
+    node.latest_map_identity = None
+    node.latest_map_stamp = None
+    node.static_map_ack = None
+    node._poll_localization_active = lambda: True
+    node._sample_tf_health = lambda: (False, 'test TF absent')
+    node.parameters = []
+
+    def set_parameters(values):
+        node.parameters.extend(values)
+        future = Future()
+        future.set_result(SimpleNamespace(results=[SimpleNamespace(successful=True)]))
+        return future
+
+    node.map_parameters = node.mask_parameters = SimpleNamespace(
+        services_are_ready=lambda: True, set_parameters=set_parameters)
     node._publish_stop = lambda value: node.events.append(('stop', value)) or True
     node._publish_safety_zero = lambda: node.events.append(('zero', None))
     node._configure_person_search = lambda: node.events.append(('camera', None))
@@ -116,6 +138,16 @@ def start_loading(node, monkeypatch):
     node._start_map_switch()
     monkeypatch.setattr(module, 'monotonic', lambda: 101.0)
     node._continue_map_switch()
+    node._continue_map_switch()
+
+
+def finish_loading(node):
+    grid = destination_mask_message()
+    node.load_future.set_result(LoadMap.Response(result=0, map=grid))
+    node._guard_map(grid)
+    node._continue_map_switch()
+    node._continue_map_switch()
+    return grid
 
 
 def test_boundary_splits_continuous_route_and_uses_precise_threshold():
@@ -131,8 +163,8 @@ def test_success_waits_for_fresh_localization_before_restarting(follower, monkey
     start_loading(follower, monkeypatch)
     assert follower.map_switch['stage'] == 'loading'
     assert not any(event[0] == 'pose' for event in follower.events)
-    follower.load_future.set_result(LoadMap.Response(result=0))
-    follower._continue_map_switch()
+    finish_loading(follower)
+    follower._map_barrier_ready = lambda state: state['pose_confirmed']
     initial = next(value for event, value in follower.events if event == 'pose')
     assert initial.pose.pose.position.x == 6.0
     monkeypatch.setattr(module, 'monotonic', lambda: 104.0)
@@ -153,6 +185,7 @@ def test_success_waits_for_fresh_localization_before_restarting(follower, monkey
     assert follower.events[-1] == ('goal', 0)
     assert follower.holding_stop is False
     assert follower.route_markers.message is not None
+    assert follower.parameters[-1].value == str(follower.maps_dir / 'next.yaml')
 
 
 @pytest.mark.parametrize(
@@ -191,6 +224,7 @@ def test_keepout_switch_loads_mask_before_map_and_waits_for_publication(
     follower._continue_map_switch()
     assert follower.map_switch['stage'] == 'ready'
     monkeypatch.setattr(module, 'monotonic', lambda: 104.0)
+    follower._continue_map_switch()
     follower._continue_map_switch()
     assert follower.map_switch['stage'] == 'loading'
     assert [event for event, _ in follower.events if event.endswith('load')] == [
@@ -231,7 +265,7 @@ def test_load_failure_keeps_original_route_and_holds_stop(follower, monkeypatch)
     start_loading(follower, monkeypatch)
     follower.load_future.set_result(LoadMap.Response(result=3))
     follower._continue_map_switch()
-    assert follower.map_switch['stage'] == 'fault'
+    assert follower.map_switch['stage'] == 'ready'
     assert follower.waypoints[0].change_map == 'next'
     assert not any(event[0] in ('pose', 'goal') for event in follower.events)
 
@@ -241,8 +275,7 @@ def test_timeout_and_late_reply_cannot_resume(follower, monkeypatch, complete_lo
     """Service and AMCL timeouts latch a stop, including late service replies."""
     start_loading(follower, monkeypatch)
     if complete_load:
-        follower.load_future.set_result(LoadMap.Response(result=0))
-        follower._continue_map_switch()
+        finish_loading(follower)
     monkeypatch.setattr(module, 'monotonic', lambda: 161.0)
     follower._continue_map_switch()
     if not complete_load:
@@ -311,8 +344,7 @@ def test_shutdown_blocks_late_map_or_localization_results(follower, monkeypatch,
     """Late replies after Ctrl-C cannot publish poses or destination goals."""
     start_loading(follower, monkeypatch)
     if stage == 'localizing':
-        follower.load_future.set_result(LoadMap.Response(result=0))
-        follower._continue_map_switch()
+        finish_loading(follower)
         follower.map_switch['pose_confirmed'] = True
     follower.request_shutdown('test interrupt')
     before = len(follower.events)
@@ -321,3 +353,116 @@ def test_shutdown_blocks_late_map_or_localization_results(follower, monkeypatch,
     monkeypatch.setattr(module, 'monotonic', lambda: 105.0)
     follower._continue_map_switch()
     assert follower.events[before:] == []
+
+
+def prepare_barrier(node):
+    """Supply independent evidence for this map/pose incarnation."""
+    node.odom_frame, node.base_frame = 'robot/odom', 'robot/base_footprint'
+    node._sample_tf_health = lambda: (True, '')
+    node.tf_edges = {('map', 'robot/odom'): (12000000000, 104.),
+                     ('robot/odom', 'robot/base_footprint'): (12000000000, 104.)}
+    node.tf_buffer = SimpleNamespace(lookup_transform=lambda *args: SimpleNamespace(
+        transform=SimpleNamespace(translation=SimpleNamespace(x=6., y=0.),
+                                  rotation=SimpleNamespace(z=0., w=1.))))
+    node.map_switch['pose_confirmed'] = True
+    node.static_map_ack = (node.map_switch['map_stamp'], 'map', module.monotonic())
+
+
+@pytest.mark.parametrize('missing', ['map', 'amcl', 'tf', 'costmap', 'active', 'old_tf'])
+def test_each_handoff_condition_is_required(follower, monkeypatch, missing):
+    start_loading(follower, monkeypatch)
+    finish_loading(follower)
+    prepare_barrier(follower)
+    state = follower.map_switch
+    if missing == 'map':
+        follower.latest_map_identity = 'old map'
+    elif missing == 'amcl':
+        state['pose_confirmed'] = False
+    elif missing == 'tf':
+        follower._sample_tf_health = lambda: (False, 'no transform')
+    elif missing == 'costmap':
+        follower.static_map_ack = (123, 'map', module.monotonic())
+    elif missing == 'active':
+        follower._poll_localization_active = lambda: False
+    else:
+        follower.tf_edges[('map', 'robot/odom')] = (9000000000, 101.)
+    for t in [104., 105., 106.]:
+        monkeypatch.setattr(module, 'monotonic', lambda t=t: t)
+        follower._continue_map_switch()
+    assert not any(event == 'goal' for event, _ in follower.events)
+    assert follower.map_switch is state and follower.holding_stop
+
+
+def test_amcl_restart_old_map_and_old_pose_cannot_resume(follower, monkeypatch):
+    start_loading(follower, monkeypatch)
+    grid = finish_loading(follower)
+    prepare_barrier(follower)
+    old_state = follower.map_switch
+    event = TransitionEvent()
+    event.goal_state.id = State.PRIMARY_STATE_INACTIVE
+    follower._guard_lifecycle('amcl', event)
+    assert old_state['stage'] == 'ready' and not old_state['pose_confirmed']
+    assert not follower.tf_edges and follower.static_map_ack is None
+    grid.data[0] = 100  # fallback to an old map, even with identical geometry
+    follower._guard_map(grid)
+    follower._continue_map_switch()
+    assert not any(event == 'goal' for event, _ in follower.events)
+    assert follower.waypoints[0].change_map == 'next'
+    # A new LoadMap and initialpose are needed after reactivation.
+    follower.load_future = Future()
+    monkeypatch.setattr(module, 'monotonic', lambda: 104.)
+    follower._continue_map_switch()
+    follower._continue_map_switch()
+    assert follower.map_switch['stage'] == 'loading'
+    finish_loading(follower)
+    prepare_barrier(follower)
+    follower._continue_map_switch()  # starts stability interval
+    monkeypatch.setattr(module, 'monotonic', lambda: 105.)
+    follower._continue_map_switch()
+    assert not any(event == 'goal' for event, _ in follower.events)
+    monkeypatch.setattr(module, 'monotonic', lambda: 106.1)
+    follower.static_map_ack = (follower.map_switch['map_stamp'], 'map', 106.)
+    follower._continue_map_switch()
+    assert follower.map_switch is None
+    assert [value for event, value in follower.events if event == 'goal'] == [0]
+
+
+def test_map_reload_exhaustion_holds_original_route(follower, monkeypatch):
+    start_loading(follower, monkeypatch)
+    state = follower.map_switch
+    state.update(stage='ready', ready_at=100., reloads=3, reason='repeated lifecycle reset')
+    follower._continue_map_switch()
+    assert follower.finished and follower.holding_stop and state is not follower.map_switch
+    assert follower.waypoints[0].change_map == 'next'
+    assert not any(event == 'goal' for event, _ in follower.events)
+
+
+def test_persist_parameter_failure_stops_before_loading(follower, monkeypatch):
+    follower.map_parameters.set_parameters = lambda values: SimpleNamespace(
+        done=lambda: True, result=lambda: SimpleNamespace(results=[
+            SimpleNamespace(successful=False, reason='read only')]))
+    start_loading(follower, monkeypatch)
+    assert follower.finished and follower.map_switch['stage'] == 'fault'
+    assert not any(event == 'load' for event, _ in follower.events)
+
+
+@pytest.mark.parametrize('change', ['map', 'lifecycle'])
+def test_map_or_localization_change_after_resume_stops_navigation(follower, monkeypatch, change):
+    start_loading(follower, monkeypatch)
+    grid = finish_loading(follower)
+    prepare_barrier(follower)
+    follower._continue_map_switch()
+    monkeypatch.setattr(module, 'monotonic', lambda: 104.)
+    follower.static_map_ack = (follower.map_switch['map_stamp'], 'map', 104.)
+    follower._continue_map_switch()
+    assert follower.map_switch is None
+    faults = []
+    follower._handle_failure = lambda reason, serial, **kwargs: faults.append((reason, kwargs))
+    if change == 'map':
+        grid.data[0] = 100
+        follower._guard_map(grid)
+    else:
+        event = TransitionEvent()
+        event.goal_state.id = State.PRIMARY_STATE_INACTIVE
+        follower._guard_lifecycle('amcl', event)
+    assert len(faults) == 1 and faults[0][1]['unconfirmed']

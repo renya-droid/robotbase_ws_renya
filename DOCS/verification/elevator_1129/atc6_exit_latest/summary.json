@@ -1,0 +1,135 @@
+{
+  "latest_snapshot": {
+    "source": "/home/koko-chan-nuc/rosbag2_data/1129 atc6/1129 atc6_0.mcap",
+    "duration_sec": 282.762920085,
+    "elevator_topics": [],
+    "entry_state_count": 0
+  },
+  "ride_bag": "/home/koko-chan-nuc/rosbag2_data/1129\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",
+  "ride_duration_sec": 299.755181678,
+  "run_manifest": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_shj2b3vw/manifest.json",
+  "run_started_utc": "2026-11-29T05:05:35.475273+00:00",
+  "effective_settings": {
+    "lift_auto_exit_after_stop_open": false,
+    "lift_require_human_destination": true,
+    "arrival_exit_mode": "manual",
+    "lift_allow_closed_continuation": null
+  },
+  "phase_transitions": [
+    {
+      "t": 22.595413229,
+      "jst": "2026-11-29T14:05:37.132+09:00",
+      "phase": "WAIT_START",
+      "reason": null
+    },
+    {
+      "t": 70.611470669,
+      "jst": "2026-11-29T14:06:25.148+09:00",
+      "phase": "WAIT_INITIAL_OPEN",
+      "reason": null
+    },
+    {
+      "t": 76.743920973,
+      "jst": "2026-11-29T14:06:31.281+09:00",
+      "phase": "WAIT_SKIP_CLOSE",
+      "reason": null
+    },
+    {
+      "t": 85.259345982,
+      "jst": "2026-11-29T14:06:39.796+09:00",
+      "phase": "WAIT_SKIP_OPEN",
+      "reason": null
+    },
+    {
+      "t": 90.596690895,
+      "jst": "2026-11-29T14:06:45.133+09:00",
+      "phase": "WAIT_INITIAL_OPEN",
+      "reason": null
+    },
+    {
+      "t": 94.796541488,
+      "jst": "2026-11-29T14:06:49.333+09:00",
+      "phase": "ENTERING",
+      "reason": null
+    },
+    {
+      "t": 103.900773528,
+      "jst": "2026-11-29T14:06:58.437+09:00",
+      "phase": "WAIT_BOARD_STOP",
+      "reason": null
+    },
+    {
+      "t": 104.809515881,
+      "jst": "2026-11-29T14:06:59.346+09:00",
+      "phase": "WAIT_CLOSE",
+      "reason": null
+    },
+    {
+      "t": 113.3968826,
+      "jst": "2026-11-29T14:07:07.934+09:00",
+      "phase": "WAIT_LIFT_START",
+      "reason": null
+    },
+    {
+      "t": 118.398470691,
+      "jst": "2026-11-29T14:07:12.935+09:00",
+      "phase": "WAIT_LIFT_STOP",
+      "reason": null
+    },
+    {
+      "t": 126.89656901,
+      "jst": "2026-11-29T14:07:21.433+09:00",
+      "phase": "WAIT_DESTINATION",
+      "reason": null
+    },
+    {
+      "t": 214.096836455,
+      "jst": "2026-11-29T14:08:48.634+09:00",
+      "phase": "WAIT_LIFT_START",
+      "reason": null
+    },
+    {
+      "t": 234.681129007,
+      "jst": "2026-11-29T14:09:09.218+09:00",
+      "phase": "STOP_LATCHED",
+      "reason": "SHUTDOWN"
+    }
+  ],
+  "wait_state_count": 87,
+  "wait_range": [
+    "2026-11-29T14:07:22.132+09:00",
+    "2026-11-29T14:08:48.132+09:00"
+  ],
+  "confirmed_counts": {
+    "False": 87
+  },
+  "open_after_stop_counts": {
+    "False": 1,
+    "True": 86
+  },
+  "event_counts": {
+    "run_configuration": 1,
+    "phase_transition": 13,
+    "watchdog_sample": 200,
+    "controller_weights_captured": 1,
+    "controller_weights_requested": 2,
+    "boarding_skipped": 1,
+    "boarding_skip_closed_confirmed": 1,
+    "boarding_skip_retry": 1,
+    "nav_requested": 1,
+    "nav_accepted": 1,
+    "nav_terminal_result": 1,
+    "stop_requested": 1,
+    "shutdown_requested": 1,
+    "shutdown_complete": 1
+  },
+  "arrival_map_stages": [
+    null
+  ],
+  "navigation_goal_count": 1,
+  "matches_pre_fix_source": {
+    "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py": true,
+    "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py": true
+  },
+  "controls_changed": false
+}

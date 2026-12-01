@@ -1,0 +1,834 @@
+--- a/elevator_control_gui.py
++++ b/elevator_control_gui.py
+@@ -5,11 +5,12 @@
+ import shlex
+ import sys
+ import os
++import time
+ from datetime import datetime
+ from zoneinfo import ZoneInfo
+ import yaml
+ from pathlib import Path
+-from PySide6.QtCore import QProcess, QTimer
++from PySide6.QtCore import QProcess, QTimer, Qt
+ from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
+     QHBoxLayout, QGroupBox, QPushButton, QLabel, QPlainTextEdit, QMessageBox,
+     QScrollArea, QSizePolicy, QComboBox, QInputDialog, QFileDialog)
+@@ -19,6 +20,7 @@
+ sys.path.insert(0,str(ROOT/'tools'))
+ from configure import profile_paths
+ from new_profile import create as create_profile
++from elevator_progress import ProgressMonitor, STEPS
+ 
+ 
+ class ElevatorControl(QMainWindow):
+@@ -34,6 +36,11 @@
+         self.processes = {}
+         self.tools = []
+         self.live_state = None
++        self.progress = ProgressMonitor()
++        self.status_process = None
++        self.status_retry_at = 0.
++        self.status_error = ''
++        self.receipt_clock_offset = datetime.now(ZoneInfo('Asia/Tokyo')).timestamp()-time.monotonic()
+         self.last_update = '未受信'
+         self.process_results = {}
+         panel = QWidget(objectName='page')
+@@ -53,10 +60,12 @@
+             label = QLabel()
+             label.setWordWrap(True)
+             label.setMinimumWidth(220)
++            label.setMinimumHeight(140)
++            label.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Minimum)
+             row.addWidget(label, 1)
+             self.runtime_labels[key] = label
+         overview_box.addLayout(row)
+-        self.update_status = QLabel('状態確認：未受信（5秒ごとに自動更新）')
++        self.update_status = QLabel('状態確認：未受信（常時受信）')
+         overview_box.addWidget(self.update_status)
+         overview_box.addWidget(QLabel('記録の起動状況は、この画面から開始したrosbagが対象です。周辺ツールは別ウィンドウで開きます。'))
+         layout.addWidget(overview)
+@@ -114,18 +123,56 @@
+         left.addStretch()
+         operations = QGroupBox('3  入室・退室を操作')
+         box = QVBoxLayout(operations)
+-        note = QLabel('①制御起動後、選択環境のwaypointまたは②で開始します。\nIMUは階を識別しません。現地では③で目的階を確認してください。\n入退室の走行中はドア再判定だけでは停止しません。')
++        self.operation_note = QLabel()
++        note = self.operation_note
+         note.setWordWrap(True)
+         note.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Minimum)
+         box.addWidget(note)
++        self.progress_title = QLabel('処理状態を受信していません')
++        self.progress_title.setObjectName('elevatorProgressTitle')
++        self.progress_title.setWordWrap(True)
++        self.progress_title.setTextFormat(Qt.PlainText)
++        self.progress_title.setStyleSheet('font-size: 20px; font-weight: 700; padding: 10px;')
++        progress_row = QHBoxLayout()
++        progress_row.addWidget(self.progress_title, 1)
++        self.button(progress_row, '停止要求', self.stop, 'stop')
++        box.addLayout(progress_row)
++        self.progress_steps = QLabel('開始待ち → 開扉・入室判断 → 入室 → 閉扉確認 → 昇降 → 停止・開扉確認 → 退出 → 退出停止確認 → 地図切替 → 完了')
++        self.progress_steps.setWordWrap(True)
++        self.progress_steps.setTextFormat(Qt.PlainText)
++        box.addWidget(self.progress_steps)
++        self.progress_reason = QLabel('制御ノードの状態を待っています')
++        self.progress_reason.setWordWrap(True)
++        self.progress_reason.setTextFormat(Qt.PlainText)
++        box.addWidget(self.progress_reason)
++        self.latest_status = QLabel('制御からの説明：未受信')
++        self.latest_status.setWordWrap(True)
++        self.latest_status.setTextFormat(Qt.PlainText)
++        box.addWidget(self.latest_status)
++        details = QGroupBox('センサー・Nav2の詳細と受信履歴を表示')
++        details.setCheckable(True)
++        details.setChecked(False)
++        details_box = QVBoxLayout(details)
++        details_content = QWidget()
++        details_layout = QVBoxLayout(details_content)
+         self.status = QLabel('制御ノード：未起動 / 状態未受信', objectName='status')
+         self.status.setWordWrap(True)
+-        box.addWidget(self.status)
++        self.status.setTextFormat(Qt.PlainText)
++        details_layout.addWidget(self.status)
++        details_layout.addWidget(QLabel('直近の状態遷移（この画面で受信した履歴）'))
++        self.status_history = QPlainTextEdit()
++        self.status_history.setReadOnly(True)
++        self.status_history.setMaximumBlockCount(150)
++        self.status_history.setMaximumHeight(110)
++        details_layout.addWidget(self.status_history)
++        details_box.addWidget(details_content)
++        details.toggled.connect(details_content.setVisible)
++        details_content.setVisible(False)
++        box.addWidget(details)
+         self.control_start = self.button(box, '① 制御ノードを起動（waypoint待機）', self.start, 'primary')
+         self.button(box, '② 手動で入室開始', lambda: self.terminal('start'))
+         self.confirm_floor_button=self.button(box, '③ 目的階への到着を確認', lambda: self.terminal('confirm-floor'))
+         self.release_exit_button=self.button(box, '④ 地図・退出目標を確認して退出を許可', lambda: self.terminal('release-exit'))
+-        self.button(box, '停止要求', self.stop, 'stop')
+         self.button(box, '停止後にキー操作へ切替', lambda: self.terminal('takeover'))
+         self.button(box, '状態を更新', self.poll)
+         self.control_end = self.button(box, '制御ノードを終了', lambda: self.interrupt('control'))
+@@ -136,7 +183,7 @@
+         right.addWidget(self.log, 1)
+         self.poll_timer = QTimer(self)
+         self.poll_timer.timeout.connect(self.poll)
+-        self.poll_timer.start(5000)
++        self.poll_timer.start(1000)
+         self.refresh_runtime()
+         self.check()
+         QTimer.singleShot(0, self.poll)
+@@ -150,9 +197,14 @@
+         temporary.replace(selection)
+ 
+     def select_profile(self,name):
++        self.stop_status_watch()
++        self.progress.reset()
++        self.status_error = ''
++        self.status_retry_at = 0.
+         os.environ['ELEVATOR_PROFILE']=name
+         self.save_rviz_profile(name)
+         self.live_state=None
++        self.last_update='未受信'
+         self.config_ready=False
+         self.observer_ready=False
+         config=yaml.safe_load(profile_paths()['entry.local.yaml'].read_text())
+@@ -236,12 +288,16 @@
+             process = self.processes.get(key)
+             return bool(process and process.state() != QProcess.NotRunning)
+         control, record, observe = running('control'), running('record'), running('observe')
+-        live = self.live_state is not None
++        fresh = self.progress.fresh()
++        live = self.live_state is not None and fresh
+         control_problem = False
+-        if live:
++        if self.live_state is not None:
+             active_profile = self.running_profile(self.live_state)
+-            source = 'この画面から起動' if control else '別画面で起動済み'
+-            control_text = f'起動済み（{source}） / 環境: {active_profile or "不明"}'
++            source = 'この画面から起動' if control else '受信した制御ノード'
++            control_text = f'状態受信済み（{source}） / 環境: {active_profile or "不明"}'
++            if not fresh:
++                control_text += '\n状態更新停止：現在の稼働は未確認'
++                control_problem = True
+             if active_profile and active_profile != self.profile_selector.currentText():
+                 control_text += '\n選択環境と異なります'
+                 control_problem = True
+@@ -253,7 +309,7 @@
+         self.set_runtime('control', '制御ノード', control_text,
+                          'waiting' if control_problem else 'ok' if live else 'waiting' if control else 'idle')
+         self.set_runtime('record', 'ROS bag記録', '記録プロセス起動中' if record else self.process_results.get('record', '停止中'), 'ok' if record else 'idle')
+-        if live:
++        if live and fresh:
+             state = self.live_state
+             health = (state.get('safety') or {}).get('inputs') or {}
+             checks = (state.get('startup') or {}).get('checks') or {}
+@@ -288,9 +344,15 @@
+         self.create_profile_button.setEnabled(not control and not record and not observe and not live)
+         self.choose_map_button.setEnabled(not control and not record and not observe and not live and self.profile_selector.currentText()!='current')
+         self.bank_config_button.setVisible(bank_mode)
+-        self.confirm_floor_button.setEnabled(not self.auto_exit and live and self.live_state.get('phase')=='WAIT_DESTINATION')
+-        self.release_exit_button.setEnabled(self.exit_mode=='manual' and live and self.live_state.get('phase')=='ARRIVAL_HOLD')
+-        self.update_status.setText('最終受信：' + self.last_update + ' ／ 5秒ごとに自動確認')
++        self.confirm_floor_button.setEnabled(not self.auto_exit and live and fresh and self.live_state.get('phase')=='WAIT_DESTINATION')
++        self.release_exit_button.setEnabled(self.exit_mode=='manual' and live and fresh and self.live_state.get('phase')=='ARRIVAL_HOLD')
++        age = None if self.progress.received is None else max(0., time.monotonic()-self.progress.received)
++        self.update_status.setText('状態の最終受信：' + self.last_update
++                                  + (f'（{age:.1f}秒前）' if age is not None else '')
++                                  + ' ／ 常時受信・3秒で更新停止を表示')
++        self.operation_note.setText('①制御起動後、選択環境のwaypointまたは②で開始します。\n'
++            + ('停止と停止後の開扉確認で自動退出します（③④の操作不要）。\n' if self.auto_exit else '目的階に到着したら③で確認してください。\n')
++            + 'IMUは階数を識別しません。入退室中はドア再判定だけでは停止しません。')
+ 
+     @staticmethod
+     def running_profile(state):
+@@ -451,61 +513,120 @@
+         process.finished.connect(finish)
+         process.start('/usr/bin/python3', [str(ROOT/'tools/configure.py'), 'draft-check' if draft else 'check'])
+ 
++    def render_progress(self):
++        view = self.progress.view()
++        self.progress_title.setText(view['title'])
++        self.latest_status.setText('制御からの説明：'+view['status'])
++        color = {'error': '#a52b35', 'ok': '#24683b', 'waiting': '#234e77', 'idle': '#607187'}[view['level']]
++        self.progress_title.setStyleSheet('font-size: 20px; font-weight: 700; padding: 10px; color: '+color+';')
++        self.progress_reason.setText(view['reason'])
++        self.progress_steps.setText(' → '.join(
++            ('【現在】' if view['fresh'] and index == view['step'] else
++             '【最終受信】' if not view['fresh'] and index == view['step'] else
++             '✓受信 ' if index in self.progress.seen else '')+name
++            for index, name in enumerate(STEPS)))
++        details = view['details']+'\n\n/elevator_status：'+view['status']
++        if self.status_error:
++            details += '\n受信処理：'+self.status_error
++        self.status.setText(details)
++        history = '\n'.join(
++            datetime.fromtimestamp(row['received']+self.receipt_clock_offset, ZoneInfo('Asia/Tokyo')).strftime('%H:%M:%S')
++            +' '+row['title']+' ['+row['phase']+']'
++            + (' — '+row['reason'].replace('\n',' / ') if row['reason'] else '')
++            for row in self.progress.history)
++        if self.status_history.toPlainText() != history:
++            self.status_history.setPlainText(history)
++            self.status_history.verticalScrollBar().setValue(self.status_history.verticalScrollBar().maximum())
++        self.refresh_runtime()
++
++    def accept_status_packet(self, packet):
++        if not isinstance(packet, dict):
++            return
++        kind, value = packet.get('type'), packet.get('value')
++        if kind == 'state':
++            if not self.progress.observe_state(value):
++                return
++            self.live_state = self.progress.state
++            active_profile = self.running_profile(value)
++            own_control = self.processes.get('control')
++            if (active_profile and (own_control is None or own_control.state() == QProcess.NotRunning)
++                    and self.profile_selector.findText(active_profile) >= 0
++                    and self.profile_selector.currentText() != active_profile):
++                self.profile_selector.setCurrentText(active_profile)
++                # select_profile resets observations and restarts the reader.
++                # The just-received state identifies the selected running profile.
++                self.progress.observe_state(value)
++                self.live_state = self.progress.state
++            self.last_update = datetime.now(ZoneInfo('Asia/Tokyo')).strftime('%H:%M:%S')
++        elif kind == 'status':
++            self.progress.observe_status(value)
++        else:
++            return
++        self.render_progress()
++
++    def start_status_watch(self):
++        process = QProcess(self)
++        self.status_process = process
++        self.status_error = ''
++        selected = self.profile_selector.currentText()
++        buffer = bytearray()
++        def read():
++            if process is not self.status_process or selected != self.profile_selector.currentText():
++                return
++            buffer.extend(bytes(process.readAllStandardOutput()))
++            while b'\n' in buffer:
++                line, _, rest = buffer.partition(b'\n')
++                buffer[:] = rest
++                try:
++                    packet = json.loads(line.decode('utf-8'))
++                except (ValueError, UnicodeDecodeError):
++                    continue
++                self.accept_status_packet(packet)
++                if process is not self.status_process:
++                    break
++            if len(buffer) > 2_000_000:
++                buffer.clear()
++                self.status_error = '状態メッセージが大きすぎるため破棄しました'
++        def read_errors():
++            text = bytes(process.readAllStandardError()).decode(errors='replace').strip()
++            if process is self.status_process and text:
++                self.status_error = text[-600:]
++        def finished(code, _):
++            if process is self.status_process:
++                self.status_error = f'状態受信プロセス終了（{code}）。5秒後に再接続します。'
++                self.status_process = None
++                self.status_retry_at = time.monotonic()+5.
++                self.render_progress()
++            process.deleteLater()
++        def failed(error):
++            if process is self.status_process:
++                self.status_error = process.errorString()
++                self.status_retry_at = time.monotonic()+5.
++                if error == QProcess.FailedToStart:
++                    self.status_process = None
++                    process.deleteLater()
++                self.render_progress()
++        process.readyReadStandardOutput.connect(read)
++        process.readyReadStandardError.connect(read_errors)
++        process.finished.connect(finished)
++        process.errorOccurred.connect(failed)
++        process.start('/bin/bash', ['-c', self.command('exec /usr/bin/python3 -u tools/watch_elevator_status.py')])
++
++    def stop_status_watch(self):
++        process = getattr(self, 'status_process', None)
++        self.status_process = None
++        if process is not None and process.state() != QProcess.NotRunning:
++            process.terminate()
++            if not process.waitForFinished(1000):
++                process.kill()
++                process.waitForFinished(1000)
++
+     def poll(self):
+-        if getattr(self, 'poll_process', None) and self.poll_process.state() != QProcess.NotRunning:
+-            return
+-        process = QProcess(self)
+-        selected=self.profile_selector.currentText()
+-        self.poll_process = process
+-        process.setProcessChannelMode(QProcess.MergedChannels)
+-        def finish(code, _):
+-            if selected!=self.profile_selector.currentText():
+-                process.deleteLater();self.poll_process=None
+-                return
+-            text = bytes(process.readAllStandardOutput()).decode(errors='replace').strip()
+-            try:
+-                state = json.loads(text)
+-                if code != 0 or not isinstance(state, dict) or not state.get('phase'):
+-                    raise ValueError('制御状態を確認できません')
+-                active_profile = self.running_profile(state)
+-                own_control = self.processes.get('control')
+-                if (active_profile and (own_control is None or own_control.state() == QProcess.NotRunning)
+-                        and self.profile_selector.findText(active_profile) >= 0
+-                        and self.profile_selector.currentText() != active_profile):
+-                    self.profile_selector.setCurrentText(active_profile)
+-                self.live_state = state
+-                self.last_update = datetime.now(ZoneInfo('Asia/Tokyo')).strftime('%H:%M:%S')
+-                cycle = state.get('lift_cycle') or {}
+-                safety = state.get('safety') or {}
+-                label = f"状態: {state.get('phase', '?')}\nドア領域: {safety.get('doorway_region', '?')} / 停止保持: {safety.get('stop_latched', '?')}\nIMU: {cycle.get('packet_state', '?')}"
+-                if state.get('arrival_map_stage'):
+-                    label += f"\n到着側地図・初期位置: {state['arrival_map_stage']}"
+-                if state.get('map_switch_stage'):
+-                    label += f"\n退出後の地図切替: {state['map_switch_stage']}"
+-                if state.get('exit_map_wait_reasons'):
+-                    label += '\n退出後切替の待機理由: '+', '.join(state['exit_map_wait_reasons'])
+-                if state.get('arrival_wait_reasons'):
+-                    label += '\n待機理由: '+', '.join(state['arrival_wait_reasons'])
+-                if state.get('arrival_exit_preview'):
+-                    label += '\n退出目標（未送信の表示を含む）: '+json.dumps(state['arrival_exit_preview'],ensure_ascii=False)
+-                if state.get('status'):
+-                    label += '\n' + str(state['status'])
+-                if safety.get('reason'):
+-                    label += '\n停止理由: ' + str(safety['reason'])
+-                if cycle.get('phase') in ('WAIT_LIFT_START', 'WAIT_LIFT_STOP') and cycle.get('exit_door_after_stop'):
+-                    label += '\nIMU昇降・停止確認中（退出側のドア判定は待機）'
+-                if cycle.get('phase') == 'WAIT_DESTINATION':
+-                    label += ('\n停止確認後の新しい開扉を待機：条件成立で自動退出'
+-                              if cycle.get('auto_exit_after_stop_open') else '\n退出承認待ち：③から EXIT と入力')
+-                self.status.setText(label)
+-            except (ValueError, AttributeError):
+-                self.live_state = None
+-                self.status.setText('状態未受信：制御ノードとDomainを確認\n'+text[-200:])
+-            self.refresh_runtime()
+-            process.deleteLater()
+-            self.poll_process = None
+-        process.finished.connect(finish)
+-        process.start('/bin/bash', ['-c', self.command('exec bash bash/operate.sh status')])
++        process = self.status_process
++        if ((process is None or process.state() == QProcess.NotRunning)
++                and time.monotonic() >= self.status_retry_at):
++            self.start_status_watch()
++        self.render_progress()
+ 
+     def closeEvent(self, event):
+         active = [key for key, process in self.processes.items() if process.state() != QProcess.NotRunning]
+@@ -514,9 +635,7 @@
+             event.ignore()
+             return
+         self.poll_timer.stop()
+-        if getattr(self, 'poll_process', None) and self.poll_process.state() != QProcess.NotRunning:
+-            self.poll_process.kill()
+-            self.poll_process.waitForFinished(1000)
++        self.stop_status_watch()
+         event.accept()
+ 
+ 
+--- a/tools/elevator_progress.py
++++ b/tools/elevator_progress.py
+@@ -0,0 +1,195 @@
++"""Read-only presentation of elevator telemetry; no ROS or control operations."""
++from collections import deque
++import json
++import time
++
++STEPS = ('開始待ち', '開扉・入室判断', '入室', '閉扉確認', '昇降',
++         '停止・開扉確認', '退出', '退出停止確認', '地図切替', '完了')
++PHASES = {
++    'WAIT_START': ('開始要求待ち', 0),
++    'WAIT_ARRIVAL': ('エレベーターの到着・号機選択待ち', 1),
++    'BANK_APPROACH': ('選択したエレベーターの前へ移動中', 1),
++    'BANK_WAIT_OPEN': ('選択したエレベーターの開扉待ち', 1),
++    'BANK_YIELDING': ('他者に通路を譲って待機中', 1),
++    'WAIT_INITIAL_OPEN': ('開扉・入室条件を確認中', 1),
++    'WAIT_SKIP_CLOSE': ('今回は乗車見送り：次の閉扉待ち', 1),
++    'WAIT_SKIP_OPEN': ('乗車見送り後：次の開扉待ち', 1),
++    'ENTERING': ('入室中', 2),
++    'WAIT_BOARD_STOP': ('乗車位置・車体停止を確認中', 2),
++    'WAIT_CLOSE': ('乗車後の閉扉確認待ち', 3),
++    'WAIT_LIFT_START': ('閉扉確認済み：昇降開始待ち', 4),
++    'WAIT_LIFT_STOP': ('昇降中：減速・停止を確認中（IMU推定）', 4),
++    'WAIT_DESTINATION': ('昇降停止後の退出条件を確認中', 5),
++    'READY_EXIT': ('退出準備が整いました', 5),
++    'WAIT_REOPEN': ('退出前の開扉・待機条件を確認中', 5),
++    'ARRIVAL_MAP_SWITCH': ('退出前の到着地図切替中', 8),
++    'ARRIVAL_HOLD': ('到着地図確認済み：退出許可待ち', 5),
++    'EXITING': ('退出中', 6),
++    'WAIT_EXIT_STOP': ('車体全体の退出・停止を確認中', 7),
++    'SWITCHING_MAP': ('退出停止後の地図切替中', 8),
++    'FINISHED': ('処理終了（結果を確認）', None),
++    'STOPPING': ('停止・Nav2取消を確認中', None),
++    'STOP_LATCHED': ('安全停止を保持中', None),
++    'CANCELED': ('処理を中止しました', None),
++    'CANCEL_FAILED': ('Nav2の取消確認に失敗', None),
++    'CANCEL_TIMEOUT': ('Nav2の取消確認がタイムアウト', None),
++    'MAP_SWITCH_FAILED': ('地図切替に失敗して停止', None),
++    'OPERATOR_HANDOFF': ('手動操作へ引き継ぎ済み', None),
++}
++MAP_STAGES = {
++    'LOAD': '地図読込・配信内容の確認', 'INITIAL_POSE': '到着側の初期位置を設定',
++    'SETTLE': '新しい自己位置・TFの安定確認', 'WAIT_LOCALIZATION': '新しい自己位置・TF・開扉の確認',
++    'CLEAR_GLOBAL': '大域costmapを消去', 'CLEAR_LOCAL': '局所costmapを消去',
++    'RESTORE': '通常Nav2設定への復帰確認', 'READY': '到着側の準備完了',
++}
++REASONS = {
++    'LIFT_WAIT_TIMEOUT': '昇降の確認待ちが制限時間を超えました',
++    'LIFT_MOVED_AFTER_STOP': '停止確認後に再移動を推定しました',
++    'OPERATOR_STOP': '操作者による停止要求', 'SHUTDOWN': '制御の終了要求',
++    'NO_VALID_CANDIDATE': '安全条件を満たす停車候補がありません',
++    'WAIT_CLOSED_DOOR': '連続した閉扉確認を待っています',
++    'WAIT_FRESH_STOPPED_BASELINE': '閉扉後の新しいIMU停止基準を待っています',
++    'WAIT_ACCELERATION_AFTER_CLOSED': '閉扉後の昇降開始推定を待っています',
++    'WAIT_EXPLICIT_FLOOR_CONFIRMATION': '目的階の明示確認を待っています',
++    'BODY_NOT_INSIDE': '車体全体がかご内にあることを確認できません',
++    'BODY_NOT_STOPPED': '車体停止を確認できません',
++    'POSE_STALE_OR_BEFORE_INITIAL_POSE': '初期位置設定後の新しい自己位置を待っています',
++    'SCAN_STALE_OR_BEFORE_INITIAL_POSE': '初期位置設定後の新しいLiDARを待っています',
++    'TF_STALE_OR_BEFORE_INITIAL_POSE': '初期位置設定後の新しいTFを待っています',
++    'TARGET_MAP_NOT_CONFIRMED': '切替先地図の一致を確認できません',
++    'WAIT_TARGET_MAP_PUBLICATION': '切替先地図の配信を待っています',
++    'TF_UNAVAILABLE': '座標変換TFを受信できません',
++    'TF_AMCL_DISAGREE': 'TFと自己位置の整合を確認できません',
++    'AMCL_UNCERTAIN': '自己位置のばらつきが大きい状態です',
++}
++DOORS = {'OPEN': '開', 'CLOSED': '閉', 'BLOCKED': '遮蔽・判定面の手前に反射', 'UNKNOWN': '不明'}
++REGIONS = {'INSIDE': '車体全体がかご内', 'OUTSIDE': '車体全体がドア外',
++           'STRADDLING': '車体がドアをまたいでいる', 'UNKNOWN': '位置未確認'}
++
++
++def reason_text(code):
++    return REASONS.get(str(code), str(code))
++
++
++def format_state(state):
++    phase = state.get('phase', '')
++    title, step = PHASES.get(phase, ('未対応の処理段階（コードを確認）', None))
++    cycle, safety = state.get('lift_cycle') or {}, state.get('safety') or {}
++    failure = safety.get('reason') or (cycle.get('reason') if cycle.get('phase') == 'FAULT' else None)
++    result = str(state.get('waypoint_cycle_result') or '')
++    failed_result = result.startswith('NG_')
++    completed = (phase == 'FINISHED' and not failure and not failed_result
++                 and (cycle.get('phase') == 'COMPLETE' or result == 'GOAL_REACHED')
++                 and state.get('normal_profile_ready') is True
++                 and (not state.get('map_switch_enabled') or state.get('map_switched') is True))
++    if completed:
++        title, step = '乗降処理が完了しました', 9
++    elif phase == 'FINISHED' and failed_result:
++        title = '処理終了（乗降未完了）'
++    reasons = []
++    if failure:
++        reasons.append('停止理由：' + reason_text(failure) + f' [{failure}]')
++    if state.get('preboard_data_waiting'):
++        reasons.extend(reason_text(v) for v in state.get('preboard_data_wait_reasons', []))
++    if phase in ('WAIT_SKIP_CLOSE', 'WAIT_SKIP_OPEN'):
++        reasons.append(reason_text((state.get('boarding') or {}).get('reason', 'NO_VALID_CANDIDATE')))
++    if phase == 'WAIT_DESTINATION':
++        if cycle.get('auto_exit_after_stop_open'):
++            reasons.append('停止後の新しい開扉確認待ち：条件成立で自動退出')
++        else:
++            reasons.append('目的階の明示確認待ち：③から到着確認を送信')
++    elif phase in ('WAIT_CLOSE', 'WAIT_LIFT_START'):
++        reasons.append(reason_text(cycle.get('reason') or ('WAIT_CLOSED_DOOR' if phase == 'WAIT_CLOSE' else 'WAIT_ACCELERATION_AFTER_CLOSED')))
++    if state.get('path_checking'):
++        reasons.append('Nav2で進入・退出経路を確認しています')
++    for key in ('arrival_wait_reasons', 'exit_map_wait_reasons'):
++        reasons.extend(reason_text(v) for v in state.get(key, []))
++    map_stage = state.get('map_switch_stage') or state.get('arrival_map_stage')
++    details = [f'処理コード：{phase}',
++               'ドア：' + DOORS.get(state.get('door'), '未受信')
++               + ('（開扉確定）' if state.get('door_confirmed_open') else ''),
++               '車体位置：' + REGIONS.get(safety.get('doorway_region'), '未確認'),
++               'IMU：' + str(cycle.get('packet_state') or '未受信／未使用'),
++               'Nav2ゴール：' + ('実行中・応答または取消待ち' if state.get('nav_unresolved') else '未解決ゴールなし'),
++               '通常Nav2設定への復帰：' + ('確認済み' if state.get('normal_profile_ready') else '未確認')]
++    if map_stage:
++        details.append('地図切替の詳細：' + MAP_STAGES.get(map_stage, str(map_stage)) + f' [{map_stage}]')
++    if state.get('exit_map_yaml_path'):
++        details.append('切替先：' + str(state['exit_map_yaml_path']).rsplit('/', 1)[-1])
++    if result:
++        details.append('今回の結果：' + result)
++    return dict(title=title, step=step, reason='\n'.join(dict.fromkeys(reasons)),
++                details='\n'.join(details),
++                level='error' if failure or failed_result or phase in ('STOP_LATCHED', 'STOPPING', 'CANCEL_FAILED', 'CANCEL_TIMEOUT', 'MAP_SWITCH_FAILED')
++                else 'ok' if completed else 'waiting', phase=phase)
++
++
++class ProgressMonitor:
++    """Local receipt freshness and observed stages, reset for a new session."""
++    def __init__(self, freshness=3.):
++        self.freshness = freshness
++        self.reset()
++
++    def reset(self):
++        self.state, self.received, self.status_received = None, None, None
++        self.status = ''
++        self.session, self.sequence = None, None
++        self.history, self.seen = deque(maxlen=50), set()
++        self.last_transition = None
++
++    def observe_state(self, value, now=None):
++        now = time.monotonic() if now is None else now
++        if isinstance(value, str):
++            try:
++                value = json.loads(value)
++            except (ValueError, TypeError):
++                return False
++        if not isinstance(value, dict) or not isinstance(value.get('phase'), str) or not value['phase']:
++            return False
++        for key in ('lift_cycle', 'safety', 'boarding'):
++            if value.get(key) is not None and not isinstance(value[key], dict):
++                return False
++        for key in ('arrival_wait_reasons', 'exit_map_wait_reasons', 'preboard_data_wait_reasons'):
++            if key in value and not isinstance(value[key], list):
++                return False
++        session = value.get('session_id') or value.get('run_manifest_path')
++        sequence = value.get('state_sequence')
++        if sequence is not None and (type(sequence) is not int or sequence < 0):
++            return False
++        if self.state is not None and session == self.session and sequence is not None and self.sequence is not None and sequence <= self.sequence:
++            return False
++        if self.state is not None and session != self.session:
++            self.reset()
++        self.state, self.received, self.session, self.sequence = value, now, session, sequence
++        view = format_state(value)
++        transition = (view['phase'], view['reason'])
++        if transition != self.last_transition:
++            self.history.append(dict(received=now, title=view['title'], phase=view['phase'], reason=view['reason']))
++            self.last_transition = transition
++        if view['step'] is not None:
++            self.seen.add(view['step'])
++        return True
++
++    def observe_status(self, text, now=None):
++        if not isinstance(text, str):
++            return False
++        self.status, self.status_received = text[:12000], time.monotonic() if now is None else now
++        return True
++
++    def fresh(self, now=None):
++        now = time.monotonic() if now is None else now
++        return self.received is not None and 0 <= now-self.received <= self.freshness
++
++    def view(self, now=None):
++        now = time.monotonic() if now is None else now
++        if self.state is None:
++            return dict(title='処理状態を受信していません', step=None, reason='制御ノードと選択環境・Domainを確認してください',
++                        details='受信元：/elevator_entry_state と /elevator_status', phase='', level='idle', fresh=False,
++                        status=self.status or '説明メッセージ未受信', age=None)
++        view = format_state(self.state)
++        view.update(fresh=self.fresh(now), age=max(0., now-self.received))
++        view['status'] = self.status if self.status_received is not None and self.status_received >= self.received else str(self.state.get('status') or self.status or '説明メッセージ未受信')
++        if not view['fresh']:
++            view.update(title='状態更新が停止しています',
++                        reason=f'最後の状態：{view["title"]} [{view["phase"]}]／{view["age"]:.1f}秒前\n最新の進行状況は未確認です', level='idle')
++        return view
+--- a/tools/watch_elevator_status.py
++++ b/tools/watch_elevator_status.py
+@@ -0,0 +1,41 @@
++"""Stream elevator telemetry to the GUI. Subscriptions only; no robot commands."""
++import json
++
++
++def state_packet(text):
++    try:
++        value = json.loads(text)
++    except (ValueError, TypeError):
++        return None
++    if not isinstance(value, dict) or not isinstance(value.get('phase'), str) or not value['phase']:
++        return None
++    return dict(type='state', value=value)
++
++
++def main():
++    import rclpy
++    from rclpy.node import Node
++    from rclpy.executors import ExternalShutdownException
++    from std_msgs.msg import String
++
++    rclpy.init()
++    node = Node('elevator_gui_status_observer', enable_rosout=False, start_parameter_services=False)
++    def emit(packet):
++        if packet is not None:
++            print(json.dumps(packet, ensure_ascii=False), flush=True)
++    subscriptions = [
++        node.create_subscription(String, '/elevator_entry_state', lambda msg: emit(state_packet(msg.data)), 10),
++        node.create_subscription(String, '/elevator_status', lambda msg: emit(dict(type='status', value=msg.data)), 10),
++    ]
++    try:
++        rclpy.spin(node)
++    except (KeyboardInterrupt, ExternalShutdownException):
++        pass
++    finally:
++        node.destroy_node()
++        if rclpy.ok():
++            rclpy.shutdown()
++
++
++if __name__ == '__main__':
++    main()
+--- a/tests/test_elevator_progress.py
++++ b/tests/test_elevator_progress.py
+@@ -0,0 +1,113 @@
++"""Telemetry presentation and freshness checks; no ROS context or robot I/O."""
++import json
++from pathlib import Path
++import sys
++
++import pytest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT/'tools'))
++from elevator_progress import ProgressMonitor, format_state
++from watch_elevator_status import state_packet
++
++
++def packet(phase, sequence=1, session='run-a', **changes):
++    return dict(phase=phase, state_sequence=sequence, session_id=session, **changes)
++
++
++def test_closed_wait_explains_the_stall_in_japanese():
++    m=ProgressMonitor()
++    assert m.observe_state(packet('WAIT_CLOSE', door='BLOCKED',
++                                 lift_cycle=dict(phase='WAIT_CLOSE', reason='WAIT_CLOSED_DOOR')), now=10)
++    view=m.view(now=11)
++    assert view['title']=='乗車後の閉扉確認待ち'
++    assert '連続した閉扉確認' in view['reason']
++    assert '遮蔽・判定面の手前に反射' in view['details']
++    assert view['step']==3 and view['fresh']
++
++
++def test_destination_wait_distinguishes_automatic_and_manual():
++    auto=format_state(packet('WAIT_DESTINATION', lift_cycle=dict(auto_exit_after_stop_open=True)))
++    manual=format_state(packet('WAIT_DESTINATION', lift_cycle=dict(auto_exit_after_stop_open=False)))
++    assert '新しい開扉確認待ち' in auto['reason'] and '自動退出' in auto['reason']
++    assert '目的階の明示確認待ち' in manual['reason']
++
++
++def test_map_switch_shows_stage_and_actual_blocking_condition():
++    view=format_state(packet('SWITCHING_MAP', map_switch_stage='SETTLE',
++                            exit_map_wait_reasons=['TF_UNAVAILABLE'], exit_map_yaml_path='/maps/atc6.yaml'))
++    assert '退出停止後' in view['title'] and 'TF' in view['details']
++    assert '受信できません' in view['reason'] and 'atc6.yaml' in view['details']
++
++
++def test_safety_stop_is_not_misrepresented_as_progress_or_completion():
++    view=format_state(packet('STOP_LATCHED', safety=dict(reason='LIFT_MOVED_AFTER_STOP')))
++    assert view['level']=='error' and view['step'] is None
++    assert '再移動' in view['reason']
++
++
++def test_finished_failure_does_not_mark_the_journey_complete():
++    bad=format_state(packet('FINISHED', finished=True, waypoint_cycle_result='NG_NAV_FAILED_OUTSIDE'))
++    unknown=format_state(packet('FINISHED', finished=True))
++    good=format_state(packet('FINISHED', finished=True, waypoint_cycle_result='GOAL_REACHED',
++                            normal_profile_ready=True, map_switch_enabled=True, map_switched=True))
++    assert bad['step'] is None and bad['level']=='error'
++    assert unknown['step'] is None
++    assert good['step']==9 and good['level']=='ok'
++
++
++def test_stale_state_remains_visible_as_last_known_and_status_cannot_refresh_it():
++    m=ProgressMonitor()
++    m.observe_state(packet('ENTERING'), now=10)
++    m.observe_status('進入中です', now=14)
++    view=m.view(now=14)
++    assert not view['fresh'] and view['level']=='idle'
++    assert '更新が停止' in view['title'] and '入室中' in view['reason']
++    assert view['status']=='進入中です'
++
++
++def test_duplicate_or_reordered_state_cannot_refresh_freshness():
++    m=ProgressMonitor()
++    assert m.observe_state(packet('WAIT_CLOSE', sequence=3), now=1)
++    assert not m.observe_state(packet('ENTERING', sequence=2), now=3)
++    assert not m.observe_state(packet('WAIT_CLOSE', sequence=3), now=5)
++    assert m.received==1 and not m.fresh(5)
++    assert m.state['phase']=='WAIT_CLOSE'
++
++
++def test_new_session_clears_previous_stages_history_and_explanation():
++    m=ProgressMonitor()
++    m.observe_state(packet('EXITING', sequence=50), now=10)
++    m.observe_status('退出中', now=10)
++    m.observe_state(packet('WAIT_START', session='run-b'), now=11)
++    assert m.seen=={0} and len(m.history)==1 and m.status==''
++
++
++def test_retry_records_only_observed_stages_without_inventing_completed_steps():
++    m=ProgressMonitor()
++    for i,phase in enumerate(('WAIT_SKIP_CLOSE','WAIT_SKIP_OPEN','WAIT_INITIAL_OPEN','ENTERING')):
++        m.observe_state(packet(phase, sequence=i), now=i)
++    assert m.seen=={1,2}
++    assert len(m.history)==4 and m.view(now=3)['step']==2
++
++
++@pytest.mark.parametrize('value', ['bad', '[]', {}, {'phase':None}, {'phase':'WAIT_CLOSE','safety':[]},
++                                  {'phase':'WAIT_CLOSE','state_sequence':True}])
++def test_malformed_input_does_not_replace_last_good_state(value):
++    m=ProgressMonitor();m.observe_state(packet('WAIT_CLOSE'), now=1)
++    assert not m.observe_state(value, now=2)
++    assert m.received==1
++
++
++def test_status_only_reports_that_the_stage_is_still_unconfirmed():
++    m=ProgressMonitor();m.observe_status('ドアが開くまで待機', now=1)
++    view=m.view(now=1)
++    assert not view['fresh'] and view['step'] is None
++    assert '受信していません' in view['title']
++    assert view['status']=='ドアが開くまで待機'
++
++
++def test_stream_protocol_rejects_non_state_json():
++    assert state_packet('bad') is None
++    assert state_packet('[]') is None
++    assert state_packet(json.dumps({'phase':'WAIT_EXIT_STOP'}))['value']['phase']=='WAIT_EXIT_STOP'
+--- a/tests/test_elevator_status_gui.py
++++ b/tests/test_elevator_status_gui.py
+@@ -0,0 +1,104 @@
++"""Exercise actual Qt widgets offscreen; all process/ROS starts are disabled."""
++import importlib.util
++import json
++import os
++from pathlib import Path
++import sys
++import time
++import shlex
++
++os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
++import pytest
++from PySide6.QtWidgets import QApplication
++from PySide6.QtTest import QTest
++
++ROOT=Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++spec=importlib.util.spec_from_file_location('status_gui_under_test',ROOT/'elevator_control_gui.py')
++gui=importlib.util.module_from_spec(spec);spec.loader.exec_module(gui)
++
++
++@pytest.fixture
++def window(monkeypatch):
++    app=QApplication.instance() or QApplication([])
++    monkeypatch.setenv('ELEVATOR_PROFILE','nakanoshima')
++    monkeypatch.setattr(gui.ElevatorControl,'save_rviz_profile',staticmethod(lambda _: None))
++    monkeypatch.setattr(gui.ElevatorControl,'check',lambda _: None)
++    monkeypatch.setattr(gui.ElevatorControl,'poll',lambda _: None)
++    w=gui.ElevatorControl()
++    w.poll_timer.stop()
++    app.processEvents()
++    yield w
++    w.close()
++    app.processEvents()
++
++
++def state(phase, seq=1, **kw):
++    return dict(type='state',value=dict(phase=phase,state_sequence=seq,session_id='test',**kw))
++
++
++def test_live_packet_updates_phase_explanation_and_history(window):
++    window.accept_status_packet(state('WAIT_CLOSE',door='BLOCKED',
++        lift_cycle=dict(reason='WAIT_CLOSED_DOOR'),safety=dict(doorway_region='INSIDE')))
++    window.accept_status_packet(dict(type='status',value='閉扉の連続確認を待っています'))
++    assert '閉扉確認待ち' in window.progress_title.text()
++    assert '【現在】閉扉確認' in window.progress_steps.text()
++    assert '閉扉の連続確認' in window.status.text()
++    assert 'WAIT_CLOSE' in window.status_history.toPlainText()
++    assert window.status_process is None and not window.processes
++
++
++def test_stale_state_disables_manual_approval_and_removes_current_marker(window):
++    window.auto_exit=False
++    window.accept_status_packet(state('WAIT_DESTINATION',lift_cycle=dict(auto_exit_after_stop_open=False)))
++    assert window.confirm_floor_button.isEnabled()
++    window.progress.received=time.monotonic()-4
++    window.render_progress()
++    assert not window.confirm_floor_button.isEnabled()
++    assert '更新が停止' in window.progress_title.text()
++    assert '【現在】' not in window.progress_steps.text()
++    assert '【最終受信】' in window.progress_steps.text()
++
++
++def test_safety_stop_is_visible_with_reason_and_does_not_create_motion_processes(window):
++    window.accept_status_packet(state('STOP_LATCHED',safety=dict(reason='LIFT_WAIT_TIMEOUT')))
++    assert '安全停止' in window.progress_title.text()
++    assert '制限時間' in window.progress_reason.text()
++    assert not window.processes
++
++
++def test_profile_change_clears_previous_live_state_and_history(window):
++    window.accept_status_packet(state('WAIT_CLOSE'))
++    window.profile_selector.setEnabled(True)
++    window.profile_selector.setCurrentText('current')
++    window.render_progress()
++    assert window.live_state is None and not window.progress.history
++    assert window.last_update=='未受信'
++    assert '受信していません' in window.progress_title.text()
++
++
++def test_terminated_reader_does_not_close_or_stop_the_control(window):
++    class Reader:
++        def state(self):return gui.QProcess.Running
++        def terminate(self):self.terminated=True
++        def waitForFinished(self, timeout):return True
++    reader=Reader();window.status_process=reader
++    window.stop_status_watch()
++    assert reader.terminated and window.status_process is None
++    assert not window.processes
++
++
++def test_stream_reader_handles_fragmented_utf8_json_and_multiple_packets(window, monkeypatch):
++    raw=(json.dumps(state('WAIT_EXIT_STOP',status='車体全体の退出・停止を確認中'),ensure_ascii=False)+'\n'
++         +json.dumps(dict(type='status',value='退出後の停止を確認しています'),ensure_ascii=False)+'\n').encode()
++    script='import os,time; data='+repr(raw)+'; os.write(1,b"startup noise\\n"); os.write(1,data[:53]); time.sleep(.03); os.write(1,data[53:]); time.sleep(.05)'
++    monkeypatch.setattr(window,'command',lambda _: 'exec /usr/bin/python3 -u -c '+shlex.quote(script))
++    window.start_status_watch()
++    deadline=time.monotonic()+3
++    while window.status_process is not None and time.monotonic()<deadline:
++        QTest.qWait(10)
++    assert window.status_process is None
++    assert '退出・停止を確認中' in window.progress_title.text()
++    assert '退出後の停止を確認しています' in window.latest_status.text()
++    assert 'WAIT_EXIT_STOP' in window.status_history.toPlainText()
++    assert not window.processes

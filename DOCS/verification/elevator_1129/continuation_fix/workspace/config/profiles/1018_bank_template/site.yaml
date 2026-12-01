@@ -1,0 +1,13 @@
+# 1018 の地図で使用する waypoint 1018_2 用。画像推定座標での試験設定。
+robot_workspace: ~/robotbase_ws_renya
+ros_domain_id: 54
+destination_floor: 13F
+measurements_reviewed: false
+# 現地試験のため制御ノード起動を許可。実測済みという意味ではない。
+allow_unreviewed_trial: true
+mux_config: ~/robotbase_ws_renya/params/real/twist_mux.yaml
+departure_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1018_2.yaml
+departure_wait_waypoint_number: 10
+arrival_waypoint_file: null
+elevator_mode: bank
+require_human_destination: true

@@ -1,0 +1,300 @@
+--- a/src/elevator_space_navigation/elevator_space_navigation/elevator_door_node.py
++++ b/src/elevator_space_navigation/elevator_space_navigation/elevator_door_node.py
+@@ -12,6 +12,7 @@
+ from .input_health import InputHealthMixin
+ from .observation_ros import ObservationGuard
+ from .observation import door_evidence
++from .door_plane import observation_plane
+ 
+ from rclpy.qos import (
+     DurabilityPolicy,
+@@ -47,6 +48,7 @@
+ 
+         self.declare_parameter('door_detection_x_margin', 0.12)
+         self.declare_parameter('door_closed_band', 0.15)
++        self.declare_parameter('door_inside_plane_offset_m', 0.0)
+         self.declare_parameter('door_open_depth', 0.40)
+         self.declare_parameter('door_min_observation_beams', 5)
+         self.declare_parameter('door_open_ratio', 0.60)
+@@ -71,6 +73,8 @@
+         self.door_detection_x_margin = self.get_parameter(
+             'door_detection_x_margin').value
+         self.door_closed_band = self.get_parameter('door_closed_band').value
++        self.door_inside_plane_offset_m = self.get_parameter(
++            'door_inside_plane_offset_m').value
+         self.door_open_depth = self.get_parameter('door_open_depth').value
+         self.door_min_observation_beams = self.get_parameter(
+             'door_min_observation_beams').value
+@@ -93,6 +97,7 @@
+         self.last_status_log_time = 0.0
+ 
+         self.configure_door_based_frame()
++        observation_plane(self, (self.door_center_x, self.door_center_y))
+ 
+         self.door_state_pub = self.create_publisher(
+             String, self.door_state_topic, 10)
+@@ -239,12 +244,18 @@
+         if self.door_width <= 0.0:
+             return 'UNKNOWN', summary
+ 
++        plane = observation_plane(self, (self.robot_x, self.robot_y))
++        if plane is None:
++            return 'UNKNOWN', summary
++        _, _, plane_offset = plane
++
+         half_opening = self.door_width * 0.5 - self.door_detection_x_margin
+         if half_opening <= 0.0:
+             return 'UNKNOWN', summary
+ 
+         robot_local_x, robot_local_y = self.world_to_elevator_local(
+             self.robot_x, self.robot_y)
++        robot_local_y -= plane_offset
+         if abs(robot_local_y) < 0.05:
+             return 'UNKNOWN', summary
+ 
+--- a/src/elevator_space_navigation/elevator_space_navigation/observation.py
++++ b/src/elevator_space_navigation/elevator_space_navigation/observation.py
+@@ -2,6 +2,7 @@
+ import math
+ import numpy as np
+ from .terminal_sweep import OBSERVATION_MARGIN_M
++from .door_plane import observation_plane
+ 
+ def angle_delta(a,b):
+     return math.atan2(math.sin(a-b),math.cos(a-b))
+@@ -79,7 +80,7 @@
+         return status
+ 
+ def door_evidence(model,evidence,body_pose):
+-    """Current observation of BOTH sides and the surveyed aperture plane.
++    """Current observation of BOTH sides and the calibrated door face.
+ 
+     No previous OPEN, base-position exemption, or UNKNOWN override.
+     """
+@@ -87,11 +88,15 @@
+     summary=dict(observed=0,open=0,closed=0,blocked=0,open_ratio=0.,closed_ratio=0.)
+     diagnostic=dict(reason=evidence.reason,quality=evidence.quality,sensor_pose=evidence.origin.tolist(),base_pose=list(body_pose))
+     if half<=0:return 'UNKNOWN',summary,dict(diagnostic,reason='INVALID_DOOR_APERTURE')
++    plane=observation_plane(model,body_pose[:2])
++    if plane is None:return 'UNKNOWN',summary,dict(diagnostic,reason='BODY_BETWEEN_DOOR_FACES')
++    center=np.array(plane[:2])
++    diagnostic['door_plane_offset_m']=plane[2]
+     # Keep the existing opening margin and 0.40 m observation depth.
+     n=max(6,math.ceil(2*half/.05));n+=n%2
+     xs=np.linspace(-half,half,n)
+     local=np.array([(x,y) for y in (-model.door_open_depth,0.,model.door_open_depth) for x in xs])
+-    world=np.array([model.door_center_x,model.door_center_y])+local[:,0,None]*np.array([model.door_axis_x,model.door_axis_y])+local[:,1,None]*np.array([model.inside_axis_x,model.inside_axis_y])
++    world=center+local[:,0,None]*np.array([model.door_axis_x,model.door_axis_y])+local[:,1,None]*np.array([model.inside_axis_x,model.inside_axis_y])
+     coverage,coverage_detail=evidence.coverage(world,with_details=True)
+     diagnostic['coverage_evidence']=coverage_detail
+     diagnostic.update(probes=world.tolist(),probe_local=local.tolist(),probe_status=coverage.tolist(),
+@@ -102,7 +107,7 @@
+     summary['open_ratio']=summary['open']/len(coverage)
+     hits=evidence.points()
+     if len(hits):
+-        rel=hits-[model.door_center_x,model.door_center_y]
++        rel=hits-center
+         hx=rel@np.array([model.door_axis_x,model.door_axis_y])
+         hy=rel@np.array([model.inside_axis_x,model.inside_axis_y])
+         # Filter ACTUAL hit coordinates, not only where a grazing ray
+--- a/tools/configure.py
++++ b/tools/configure.py
+@@ -13,7 +13,7 @@
+ ROOT = Path(__file__).resolve().parents[1]
+ DOOR_OBSERVATION_KEYS=('door_detection_x_margin','door_closed_band','door_open_depth',
+     'door_min_observation_beams','door_open_ratio','door_closed_ratio',
+-    'door_open_confirm_sec','door_close_confirm_sec')
++    'door_open_confirm_sec','door_close_confirm_sec','door_inside_plane_offset_m')
+ 
+ 
+ def profile_dir(root=ROOT):
+@@ -35,6 +35,8 @@
+     entry=cfg['elevator_entry_map_diff']['ros__parameters']
+     geometry=yaml.safe_load(Path(entry['arrival_geometry_file']).read_text())['arrival_geometry']
+     door=dict(cfg['elevator_door_node']['ros__parameters'])
++    # A departure cabin-face calibration must not silently reach another floor.
++    door.pop('door_inside_plane_offset_m',None)
+     overrides=cfg.get('elevator_door_arrival',{}).get('ros__parameters',{})
+     unknown=set(overrides)-set(DOOR_OBSERVATION_KEYS)
+     if unknown:raise ValueError('到着ドアの上書きは観測設定のみです: '+', '.join(sorted(unknown)))
+@@ -367,6 +369,10 @@
+         arrival_door_parameters(cfg)
+         for settings in (door,arrival_door_parameters(cfg)):
+             for key in DOOR_OBSERVATION_KEYS:
++                if key == 'door_inside_plane_offset_m':
++                    value=settings.get(key,0.)
++                    if not finite(value) or value<0:raise ValueError(key+' must be finite and nonnegative')
++                    continue
+                 if key in settings and (not finite(settings[key]) or settings[key]<=0):raise ValueError(key+' must be positive')
+             for key in ('door_open_ratio','door_closed_ratio'):
+                 if settings.get(key,.5)>1:raise ValueError(key+' must be <=1')
+--- a/config/profiles/nakanoshima/entry.local.yaml
++++ b/config/profiles/nakanoshima/entry.local.yaml
+@@ -22,6 +22,8 @@
+     elevator_inside_sign: 1.0
+     door_detection_x_margin: 0.12
+     door_closed_band: 0.15
++    # 1129-3: the cabin-facing closed surface is 0.21 m inside the aperture.
++    door_inside_plane_offset_m: 0.21
+     door_open_depth: 0.4
+     door_min_observation_beams: 5
+     door_open_ratio: 0.6
+--- /dev/null
++++ b/src/elevator_space_navigation/elevator_space_navigation/door_plane.py
+@@ -0,0 +1,23 @@
++"""Observation planes for the landing and cabin faces of a door."""
++
++import math
++
++
++def observation_plane(model, body_xy):
++    """Keep aperture geometry fixed and choose the observed face by body side.
++
++    A positive calibrated offset describes the cabin face along the inside
++    axis. It does not enlarge the closed band or move navigation geometry.
++    Return None while the body reference lies between the two faces.
++    """
++    offset = getattr(model, 'door_inside_plane_offset_m', 0.0)
++    if type(offset) not in (int, float) or not math.isfinite(offset) or offset < 0:
++        raise ValueError('door_inside_plane_offset_m must be finite and nonnegative')
++    depth = model.world_to_elevator_local(*body_xy)[1]
++    if not math.isfinite(depth):
++        return None
++    if offset > 0 and 0 <= depth <= offset + 0.05:
++        return None
++    shift = offset if depth > 0 else 0.0
++    return (model.door_center_x + shift * model.inside_axis_x,
++            model.door_center_y + shift * model.inside_axis_y, shift)
+--- /dev/null
++++ b/src/elevator_space_navigation/test/test_door_plane.py
+@@ -0,0 +1,130 @@
++"""Cabin-face calibration without changing aperture or confirmation gates."""
++
++import math
++from types import MethodType, SimpleNamespace as NS
++
++import numpy as np
++import pytest
++
++from elevator_space_navigation.door_plane import observation_plane
++from elevator_space_navigation.elevator_door_node import ElevatorDoorNode
++from elevator_space_navigation.observation import ScanEvidence, door_evidence
++
++
++def model(depth, offset=.21, normal_yaw=math.pi / 2):
++    normal = np.array([math.cos(normal_yaw), math.sin(normal_yaw)])
++    tangent = np.array([normal[1], -normal[0]])
++    center = np.array([3., 4.])
++    m = NS(door_center_x=center[0], door_center_y=center[1],
++           door_axis_x=tangent[0], door_axis_y=tangent[1],
++           inside_axis_x=normal[0], inside_axis_y=normal[1],
++           door_width=.8, door_detection_x_margin=.12,
++           door_closed_band=.15, door_open_depth=.4,
++           door_min_observation_beams=5, door_open_ratio=.6,
++           door_closed_ratio=.25, door_inside_plane_offset_m=offset,
++           robot_x=(center + depth * normal)[0],
++           robot_y=(center + depth * normal)[1], robot_yaw=0.,
++           observation_guard_enabled=False)
++    m.world_to_elevator_local = lambda x, y: (
++        float((np.array([x, y]) - center) @ tangent),
++        float((np.array([x, y]) - center) @ normal))
++    m.classify_door_state = MethodType(ElevatorDoorNode.classify_door_state, m)
++    return m
++
++
++def scene(m, closed_depth=None):
++    angles = np.linspace(-math.pi, math.pi, 1441)
++    ranges = np.full(len(angles), 5.)
++    if closed_depth is not None:
++        ray = np.column_stack((np.cos(angles), np.sin(angles)))
++        n = np.array([m.inside_axis_x, m.inside_axis_y])
++        tangent = np.array([m.door_axis_x, m.door_axis_y])
++        local = m.world_to_elevator_local(m.robot_x, m.robot_y)
++        dot = ray @ n
++        distance = np.divide(closed_depth-local[1], dot,
++                             out=np.full(len(angles), np.inf),
++                             where=np.abs(dot) > 1e-8)
++        width = local[0] + distance * (ray @ tangent)
++        hit = (distance > .02) & (distance < 5.) & (np.abs(width) < .4)
++        ranges[hit] = distance[hit]
++    m.latest_scan = NS(ranges=ranges, angle_min=-math.pi,
++                       angle_increment=2*math.pi/1440,
++                       range_min=.02, range_max=10.)
++    return m.latest_scan
++
++
++@pytest.mark.parametrize('yaw', [0., math.pi/2, -2.1])
++def test_inside_closed_face_is_detected_with_original_narrow_band(yaw):
++    m = model(1.5, normal_yaw=yaw)
++    scene(m, .21)
++    assert m.classify_door_state()[0] == 'CLOSED'
++    m.door_inside_plane_offset_m = 0.
++    assert m.classify_door_state()[0] == 'BLOCKED'
++
++
++@pytest.mark.parametrize('depth,face', [(-1.5, 0.), (1.5, .21)])
++def test_both_observation_paths_recognize_closed_and_open(depth, face):
++    m = model(depth)
++    for closed, expected in [(face, 'CLOSED'), (None, 'OPEN')]:
++        s = scene(m, closed)
++        assert m.classify_door_state()[0] == expected
++        evidence = ScanEvidence(s, [m.robot_x, m.robot_y, 0.])
++        state, _, detail = door_evidence(m, evidence, [m.robot_x, m.robot_y, 0.])
++        assert state == expected
++        assert detail['door_plane_offset_m'] == (0. if depth < 0 else .21)
++
++
++@pytest.mark.parametrize('depth', [0., .1, .21, .25])
++def test_between_door_faces_is_indeterminate(depth):
++    m = model(depth)
++    s = scene(m)
++    assert m.classify_door_state()[0] == 'UNKNOWN'
++    state, _, _ = door_evidence(m, ScanEvidence(s, [m.robot_x, m.robot_y, 0.]),
++                                [m.robot_x, m.robot_y, 0.])
++    assert state == 'UNKNOWN'
++
++
++@pytest.mark.parametrize('value', [float('nan'), float('inf'), -.01, True, '0.21'])
++def test_invalid_calibration_is_rejected(value):
++    with pytest.raises(ValueError, match='finite and nonnegative'):
++        observation_plane(model(1.5, value), [3., 5.5])
++
++
++def test_defaults_preserve_other_profiles_and_geometry():
++    m = model(1.5, 0.)
++    del m.door_inside_plane_offset_m
++    scene(m, 0.)
++    assert m.classify_door_state()[0] == 'CLOSED'
++    original = (m.door_center_x, m.door_center_y, m.door_width)
++    m.door_inside_plane_offset_m = .21
++    observation_plane(m, [m.robot_x, m.robot_y])
++    assert original == (m.door_center_x, m.door_center_y, m.door_width)
++
++
++@pytest.mark.parametrize('depth', [-1.5, 1.5])
++def test_missing_returns_never_confirm_open(depth):
++    m = model(depth)
++    s = scene(m)
++    s.ranges[:] = float('nan')
++    assert m.classify_door_state()[0] == 'UNKNOWN'
++
++
++def test_arrival_calibration_is_explicit_and_independent(tmp_path):
++    import importlib.util
++    from pathlib import Path
++    import yaml
++
++    root = Path(__file__).resolve().parents[3]
++    spec = importlib.util.spec_from_file_location('door_fix_configure', root/'tools/configure.py')
++    configure = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(configure)
++    geometry = tmp_path/'arrival.yaml'
++    geometry.write_text(yaml.safe_dump({'arrival_geometry': dict(
++        door_left_x=10., door_left_y=1., door_right_x=10., door_right_y=0.,
++        elevator_inside_sign=1.)}))
++    cfg = {'elevator_entry_map_diff': {'ros__parameters': dict(
++        arrival_geometry_file=str(geometry), arrival_door_state_topic='/arrival')},
++        'elevator_door_node': {'ros__parameters': {'door_inside_plane_offset_m': .21}}}
++    assert configure.arrival_door_parameters(cfg).get('door_inside_plane_offset_m', 0.) == 0.
++    cfg['elevator_door_arrival'] = {'ros__parameters': {'door_inside_plane_offset_m': .1}}
++    assert configure.arrival_door_parameters(cfg)['door_inside_plane_offset_m'] == .1

@@ -41,6 +41,7 @@ def test_selection_and_threshold_arguments(workspace, mode, choice):
     assert 'ARG:start_index:=2' in output
     assert 'ARG:loop:=true' in output
     assert 'ARG:navigation_only:=true' in output
+    assert 'ARG:stop_on_failure:=true' in output
     assert ('ARG:default_threshold:=2.0' in output) == (choice != '2')
     assert ('ARG:section_switch_distance:=2.0' in output) == (choice == '2')
     assert ('中間点の切替距離' in output) == (choice != '2')

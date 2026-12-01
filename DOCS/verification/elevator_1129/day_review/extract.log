@@ -1,0 +1,5 @@
+/home/koko-chan-nuc/rosbag2_data/1129last duration 1035.979385961 counts {'/rosout': 10248, '/initialpose': 5, '/parameter_events': 9}
+/elevator_entry_state first [] last []
+/elevator_safety_events first [] last []
+/elevator_manual_command first [] last []
+/elevator_experiment_result first [] last []

@@ -1,0 +1,84 @@
+2026-11-29 最新記録：退出へ進まない理由の再確認
+
+結論
+
+最新の「1129 atc6」はATC6の通常waypoint走行の記録で、取得した全区間に
+エレベーター関連トピックがない。そこで、直前の乗車を記録した
+14:05開始のbagも照合した。
+今回の乗車では、入室・閉扉・上昇・停止・停止後の開扉確認まで成立した。
+退出へ進まなかった直接の理由は、目的階の明示確認を制御側が受理していないこと。
+WAIT_DESTINATION / WAIT_EXPLICIT_FLOOR_CONFIRMATIONで待機し、
+到着側地図切替も退出ゴール送信も始まっていない。
+
+対象
+
+・最新 ~/rosbag2_data/1129 atc6/ のMCAPは調査開始時点で記録中。
+  原本の取得時点のサイズ60997632 byteを/tmpへコピーし、コピーだけをrecover。
+  読み出せた282.763秒を抽出。末尾の不完全レコードはコピー上で除外した。
+  snapshot.jsonに原本パス・取得時刻・ハッシュ・recover結果を保存。
+・この最新bagでは/elevator_entry_state、/elevator_door_state等の関連トピックは0。
+  rosoutにエレベーターノードのログもない。
+  14:12:48.938にATC6の90 waypointをWP1から読み込んだ記録がある。
+  このbagだけから、直前の自動退出が成功したと判断することはできない。
+・直前の乗車bagは、フォルダ名が1129の後ろにバックスラッシュの続くもの。
+  正確な原本パスはprevious_0.json / summary.jsonに保存。
+  記録長299.755秒、実行manifestはkuwa_ws2/records/runs/run_shj2b3vw/manifest.json。
+・直前の1129_ele_4は入室開始前、1129_ele_3は安全候補不足による乗車見送り。
+  今回の退出判定の主な根拠には、上記の実際に乗車したbagを用いた。
+
+直前の乗車の時系列（JST）
+
+14:06:49.281　入室ゴール要求。
+14:06:58.436　入室成功。Nav2 status=4、error_code=0。
+14:06:59.346　車体停止・INSIDE確認を得てWAIT_CLOSE。
+14:07:07.934　閉扉確定、WAIT_LIFT_START。
+14:07:12.819　IMUのUP_ACCELERATING_ESTIMATED。
+14:07:16.320　UP_BRAKING_ESTIMATED。
+14:07:20.319　STOPPED_ESTIMATED。
+14:07:21.433　停止継続確認、WAIT_DESTINATION。
+14:07:22.694　停止後のOPENを確定。
+14:07:23.132　制御の状態配信でもexit_door_observed_after_stop=true。
+14:08:48.634　開扉後の再閉扉により次行程WAIT_LIFT_STARTへ。
+14:09:09.218　SHUTDOWNで停止保持。
+14:09:13.201　手動stopを記録。
+
+確認待ちの証拠
+
+・14:07:22.132～14:08:48.132の状態配信87件は、すべてWAIT_DESTINATION。
+・87件すべてlift_cycle.confirmed=false。
+・うち86件は停止後の開扉を確認済み。
+・floor_confirmationイベントは0件。automatic_exit_authorized、
+  arrival_map_begin、arrival_exit_releasedも0件。
+・arrival_map_stageは全件null。arrival_map_ready=false。
+・/elevator_navigation_goalは1件で、入室用だけ。
+・ドアノードは停止後の開扉を確定しており、今回はその見逃しで待っていない。
+
+必要な操作と設定の対応
+
+・今回の起動設定はlift_auto_exit_after_stop_open=false、
+  lift_require_human_destination=true、arrival_exit_mode=manual。
+・停止と開扉を確認しても、目的階の人による明示確認が必要。
+  操作GUIの「③ 目的階への到着を確認」から端末の確認へ進み、
+  destination_floorが空欄の今回の設定ではEXITと入力する処理になっている。
+・確認を受理してREADY_EXITとなり、IMU停止・開扉等がそろうと
+  到着側の地図切替へ進む。その後、地図・自己位置・退出目標を確認し、
+  「④ 地図・退出目標を確認して退出を許可」を行う構成。
+・記録では確認が制御側へ受理されていないことを示す。
+  GUIを押したか、端末で入力を中断したか等の操作の真値までは断定しない。
+  bagにfloor confirmationトピックはなく、ローカルoperator監査記録にも
+  当日の送信記録はない。
+
+前回修正との関係
+
+・今回のrun_shj2b3vwは14:05:35に起動。
+  前回の再昇降修正の反映は14:15:34であり、この乗車記録より後。
+・manifestのlift_cycle.py / lift_cycle_ros.pyハッシュは前回修正前と一致し、
+  effective_entryにlift_allow_closed_continuationはない。
+  前回修正をこの乗車が実機検証した記録ではない。
+・今回は開扉まで確認できてから明示確認を待っており、前回の
+  開扉前の再昇降によるLIFT_MOVED_AFTER_STOPとは異なる停止箇所。
+・ディスク上の前回修正を使うには制御を起動し直す必要がある。
+  起動し直しても、現在の手動の目的階確認・退出許可は必要。
+
+本調査では原本bag・制御ソース・設定を変更せず、ROSへの接続・指令送信も行っていない。
+latest_exit/extract.pyを再使用し、抽出JSONとsummary.jsonの状態集計を照合した。

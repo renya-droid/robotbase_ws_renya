@@ -1,0 +1,31 @@
+arrival_geometry:
+  door_left_x: 2.219
+  door_left_y: 0.429
+  door_right_x: 2.219
+  door_right_y: -0.571
+  elevator_inside_sign: 1.0
+  use_door_based_elevator: true
+  use_elevator_polygon: true
+  elevator_polygon_x:
+  - 2.369
+  - 3.869
+  - 3.869
+  - 2.369
+  elevator_polygon_y:
+  - 0.529
+  - 0.529
+  - -0.821
+  - -0.821
+  elevator_x_min: 2.369
+  elevator_x_max: 3.869
+  elevator_y_min: -0.821
+  elevator_y_max: 0.529
+  elevator_local_x_min: -0.5
+  elevator_local_x_max: 0.55
+  elevator_local_y_min: 0.15
+  elevator_local_y_max: 1.45
+  door_front_local_x_min: -0.4
+  door_front_local_x_max: 0.4
+  door_front_local_y_min: 0.0
+  door_front_local_y_max: 0.5
+  map_yaml_path: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/maps/1124ele.yaml

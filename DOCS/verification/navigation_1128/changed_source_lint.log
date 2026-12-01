@@ -1,0 +1,9 @@
+
+3 files checked
+No problems found
+
+Checked files:
+
+* src/robotbase_waypoint/robotbase_waypoint/navigation_guard.py
+* src/robotbase_waypoint/robotbase_waypoint/waypoint_follow.py
+* src/robotbase_waypoint/test/test_navigation_guard.py

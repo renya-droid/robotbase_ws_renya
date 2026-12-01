@@ -1,0 +1,9 @@
+robot_workspace: ~/robotbase_ws_renya
+ros_domain_id: 54
+destination_floor: ''
+measurements_reviewed: true
+mux_config: ~/robotbase_ws_renya/params/real/twist_mux.yaml
+departure_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1124ele3F.yaml
+departure_wait_waypoint_number: 1
+arrival_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1124ele.yaml
+require_human_destination: true

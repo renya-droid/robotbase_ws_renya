@@ -63,7 +63,7 @@ global_costmap:
       # Hokuyoは足元用サブのためlocalのみで使用（屋外の無反射でクリアできず跡が残るため）。
       plugins: [static_layer, velodyne_obstacle_layer, inflation_layer]
       static_layer:
-        plugin: nav2_costmap_2d::StaticLayer
+        plugin: robotbase_costmap_plugins::AcknowledgedStaticLayer
         map_subscribe_transient_local: true
       velodyne_obstacle_layer:
         plugin: nav2_costmap_2d::ObstacleLayer

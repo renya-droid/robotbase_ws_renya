@@ -1,0 +1,48 @@
+{
+  "bag": "/home/koko-chan-nuc/rosbag2_data/1129-2",
+  "duration_s": 1305.759432075,
+  "start_jst": "2026-11-29T11:11:23.975268+09:00",
+  "method": "Complete bag, deployed classifier and confirmation callback, input freshness recomputed from original scan/pose receipts and stamps; lift gate armed by recorded boarding transition. Actual source hashes verified. No ROS nodes or robot outputs. Later original motion is held fixed; no hypothetical human floor confirmations are invented.",
+  "source_sha256": {
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_door_node.py": "2b0a88bd11e97b58356ff74b3fc7d230522e562f4c9b6e312b0fca323f49ed73",
+    "src/elevator_space_navigation/elevator_space_navigation/observation.py": "2bea256ec4b54c25852e4e048023510067daed1f37f359eb777e3272dca4537a",
+    "tools/configure.py": "19e57c2ccb9f5ade5ef0e42931f8e58212204816496f31b0c39e579d0727fe43",
+    "config/profiles/nakanoshima/entry.local.yaml": "2b28a02a016053456456c2c844306cc7ef1c0e249ce906cb5675c0d3635cc2c5",
+    "src/elevator_space_navigation/elevator_space_navigation/door_plane.py": "9a7a6f26fe85682b478e3b1d45160ab7203ea1a0370c3fd7a47f6e9c71742673",
+    "src/elevator_space_navigation/test/test_door_plane.py": "790373cbfac675c8bcad45ab85b72a2548fe226ba62e8f9a707182f8ba89ed8c"
+  },
+  "counts": {
+    "recorded": {
+      "UNKNOWN": 7935
+    },
+    "before": {
+      "UNKNOWN": 7935
+    },
+    "after": {
+      "UNKNOWN": 7935
+    }
+  },
+  "windows": {},
+  "window_counts": {
+    "recorded": {},
+    "before": {},
+    "after": {}
+  },
+  "original_raw_agreement": {
+    "True": 7935
+  },
+  "recomputed_health_agreement": {
+    "True": 7935
+  },
+  "armed_at": null,
+  "gate_history": {
+    "before": [],
+    "after": []
+  },
+  "imu_changes": [],
+  "confirmation_changes": {
+    "before": [],
+    "after": []
+  },
+  "final_gate": {}
+}

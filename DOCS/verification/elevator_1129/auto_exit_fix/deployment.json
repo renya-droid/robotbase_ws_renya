@@ -1,0 +1,13 @@
+{
+  "stamp_utc": "2026-11-29T05:32:20.601107+00:00",
+  "target": "/home/koko-chan-nuc/kuwa_ws2",
+  "sha256": {
+    "config/profiles/nakanoshima/entry.local.yaml": "7698821d8f1a92a6ccdcb1464dd2648c0a6ac84c74ef2c2a10241c122dace35c",
+    "config/profiles/nakanoshima/site.yaml": "efa7f7b1618db65ec905f31d5ef039c9f6b4ba9dc0a92000aef476c6105bbe67",
+    "config/profiles/nakanoshima/README.md": "f9d6973f9a46241ccb13b0378d2a5bc4186aa80320e93917c4b5203d86719cd3",
+    "tests/test_profiles.py": "7a75e540dd8ba4f0540bf6e29d288345bd29052d5e0ad91dc5cd67bbc9e20c04",
+    "src/elevator_space_navigation/test/test_nakanoshima_auto_exit.py": "a092467249887a43d5b42543efa32f9687af707b2947876ea040bc4c7dfa39f9",
+    "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py": "07ed6911d1535264168e52bbe912945b2d284ec7bff19819bfdd9b3c6635a850"
+  },
+  "note": "Enabled guarded automatic exit for nakanoshima and fixed before-exit doorway frame/barrier. No ROS commands, node launch or process restart."
+}

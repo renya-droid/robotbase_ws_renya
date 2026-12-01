@@ -1,0 +1,13 @@
+# 実機PCで編集。robot_workspaceは ~ を使用できます。
+robot_workspace: ~/robotbase_ws_renya
+ros_domain_id: 54
+# 研究では階番号を指定しない。IMU停止後の人による退出承認は必要。
+destination_floor: ''
+# 既存kuwa_wsの実測設定とNav2 footprintを照合して継承。新規実測済みという意味ではない。
+measurements_reviewed: true
+# 実際に起動するmuxの設定ファイル。単に別の参考ファイルを指定しないこと。
+mux_config: ~/robotbase_ws_renya/params/real/twist_mux.yaml
+departure_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1018.yaml
+departure_wait_waypoint_number: 10
+arrival_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1121way.yaml
+

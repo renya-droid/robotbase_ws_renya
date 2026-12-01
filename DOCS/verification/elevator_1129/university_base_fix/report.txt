@@ -1,0 +1,95 @@
+2026-11-29 中之島を大学currentの動作設定へ統一
+
+結果
+
+ユーザー指定どおり、kuwa_ws2/config/entry.local.yaml（大学current）を
+基準に中之島のentry設定を作り直し、検証済み7ファイルを実行先へ反映した。
+地図切替は「車体全体が退出して停止した後」。かご内ではATC4を使い、
+退出・停止後にATC6へ切り替える。GUIや制御の起動・再起動はしていない。
+
+原因と修正方針
+
+中之島の旧設定は、大学の動作設定をそのまま移す方式ではなく、
+新規現場の段階試験用ひな形に由来していた。ひな形は自動退出false、
+目的階の人による確認、退出前地図切替、map_only/manualの退出方式を使う。
+新規現場でこれらを必須にする設備上の理由が今回判明したわけではない。
+座標設定後にも試験用の動作差分が残ったことが、ユーザーの意図との不一致。
+
+今回の基準は大学で使うcurrentの現在の設定。大学の原本は変更していない。
+特定の過去bagと同じコミットへ制御コードを巻き戻した変更ではない。
+制御・ドア認識・IMU等の実装モジュールは今回編集していない。
+
+共通にした動作
+
+・switch_map_before_exit=false / switch_map_after_exit=true。
+・lift_auto_exit_after_stop_open=true。人のEXIT入力・退出許可待ちなし。
+・exit_keep_inward_heading=true。かご内向きの目標姿勢を保って退出する。
+・main_loop_period_sec=0.5、entry_prefer_forward_cost_weight=5.0。
+・Hokuyo入力、観測鮮度、停止保持、IMU閾値、待ち時間、車体寸法等はcurrentと同じ。
+・中之島だけのlift_allow_closed_continuation=trueは除去。
+  大学と同じ既定false。開扉前の再移動でも常に継続する設定にはしていない。
+・IMU設定ファイルもcurrentをそのままコピーした（数値は従来も一致）。
+
+現地差分として保持したもの
+
+・出発地図ATC4、到着地図ATC6、および到着座標ファイルの参照。
+・既存の中之島の扉端点、かごの凹多角形、探索範囲、ドア前禁止範囲。
+・出発側ATC4 waypoint146と到着側ATC6 waypoint1への経路指定。
+・door_inside_plane_offset_m=0.21。
+  これは記録から求めた内側の扉観測面の位置であり、幾何校正として保持した。
+  閉扉帯や確定時間は大学と同じ。これを0へ戻すと午前の閉扉見逃しが再発し得る。
+・site.yamlとarrival.local.yamlは今回変更していない。
+
+設定の一致を担保する回帰テストを追加。全Entry/Doorパラメーターを比較し、
+明示した地図・幾何座標・扉内側面以外の差分があると失敗する。
+省略による既定値の違いも見逃さないよう、比較対象の辞書をそのまま照合した。
+
+検証
+
+・作業コピー：プロファイル、記録設定、制御、IMUの606件成功。
+  配布にない研究用依存に関係する3モジュールは従来と同じく除外。
+・大学currentと中之島の両方で、停止後開扉による自動許可、
+  車体がドア通過中／移動中には地図を切り替えないこと、
+  車体全体の退出・停止後に切替を開始することをオフライン検証。
+・到着初期姿勢は退出目標の固定yawではなく、退出停止時の実測姿勢を
+  扉基準で到着座標へ変換することを前進／後退の両ケースで確認。
+・切替要求先が選択プロファイルのATC6であることを確認。
+・汎用の退出前地図切替機能の回帰試験も保持した。
+  そのfixtureだけで退出前切替を明示指定し、中之島の実行設定とは区別した。
+・最後の乗車bagのIMU・扉記録を新設定のLiftCycleへ入力すると、
+  14:07:22.694の開扉確定で人の確認を注入せずREADY_EXITに進む。
+  そのbagには実際の退出・退出後地図切替はないため、物理的完走の実証ではない。
+・反映した7ファイルのSHA256が検証済みコピーと一致。
+  大学側のentry/imu/site、中之島のsite/arrival座標の原本ハッシュは不変。
+・反映後にも関連テスト、configure.py check、対象のgit diff --checkを実施。
+
+反映ファイル
+
+config/profiles/nakanoshima/entry.local.yaml
+config/profiles/nakanoshima/imu.local.yaml
+config/profiles/nakanoshima/README.md
+tests/test_profiles.py
+src/elevator_space_navigation/test/test_exit_map_switch.py
+src/elevator_space_navigation/test/test_nakanoshima_auto_exit.py
+src/elevator_space_navigation/test/test_arrival_geometry.py
+
+次回の適用
+
+GUIと制御を起動し直し、nakanoshimaを選ぶ。
+新しい実行manifestで退出前切替false、退出後切替true、自動退出trueを確認。
+既に起動中のプロセスにはファイル変更だけでは反映されない。
+実機完走は未実施。ATC4の地図で退出できることと、退出停止後のATC6への
+切替・自己位置確認・waypoint引継ぎは実際の記録で確認が必要。
+
+成果物
+
+before/、baseline_sha256.json：反映前の7ファイル。
+baseline_config_sha256.json：大学の基準設定と中之島の保持した座標等のハッシュ。
+workspace/：最新ソースに基づく検証コピー。
+university_base.patch、after_sha256.json：変更差分と反映対象ハッシュ。
+package_tests.log、deployed_tests.log：検証結果。
+replay_result.json：最後の乗車bagを使った自動退出許可の比較。
+deploy.py、deployment.json、deployed_verification.json：競合確認付き反映と一致確認。
+
+原本bag・大学側設定・制御実装は未変更。
+ROS接続、速度・Nav2アクション送信、実機ノード起動・再起動はしていない。

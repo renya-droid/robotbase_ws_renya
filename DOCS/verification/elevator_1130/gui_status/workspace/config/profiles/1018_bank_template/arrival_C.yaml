@@ -1,0 +1,32 @@
+# Map-derived draft. Confirm physical 13F geometry before use.
+arrival_geometry:
+  door_left_x: -0.182474
+  door_left_y: 6.267693
+  door_right_x: 0.166542
+  door_right_y: 7.355069
+  elevator_inside_sign: 1.0
+  use_door_based_elevator: true
+  use_elevator_polygon: true
+  elevator_polygon_x:
+  - 0.028072
+  - -1.394342
+  - -1.960051
+  - -0.637532
+  elevator_polygon_y:
+  - 7.886063
+  - 8.27583
+  - 6.359071
+  - 5.952016
+  elevator_x_min: -1.960051
+  elevator_x_max: 0.028072
+  elevator_y_min: 5.952016
+  elevator_y_max: 8.27583
+  elevator_local_x_min: -1.03
+  elevator_local_x_max: 1.04
+  elevator_local_y_min: 0.29
+  elevator_local_y_max: 1.77
+  door_front_local_x_min: -0.55
+  door_front_local_x_max: 0.55
+  door_front_local_y_min: 0.0
+  door_front_local_y_max: 0.6
+  map_yaml_path: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/maps/1018_13F.yaml

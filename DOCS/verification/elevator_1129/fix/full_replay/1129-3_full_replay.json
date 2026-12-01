@@ -1,0 +1,936 @@
+{
+  "bag": "/home/koko-chan-nuc/rosbag2_data/1129-3",
+  "duration_s": 1737.778980465,
+  "start_jst": "2026-11-29T11:34:52.403942+09:00",
+  "method": "Complete bag, deployed classifier and confirmation callback, input freshness recomputed from original scan/pose receipts and stamps; lift gate armed by recorded boarding transition. Actual source hashes verified. No ROS nodes or robot outputs. Later original motion is held fixed; no hypothetical human floor confirmations are invented.",
+  "source_sha256": {
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_door_node.py": "2b0a88bd11e97b58356ff74b3fc7d230522e562f4c9b6e312b0fca323f49ed73",
+    "src/elevator_space_navigation/elevator_space_navigation/observation.py": "2bea256ec4b54c25852e4e048023510067daed1f37f359eb777e3272dca4537a",
+    "tools/configure.py": "19e57c2ccb9f5ade5ef0e42931f8e58212204816496f31b0c39e579d0727fe43",
+    "config/profiles/nakanoshima/entry.local.yaml": "2b28a02a016053456456c2c844306cc7ef1c0e249ce906cb5675c0d3635cc2c5",
+    "src/elevator_space_navigation/elevator_space_navigation/door_plane.py": "9a7a6f26fe85682b478e3b1d45160ab7203ea1a0370c3fd7a47f6e9c71742673",
+    "src/elevator_space_navigation/test/test_door_plane.py": "790373cbfac675c8bcad45ab85b72a2548fe226ba62e8f9a707182f8ba89ed8c"
+  },
+  "counts": {
+    "recorded": {
+      "UNKNOWN": 11445,
+      "BLOCKED": 2925,
+      "OPEN": 1697,
+      "CLOSED": 1105
+    },
+    "before": {
+      "UNKNOWN": 11444,
+      "BLOCKED": 2926,
+      "OPEN": 1694,
+      "CLOSED": 1108
+    },
+    "after": {
+      "UNKNOWN": 11601,
+      "BLOCKED": 2585,
+      "OPEN": 1647,
+      "CLOSED": 1339
+    }
+  },
+  "windows": {
+    "outside_closed": [
+      1460,
+      1490
+    ],
+    "outside_open": [
+      1503,
+      1507
+    ],
+    "inside_closed": [
+      1527,
+      1535
+    ],
+    "inside_open": [
+      1540,
+      1545
+    ],
+    "after_first_stop": [
+      1536.18733,
+      1605
+    ],
+    "yaw_change": [
+      1605,
+      1623
+    ],
+    "later_motion": [
+      1640,
+      1737.8
+    ]
+  },
+  "window_counts": {
+    "recorded": {
+      "outside_closed": {
+        "CLOSED": 299
+      },
+      "outside_open": {
+        "OPEN": 40
+      },
+      "inside_closed": {
+        "BLOCKED": 80
+      },
+      "inside_open": {
+        "OPEN": 50
+      },
+      "after_first_stop": {
+        "BLOCKED": 201,
+        "CLOSED": 32,
+        "OPEN": 450
+      },
+      "yaw_change": {
+        "BLOCKED": 27,
+        "OPEN": 148,
+        "CLOSED": 5
+      },
+      "later_motion": {
+        "OPEN": 234,
+        "BLOCKED": 567,
+        "UNKNOWN": 169,
+        "CLOSED": 3
+      }
+    },
+    "before": {
+      "outside_closed": {
+        "CLOSED": 299
+      },
+      "outside_open": {
+        "OPEN": 40
+      },
+      "inside_closed": {
+        "BLOCKED": 80
+      },
+      "inside_open": {
+        "OPEN": 50
+      },
+      "after_first_stop": {
+        "BLOCKED": 201,
+        "CLOSED": 32,
+        "OPEN": 450
+      },
+      "yaw_change": {
+        "BLOCKED": 27,
+        "OPEN": 148,
+        "CLOSED": 5
+      },
+      "later_motion": {
+        "OPEN": 234,
+        "BLOCKED": 567,
+        "UNKNOWN": 169,
+        "CLOSED": 3
+      }
+    },
+    "after": {
+      "outside_closed": {
+        "CLOSED": 299
+      },
+      "outside_open": {
+        "OPEN": 40
+      },
+      "inside_closed": {
+        "CLOSED": 80
+      },
+      "inside_open": {
+        "OPEN": 50
+      },
+      "after_first_stop": {
+        "CLOSED": 111,
+        "BLOCKED": 101,
+        "OPEN": 471
+      },
+      "yaw_change": {
+        "BLOCKED": 28,
+        "OPEN": 152
+      },
+      "later_motion": {
+        "OPEN": 219,
+        "BLOCKED": 553,
+        "CLOSED": 6,
+        "UNKNOWN": 195
+      }
+    }
+  },
+  "original_raw_agreement": {
+    "True": 17165,
+    "False": 7
+  },
+  "recomputed_health_agreement": {
+    "False": 8,
+    "True": 17164
+  },
+  "armed_at": 1519.8387579917908,
+  "gate_history": {
+    "before": [
+      {
+        "t": 1519.8387579917908,
+        "jst": "2026-11-29T12:00:12.242+09:00",
+        "phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR",
+        "leg_id": 0,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1699.9264731407166,
+        "jst": "2026-11-29T12:03:12.330+09:00",
+        "phase": "FAULT",
+        "reason": "LIFT_WAIT_TIMEOUT",
+        "leg_id": 0,
+        "exit_door_observed_after_stop": false
+      }
+    ],
+    "after": [
+      {
+        "t": 1519.8387579917908,
+        "jst": "2026-11-29T12:00:12.242+09:00",
+        "phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR",
+        "leg_id": 0,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1522.626939535141,
+        "jst": "2026-11-29T12:00:15.030+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_FRESH_STOPPED_BASELINE",
+        "leg_id": 1,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1522.6873807907104,
+        "jst": "2026-11-29T12:00:15.091+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_ACCELERATION_AFTER_CLOSED",
+        "leg_id": 1,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1527.6872386932373,
+        "jst": "2026-11-29T12:00:20.091+09:00",
+        "phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_STARTED",
+        "leg_id": 1,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1536.1873304843903,
+        "jst": "2026-11-29T12:00:28.591+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "leg_id": 1,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1538.6269071102142,
+        "jst": "2026-11-29T12:00:31.030+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "leg_id": 1,
+        "exit_door_observed_after_stop": true
+      },
+      {
+        "t": 1563.126940727234,
+        "jst": "2026-11-29T12:00:55.530+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "NEXT_LEG_NEEDS_NEW_EVIDENCE",
+        "leg_id": 2,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1563.1870906352997,
+        "jst": "2026-11-29T12:00:55.591+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_ACCELERATION_AFTER_CLOSED",
+        "leg_id": 2,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1607.1871140003204,
+        "jst": "2026-11-29T12:01:39.591+09:00",
+        "phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_STARTED",
+        "leg_id": 2,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1611.6871592998505,
+        "jst": "2026-11-29T12:01:44.091+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "leg_id": 2,
+        "exit_door_observed_after_stop": false
+      },
+      {
+        "t": 1611.7264504432678,
+        "jst": "2026-11-29T12:01:44.130+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "leg_id": 2,
+        "exit_door_observed_after_stop": true
+      },
+      {
+        "t": 1618.1870913505554,
+        "jst": "2026-11-29T12:01:50.591+09:00",
+        "phase": "FAULT",
+        "reason": "LIFT_MOVED_AFTER_STOP",
+        "leg_id": 2,
+        "exit_door_observed_after_stop": true
+      }
+    ]
+  },
+  "imu_changes": [
+    [
+      1520.187329530716,
+      "STOPPED_ESTIMATED"
+    ],
+    [
+      1527.6872386932373,
+      "UP_ACCELERATING_ESTIMATED"
+    ],
+    [
+      1530.6871712207794,
+      "UP_CRUISING_ESTIMATED"
+    ],
+    [
+      1531.1874153614044,
+      "UP_BRAKING_ESTIMATED"
+    ],
+    [
+      1535.1872735023499,
+      "STOPPED_ESTIMATED"
+    ],
+    [
+      1607.1871140003204,
+      "UP_ACCELERATING_ESTIMATED"
+    ],
+    [
+      1607.6871898174286,
+      "UP_BRAKING_ESTIMATED"
+    ],
+    [
+      1610.6870818138123,
+      "STOPPED_ESTIMATED"
+    ],
+    [
+      1618.1870913505554,
+      "DOWN_ACCELERATING_ESTIMATED"
+    ],
+    [
+      1618.687081336975,
+      "DOWN_CRUISING_ESTIMATED"
+    ],
+    [
+      1619.1872034072876,
+      "DOWN_BRAKING_ESTIMATED"
+    ],
+    [
+      1621.1871509552002,
+      "STOPPED_ESTIMATED"
+    ]
+  ],
+  "confirmation_changes": {
+    "before": [
+      {
+        "t": 882.4584541320801,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 883.1582446098328,
+        "confirmed": null
+      },
+      {
+        "t": 884.2583749294281,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 887.0589094161987,
+        "confirmed": null
+      },
+      {
+        "t": 892.4586174488068,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 895.1582946777344,
+        "confirmed": null
+      },
+      {
+        "t": 897.8587646484375,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 898.4583086967468,
+        "confirmed": null
+      },
+      {
+        "t": 936.9583129882812,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 937.058744430542,
+        "confirmed": null
+      },
+      {
+        "t": 969.2583634853363,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 970.1601288318634,
+        "confirmed": null
+      },
+      {
+        "t": 978.9590060710907,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 986.4583094120026,
+        "confirmed": null
+      },
+      {
+        "t": 991.2584915161133,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 991.8588683605194,
+        "confirmed": null
+      },
+      {
+        "t": 1030.7618684768677,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1030.8584520816803,
+        "confirmed": null
+      },
+      {
+        "t": 1033.7584919929504,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1037.3580508232117,
+        "confirmed": null
+      },
+      {
+        "t": 1039.7584517002106,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1041.25825715065,
+        "confirmed": null
+      },
+      {
+        "t": 1062.658786535263,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1063.9583232402802,
+        "confirmed": null
+      },
+      {
+        "t": 1067.7587251663208,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1074.7583739757538,
+        "confirmed": null
+      },
+      {
+        "t": 1081.1582839488983,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1092.2586688995361,
+        "confirmed": null
+      },
+      {
+        "t": 1403.4269711971283,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1443.6264972686768,
+        "confirmed": null
+      },
+      {
+        "t": 1444.7265319824219,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1452.0266089439392,
+        "confirmed": null
+      },
+      {
+        "t": 1453.1268937587738,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1495.027352809906,
+        "confirmed": null
+      },
+      {
+        "t": 1496.1264851093292,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1499.2269263267517,
+        "confirmed": null
+      },
+      {
+        "t": 1502.7265720367432,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1511.82621717453,
+        "confirmed": null
+      },
+      {
+        "t": 1513.327044248581,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1515.426470041275,
+        "confirmed": null
+      },
+      {
+        "t": 1539.0285172462463,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1562.2265520095825,
+        "confirmed": null
+      },
+      {
+        "t": 1565.7276871204376,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1578.8264739513397,
+        "confirmed": null
+      },
+      {
+        "t": 1582.7267785072327,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1586.6268389225006,
+        "confirmed": null
+      },
+      {
+        "t": 1596.026535987854,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1596.6268441677094,
+        "confirmed": null
+      },
+      {
+        "t": 1606.6265001296997,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1618.3264870643616,
+        "confirmed": null
+      },
+      {
+        "t": 1620.126737356186,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1621.1269309520721,
+        "confirmed": null
+      },
+      {
+        "t": 1630.026963710785,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1633.026621580124,
+        "confirmed": null
+      },
+      {
+        "t": 1634.526542186737,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1639.0266799926758,
+        "confirmed": null
+      },
+      {
+        "t": 1640.7265286445618,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1641.4264957904816,
+        "confirmed": null
+      },
+      {
+        "t": 1644.826516866684,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1645.626442193985,
+        "confirmed": null
+      },
+      {
+        "t": 1689.5265820026398,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1690.8270511627197,
+        "confirmed": null
+      },
+      {
+        "t": 1711.1264383792877,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1716.6267459392548,
+        "confirmed": null
+      },
+      {
+        "t": 1733.0268423557281,
+        "confirmed": "OPEN"
+      }
+    ],
+    "after": [
+      {
+        "t": 882.4584541320801,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 883.1582446098328,
+        "confirmed": null
+      },
+      {
+        "t": 884.2583749294281,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 887.0589094161987,
+        "confirmed": null
+      },
+      {
+        "t": 892.4586174488068,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 895.1582946777344,
+        "confirmed": null
+      },
+      {
+        "t": 897.8587646484375,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 898.4583086967468,
+        "confirmed": null
+      },
+      {
+        "t": 935.7583570480347,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 937.3607249259949,
+        "confirmed": null
+      },
+      {
+        "t": 969.2583634853363,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 970.1601288318634,
+        "confirmed": null
+      },
+      {
+        "t": 978.9590060710907,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 986.4583094120026,
+        "confirmed": null
+      },
+      {
+        "t": 1030.1883702278137,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1031.260163784027,
+        "confirmed": null
+      },
+      {
+        "t": 1032.7583594322205,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1033.0586109161377,
+        "confirmed": null
+      },
+      {
+        "t": 1034.8591725826263,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1035.7587838172913,
+        "confirmed": null
+      },
+      {
+        "t": 1039.7584517002106,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1041.25825715065,
+        "confirmed": null
+      },
+      {
+        "t": 1067.7587251663208,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1074.7583739757538,
+        "confirmed": null
+      },
+      {
+        "t": 1088.0583910942078,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1092.9587454795837,
+        "confirmed": null
+      },
+      {
+        "t": 1094.8589613437653,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1096.1582810878754,
+        "confirmed": null
+      },
+      {
+        "t": 1403.4269711971283,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1443.6264972686768,
+        "confirmed": null
+      },
+      {
+        "t": 1444.7265319824219,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1452.0266089439392,
+        "confirmed": null
+      },
+      {
+        "t": 1453.1268937587738,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1495.027352809906,
+        "confirmed": null
+      },
+      {
+        "t": 1496.1264851093292,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1499.2269263267517,
+        "confirmed": null
+      },
+      {
+        "t": 1502.7265720367432,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1511.82621717453,
+        "confirmed": null
+      },
+      {
+        "t": 1514.1274273395538,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1515.826575756073,
+        "confirmed": null
+      },
+      {
+        "t": 1522.626939535141,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1525.9271306991577,
+        "confirmed": null
+      },
+      {
+        "t": 1527.0274078845978,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1536.3269519805908,
+        "confirmed": null
+      },
+      {
+        "t": 1538.6269071102142,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1562.1264293193817,
+        "confirmed": null
+      },
+      {
+        "t": 1563.126940727234,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1564.7268900871277,
+        "confirmed": null
+      },
+      {
+        "t": 1565.7276871204376,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1578.9264760017395,
+        "confirmed": null
+      },
+      {
+        "t": 1582.526554107666,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1587.0265669822693,
+        "confirmed": null
+      },
+      {
+        "t": 1588.2269203662872,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1592.0265452861786,
+        "confirmed": null
+      },
+      {
+        "t": 1596.026535987854,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1596.6268441677094,
+        "confirmed": null
+      },
+      {
+        "t": 1603.2265157699585,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1603.4265155792236,
+        "confirmed": null
+      },
+      {
+        "t": 1604.6265585422516,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1604.826580286026,
+        "confirmed": null
+      },
+      {
+        "t": 1606.7265756130219,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1618.6267926692963,
+        "confirmed": null
+      },
+      {
+        "t": 1620.0264139175415,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1621.2264502048492,
+        "confirmed": null
+      },
+      {
+        "t": 1627.9268538951874,
+        "confirmed": "CLOSED"
+      },
+      {
+        "t": 1628.0325603485107,
+        "confirmed": null
+      },
+      {
+        "t": 1630.128919839859,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1630.7263309955597,
+        "confirmed": null
+      },
+      {
+        "t": 1634.7266223430634,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1639.0266799926758,
+        "confirmed": null
+      },
+      {
+        "t": 1640.7265286445618,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1641.6265494823456,
+        "confirmed": null
+      },
+      {
+        "t": 1689.5265820026398,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1690.8270511627197,
+        "confirmed": null
+      },
+      {
+        "t": 1711.1264383792877,
+        "confirmed": "OPEN"
+      },
+      {
+        "t": 1716.6267459392548,
+        "confirmed": null
+      },
+      {
+        "t": 1733.0268423557281,
+        "confirmed": "OPEN"
+      }
+    ]
+  },
+  "final_gate": {
+    "before": {
+      "phase": "FAULT",
+      "reason": "LIFT_WAIT_TIMEOUT",
+      "operation_id": "be3f2ad8c5894792b69d0d1c315f9969",
+      "leg_id": 0,
+      "arrival_id": "",
+      "confirmed": false,
+      "packet_state": "STOPPED_ESTIMATED",
+      "last_stamp": 1795921392.08157,
+      "exit_door_after_stop": true,
+      "auto_exit_after_stop_open": false,
+      "stop_confirmed_at": null,
+      "exit_door_observed_after_stop": false
+    },
+    "after": {
+      "phase": "FAULT",
+      "reason": "LIFT_MOVED_AFTER_STOP",
+      "operation_id": "00def04f95e7487fa7c3ec6000a19545",
+      "leg_id": 2,
+      "arrival_id": "",
+      "confirmed": false,
+      "packet_state": "DOWN_ACCELERATING_ESTIMATED",
+      "last_stamp": 1795921310.589388,
+      "exit_door_after_stop": true,
+      "auto_exit_after_stop_open": false,
+      "stop_confirmed_at": 1611.6871592998505,
+      "exit_door_observed_after_stop": true
+    }
+  }
+}

@@ -1,0 +1,78 @@
+2026-11-29 乗車後の閉扉判定修正・反映結果
+
+結果
+
+kuwa_ws2の実行ソースとnakanoshimaプロファイルへ修正を反映した。
+同じ1129-3の記録入力によるオフライン比較で、修正前に再現したWAIT_CLOSEの
+停滞を解消し、閉扉確認→昇降開始→減速・停止確認→WAIT_DESTINATIONまで進んだ。
+実機走行による検証は未実施。既に起動中のプロセスには再起動が必要。
+
+実装
+
+・door_inside_plane_offset_mパラメーターを追加。既定値は0m。
+  nakanoshimaの出発側ドア認識だけ、bagの観測に基づく0.21mを設定。
+・元の開口線を外側の観測面とし、車体基準点が内側にあるときは
+  inside軸方向へ0.21m移した面でドアを判定する。
+  閉扉幅±0.15m、比率しきい値、確定1秒を保持。
+・通過中の車体基準点が両面の間～内側面から5cm以内にある場合はUNKNOWN。
+・従来のray判定とobservation_guard側の判定に共通の面選択を適用。
+・かご外周、開口の幾何座標、Nav2の目標・コストマップはこの補正で動かさない。
+・出発側の面補正は到着側へ自動継承しない。到着側は独立して明示設定できる。
+  従来の他プロファイルは既定値0mで動作する。
+・昇降の閉扉必須条件と、到着階の明示確認は維持。
+  IMU・EKFや自動退出の設定は変更していない。
+
+bag検証
+
+・replay.pyで元MCAPの/scan3、/amcl_pose、/elevator_door_state、
+  /elevator_imu_monitor/stateを読み、実装そのもののclassify_door_state、
+  update_door_state、LiftCycleへ入力した。
+・入力の健全性は記録されたドア状態のhealthを使用。確認時計は記録時刻に置換。
+  ROSノード、DDS通信、速度・アクション送信は起動していない。
+  Nav2・AMCLを動かした全システム再現ではなく、記録入力での状態機械比較。
+・外側の閉扉1460～1490秒：修正前後とも299/299件CLOSED。
+  外側の開扉1503～1507秒：修正前後とも40/40件OPEN。
+・内側の閉扉1527～1535秒：修正前80/80件BLOCKED、修正後80/80件CLOSED。
+  内側の開扉1540～1545秒：修正前後とも50/50件OPEN。
+・修正後は1522.627秒で乗車後の閉扉確定、1527.687秒で昇降開始、
+  1536.187秒で停止確認後のWAIT_DESTINATIONへ進む。
+  修正前は同区間WAIT_CLOSEから進まない。
+・反映後ソースでも同じ検証が成功。deployed_replay.json参照。
+
+その他の検証
+
+・作業用コピーでエレベーター制御とIMU監視のパッケージテスト全体：
+  529件成功、3件スキップ。package_tests.log参照。
+・新規テストは回転したドア座標系、内外の開閉、通過中UNKNOWN、無効な補正値、
+  欠測、既定値0、到着側補正の分離を含む。
+・反映後、実ファイルに対する関係テスト45件成功。deployed_tests.log参照。
+・nakanoshimaのconfigure.py check：作業コピーと反映後の両方で成功。
+・既存install/local_setup.bashから新モジュールをimportでき、
+  build内のpackageディレクトリはsrcへのsymlinkであることを確認。
+  このPython変更は再ビルド不要。稼働中のエレベーター認識・制御は停止後再起動する。
+・6ファイルの反映内容は検証済みファイルのSHA256と一致。
+  両workspaceのgit diff --check成功。
+
+変更先（/home/koko-chan-nuc/kuwa_ws2 配下）
+
+・src/elevator_space_navigation/elevator_space_navigation/door_plane.py（新規）
+・src/elevator_space_navigation/elevator_space_navigation/elevator_door_node.py
+・src/elevator_space_navigation/elevator_space_navigation/observation.py
+・tools/configure.py
+・config/profiles/nakanoshima/entry.local.yaml
+・src/elevator_space_navigation/test/test_door_plane.py（新規）
+
+保持した成果物
+
+・before/：変更前の4ファイル。作業開始前の未コミット差分も含む、その時点の原本。
+・after/：反映した6ファイル。door_plane.patchは本修正だけの差分。
+・baseline_sha256.json / after_sha256.json：上書き前提と反映ファイルのハッシュ。
+・deploy.py：変更前ハッシュを照合して反映。他の作業差分は維持した。
+  kuwa_ws2は書込み許可範囲外のため、権限承認を得て反映した。
+
+実機で残る確認
+
+・0.21mはこのbagに対する校正値。別の停止位置・自己位置誤差・ドア形状まで
+  一律に正しいことを示すものではない。停止状態で内外の開閉とconfirmed値を確認する。
+・後半のIMU角速度積分に対応する約101度の方位変化は別問題として残る。
+  本修正はその問題や、到着階での自動走行全体を解決・検証したものではない。

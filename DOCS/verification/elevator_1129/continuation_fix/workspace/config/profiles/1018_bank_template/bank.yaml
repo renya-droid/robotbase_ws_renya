@@ -1,0 +1,150 @@
+# 1019ele image-derived draft in the 1018 coordinate frame.
+# IDs 1-5 mean A,B,C,E,F positions, not physical car numbers.
+# site.yaml explicitly permits an unreviewed trial; coordinates remain estimates.
+elevators:
+- id: 1
+  door_topic: /elevator_bank/door_ev1
+  approach:
+  - 3.325052
+  - 13.683521
+  - 2.831009
+  arrival_geometry_file: arrival_A.yaml
+  arrival_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1126.yaml
+  parameters:
+    door_left_x: 1.817526
+    door_left_y: 13.567693
+    door_right_x: 2.166542
+    door_right_y: 14.655069
+    elevator_inside_sign: 1.0
+    elevator_local_x_min: -1.03
+    elevator_local_x_max: 1.04
+    elevator_local_y_min: 0.29
+    elevator_local_y_max: 1.77
+    use_elevator_polygon: true
+    elevator_polygon_x:
+    - 2.028072
+    - 0.605658
+    - 0.039949
+    - 1.362468
+    elevator_polygon_y:
+    - 15.186063
+    - 15.57583
+    - 13.659071
+    - 13.252016
+- id: 2
+  door_topic: /elevator_bank/door_ev2
+  approach:
+  - 2.225052
+  - 10.033521
+  - 2.831009
+  arrival_geometry_file: arrival_B.yaml
+  arrival_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1126.yaml
+  parameters:
+    door_left_x: 0.717526245117
+    door_left_y: 9.917693328857
+    door_right_x: 1.066542434692
+    door_right_y: 11.005068969727
+    elevator_inside_sign: 1.0
+    elevator_local_x_min: -1.03
+    elevator_local_x_max: 1.04
+    elevator_local_y_min: 0.29
+    elevator_local_y_max: 1.77
+    use_elevator_polygon: true
+    elevator_polygon_x:
+    - 0.928071784973
+    - -0.494342041016
+    - -1.06005115509
+    - 0.262468147278
+    elevator_polygon_y:
+    - 11.53606338501
+    - 11.925830078125
+    - 10.009070587158
+    - 9.602015686035
+- id: 3
+  door_topic: /elevator_bank/door_ev3
+  approach:
+  - 1.325052
+  - 6.383521
+  - 2.831009
+  arrival_geometry_file: arrival_C.yaml
+  arrival_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1126.yaml
+  parameters:
+    door_left_x: -0.182474
+    door_left_y: 6.267693
+    door_right_x: 0.166542
+    door_right_y: 7.355069
+    elevator_inside_sign: 1.0
+    elevator_local_x_min: -1.03
+    elevator_local_x_max: 1.04
+    elevator_local_y_min: 0.29
+    elevator_local_y_max: 1.77
+    use_elevator_polygon: true
+    elevator_polygon_x:
+    - 0.028072
+    - -1.394342
+    - -1.960051
+    - -0.637532
+    elevator_polygon_y:
+    - 7.886063
+    - 8.27583
+    - 6.359071
+    - 5.952016
+- id: 4
+  door_topic: /elevator_bank/door_ev4
+  approach:
+  - 4.591982
+  - 12.65286
+  - -0.310584
+  arrival_geometry_file: arrival_E.yaml
+  arrival_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1126.yaml
+  parameters:
+    door_left_x: 6.099508
+    door_left_y: 12.768688
+    door_right_x: 5.750492
+    door_right_y: 11.681312
+    elevator_inside_sign: 1.0
+    elevator_local_x_min: -1.03
+    elevator_local_x_max: 1.04
+    elevator_local_y_min: 0.29
+    elevator_local_y_max: 1.77
+    use_elevator_polygon: true
+    elevator_polygon_x:
+    - 5.888963
+    - 7.311376
+    - 7.877085
+    - 6.554566
+    elevator_polygon_y:
+    - 11.150318
+    - 10.760551
+    - 12.677311
+    - 13.084365
+- id: 5
+  door_topic: /elevator_bank/door_ev5
+  approach:
+  - 3.991982
+  - 9.55286
+  - -0.310584
+  arrival_geometry_file: arrival_F.yaml
+  arrival_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1126.yaml
+  parameters:
+    door_left_x: 5.499508
+    door_left_y: 9.668688
+    door_right_x: 5.150492
+    door_right_y: 8.581312
+    elevator_inside_sign: 1.0
+    elevator_local_x_min: -1.03
+    elevator_local_x_max: 1.04
+    elevator_local_y_min: 0.29
+    elevator_local_y_max: 1.77
+    use_elevator_polygon: true
+    elevator_polygon_x:
+    - 5.288963
+    - 6.711376
+    - 7.277085
+    - 5.954566
+    elevator_polygon_y:
+    - 8.050318
+    - 7.660551
+    - 9.577311
+    - 9.984365
+wait_timeout_sec: 90.0

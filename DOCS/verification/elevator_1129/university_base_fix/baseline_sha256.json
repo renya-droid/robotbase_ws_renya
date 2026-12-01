@@ -1,0 +1,9 @@
+{
+  "config/profiles/nakanoshima/entry.local.yaml": "7698821d8f1a92a6ccdcb1464dd2648c0a6ac84c74ef2c2a10241c122dace35c",
+  "config/profiles/nakanoshima/imu.local.yaml": "81e11531b24d1ef4c815fcd4f04a3edece0f6757eadab5dc908c3cb9c46dce8e",
+  "config/profiles/nakanoshima/README.md": "f9d6973f9a46241ccb13b0378d2a5bc4186aa80320e93917c4b5203d86719cd3",
+  "tests/test_profiles.py": "7a75e540dd8ba4f0540bf6e29d288345bd29052d5e0ad91dc5cd67bbc9e20c04",
+  "src/elevator_space_navigation/test/test_exit_map_switch.py": "387fbfb0fbcd2ed742a27779fe75d7912ba99024dd6aea5b4b44c25800b5982c",
+  "src/elevator_space_navigation/test/test_nakanoshima_auto_exit.py": "a092467249887a43d5b42543efa32f9687af707b2947876ea040bc4c7dfa39f9",
+  "src/elevator_space_navigation/test/test_arrival_geometry.py": "9376a7df0b672d66a341fc04b95fe3c7b7048ed67d01dc543e91cd15e2c18848"
+}

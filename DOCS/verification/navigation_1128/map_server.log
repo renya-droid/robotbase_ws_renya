@@ -1,0 +1,50 @@
+[WARN] [1795871676.509243976] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795871676.509278761] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795871676.523456335] [map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795871676.523532308] [map_server]: Creating
+[INFO] [1795871676.704464762] [map_server]: Configuring
+[INFO] [1795871676.704531819] [map_io]: Loading yaml file: /tmp/robotbase_map_handoff_x1g2ny67/atc2.yaml
+[INFO] [1795871676.704706423] [map_io]: resolution: 0.05
+[INFO] [1795871676.704714025] [map_io]: origin[0]: 0
+[INFO] [1795871676.704717051] [map_io]: origin[1]: 0
+[INFO] [1795871676.704719761] [map_io]: origin[2]: 0
+[INFO] [1795871676.704723277] [map_io]: free_thresh: 0.25
+[INFO] [1795871676.704726198] [map_io]: occupied_thresh: 0.65
+[INFO] [1795871676.704730194] [map_io]: mode: trinary
+[INFO] [1795871676.704734004] [map_io]: negate: 0
+[INFO] [1795871676.704852107] [map_io]: Loading image_file: /tmp/robotbase_map_handoff_x1g2ny67/atc2.pgm
+[INFO] [1795871676.705007203] [map_io]: Read map /tmp/robotbase_map_handoff_x1g2ny67/atc2.pgm: 10 X 10 map @ 0.05 m/cell
+[INFO] [1795871676.711519968] [map_server]: Activating
+[INFO] [1795871676.711701471] [map_server]: Creating bond (map_server) to lifecycle manager.
+[INFO] [1795871676.716715849] [map_server]: Handling LoadMap request
+[INFO] [1795871676.716756805] [map_io]: Loading yaml file: /tmp/robotbase_map_handoff_x1g2ny67/atc4.yaml
+[INFO] [1795871676.716855395] [map_io]: resolution: 0.05
+[INFO] [1795871676.716862506] [map_io]: origin[0]: 0
+[INFO] [1795871676.716865277] [map_io]: origin[1]: 0
+[INFO] [1795871676.716868409] [map_io]: origin[2]: 0
+[INFO] [1795871676.716871899] [map_io]: free_thresh: 0.25
+[INFO] [1795871676.716875280] [map_io]: occupied_thresh: 0.65
+[INFO] [1795871676.716878197] [map_io]: mode: trinary
+[INFO] [1795871676.716881621] [map_io]: negate: 0
+[INFO] [1795871676.716890562] [map_io]: Loading image_file: /tmp/robotbase_map_handoff_x1g2ny67/atc4.pgm
+[INFO] [1795871676.716984377] [map_io]: Read map /tmp/robotbase_map_handoff_x1g2ny67/atc4.pgm: 10 X 10 map @ 0.05 m/cell
+[INFO] [1795871677.018631183] [map_server]: Deactivating
+[INFO] [1795871677.018674640] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1795871677.030029915] [map_server]: Cleaning up
+[INFO] [1795871677.031164258] [map_server]: Configuring
+[INFO] [1795871677.031208769] [map_io]: Loading yaml file: /tmp/robotbase_map_handoff_x1g2ny67/atc4.yaml
+[INFO] [1795871677.031359423] [map_io]: resolution: 0.05
+[INFO] [1795871677.031368629] [map_io]: origin[0]: 0
+[INFO] [1795871677.031373602] [map_io]: origin[1]: 0
+[INFO] [1795871677.031379037] [map_io]: origin[2]: 0
+[INFO] [1795871677.031385430] [map_io]: free_thresh: 0.25
+[INFO] [1795871677.031390912] [map_io]: occupied_thresh: 0.65
+[INFO] [1795871677.031396933] [map_io]: mode: trinary
+[INFO] [1795871677.031402763] [map_io]: negate: 0
+[INFO] [1795871677.031415474] [map_io]: Loading image_file: /tmp/robotbase_map_handoff_x1g2ny67/atc4.pgm
+[INFO] [1795871677.031497935] [map_io]: Read map /tmp/robotbase_map_handoff_x1g2ny67/atc4.pgm: 10 X 10 map @ 0.05 m/cell
+[INFO] [1795871677.032371520] [map_server]: Activating
+[INFO] [1795871677.032411133] [map_server]: Creating bond (map_server) to lifecycle manager.

@@ -1,0 +1,5 @@
+[WARN] [1795871702.529136665] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795871702.529183706] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795871702.570650266] [rosbag2_player]: Set rate to 1
+[INFO] [1795871702.585098181] [rosbag2_player]: Playback until timestamp: 1795845803448301997
+[INFO] [1795871702.585233399] [rosbag2_player]: Sleep 1000000000 ns

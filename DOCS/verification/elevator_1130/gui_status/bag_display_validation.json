@@ -1,0 +1,356 @@
+[
+  {
+    "bag": "/home/koko-chan-nuc/rosbag2_data/1129-2",
+    "accepted_states": 795,
+    "history": [
+      {
+        "received": 513.02961377,
+        "title": "開始要求待ち",
+        "phase": "WAIT_START",
+        "reason": ""
+      }
+    ]
+  },
+  {
+    "bag": "/home/koko-chan-nuc/rosbag2_data/1129-3",
+    "accepted_states": 1719,
+    "history": [
+      {
+        "received": 1160.127754287,
+        "title": "開始要求待ち",
+        "phase": "WAIT_START",
+        "reason": ""
+      },
+      {
+        "received": 1446.132120242,
+        "title": "開扉・入室条件を確認中",
+        "phase": "WAIT_INITIAL_OPEN",
+        "reason": ""
+      },
+      {
+        "received": 1508.128011348,
+        "title": "入室中",
+        "phase": "ENTERING",
+        "reason": ""
+      },
+      {
+        "received": 1519.128995549,
+        "title": "乗車位置・車体停止を確認中",
+        "phase": "WAIT_BOARD_STOP",
+        "reason": ""
+      },
+      {
+        "received": 1520.127899387,
+        "title": "乗車後の閉扉確認待ち",
+        "phase": "WAIT_CLOSE",
+        "reason": "連続した閉扉確認を待っています"
+      },
+      {
+        "received": 1700.16807658,
+        "title": "安全停止を保持中",
+        "phase": "STOP_LATCHED",
+        "reason": "停止理由：昇降の確認待ちが制限時間を超えました [LIFT_WAIT_TIMEOUT]"
+      }
+    ]
+  },
+  {
+    "bag": "/home/koko-chan-nuc/rosbag2_data/1129ele",
+    "accepted_states": 223,
+    "history": [
+      {
+        "received": 79.509206757,
+        "title": "開始要求待ち",
+        "phase": "WAIT_START",
+        "reason": ""
+      },
+      {
+        "received": 141.950164951,
+        "title": "開扉・入室条件を確認中",
+        "phase": "WAIT_INITIAL_OPEN",
+        "reason": ""
+      },
+      {
+        "received": 150.948448839,
+        "title": "今回は乗車見送り：次の閉扉待ち",
+        "phase": "WAIT_SKIP_CLOSE",
+        "reason": "安全条件を満たす停車候補がありません"
+      },
+      {
+        "received": 159.948449075,
+        "title": "乗車見送り後：次の開扉待ち",
+        "phase": "WAIT_SKIP_OPEN",
+        "reason": "安全条件を満たす停車候補がありません"
+      },
+      {
+        "received": 164.948253863,
+        "title": "開扉・入室条件を確認中",
+        "phase": "WAIT_INITIAL_OPEN",
+        "reason": ""
+      },
+      {
+        "received": 169.949535387,
+        "title": "入室中",
+        "phase": "ENTERING",
+        "reason": ""
+      },
+      {
+        "received": 176.948458872,
+        "title": "乗車位置・車体停止を確認中",
+        "phase": "WAIT_BOARD_STOP",
+        "reason": ""
+      },
+      {
+        "received": 177.948103551,
+        "title": "乗車後の閉扉確認待ち",
+        "phase": "WAIT_CLOSE",
+        "reason": "連続した閉扉確認を待っています"
+      }
+    ]
+  },
+  {
+    "bag": "/home/koko-chan-nuc/rosbag2_data/1129ele_1",
+    "accepted_states": 326,
+    "history": [
+      {
+        "received": 109.266025278,
+        "title": "開始要求待ち",
+        "phase": "WAIT_START",
+        "reason": ""
+      },
+      {
+        "received": 186.775370889,
+        "title": "開扉・入室条件を確認中",
+        "phase": "WAIT_INITIAL_OPEN",
+        "reason": ""
+      },
+      {
+        "received": 192.691332364,
+        "title": "入室中",
+        "phase": "ENTERING",
+        "reason": ""
+      },
+      {
+        "received": 199.690652262,
+        "title": "乗車位置・車体停止を確認中",
+        "phase": "WAIT_BOARD_STOP",
+        "reason": ""
+      },
+      {
+        "received": 200.691778255,
+        "title": "乗車後の閉扉確認待ち",
+        "phase": "WAIT_CLOSE",
+        "reason": "連続した閉扉確認を待っています"
+      },
+      {
+        "received": 249.691826245,
+        "title": "閉扉確認済み：昇降開始待ち",
+        "phase": "WAIT_LIFT_START",
+        "reason": "閉扉後の昇降開始推定を待っています"
+      },
+      {
+        "received": 380.694365587,
+        "title": "安全停止を保持中",
+        "phase": "STOP_LATCHED",
+        "reason": "停止理由：昇降の確認待ちが制限時間を超えました [LIFT_WAIT_TIMEOUT]"
+      }
+    ]
+  },
+  {
+    "bag": "/home/koko-chan-nuc/rosbag2_data/1129ele_2",
+    "accepted_states": 459,
+    "history": [
+      {
+        "received": 19.248516541,
+        "title": "開始要求待ち",
+        "phase": "WAIT_START",
+        "reason": ""
+      },
+      {
+        "received": 110.248763599,
+        "title": "開扉・入室条件を確認中",
+        "phase": "WAIT_INITIAL_OPEN",
+        "reason": ""
+      },
+      {
+        "received": 117.246198394,
+        "title": "入室中",
+        "phase": "ENTERING",
+        "reason": ""
+      },
+      {
+        "received": 126.246753411,
+        "title": "乗車後の閉扉確認待ち",
+        "phase": "WAIT_CLOSE",
+        "reason": "連続した閉扉確認を待っています"
+      },
+      {
+        "received": 140.246387352,
+        "title": "閉扉確認済み：昇降開始待ち",
+        "phase": "WAIT_LIFT_START",
+        "reason": "閉扉後の昇降開始推定を待っています"
+      },
+      {
+        "received": 143.246371751,
+        "title": "昇降中：減速・停止を確認中（IMU推定）",
+        "phase": "WAIT_LIFT_STOP",
+        "reason": ""
+      },
+      {
+        "received": 158.246247359,
+        "title": "昇降停止後の退出条件を確認中",
+        "phase": "WAIT_DESTINATION",
+        "reason": "目的階の明示確認待ち：③から到着確認を送信"
+      },
+      {
+        "received": 165.248203377,
+        "title": "安全停止を保持中",
+        "phase": "STOP_LATCHED",
+        "reason": "停止理由：停止確認後に再移動を推定しました [LIFT_MOVED_AFTER_STOP]"
+      }
+    ]
+  },
+  {
+    "bag": "/home/koko-chan-nuc/rosbag2_data/1129_ele_3",
+    "accepted_states": 157,
+    "history": [
+      {
+        "received": 19.555382175,
+        "title": "開始要求待ち",
+        "phase": "WAIT_START",
+        "reason": ""
+      },
+      {
+        "received": 77.566025695,
+        "title": "開扉・入室条件を確認中",
+        "phase": "WAIT_INITIAL_OPEN",
+        "reason": ""
+      },
+      {
+        "received": 83.555741158,
+        "title": "今回は乗車見送り：次の閉扉待ち",
+        "phase": "WAIT_SKIP_CLOSE",
+        "reason": "安全条件を満たす停車候補がありません"
+      },
+      {
+        "received": 85.557701661,
+        "title": "乗車見送り後：次の開扉待ち",
+        "phase": "WAIT_SKIP_OPEN",
+        "reason": "安全条件を満たす停車候補がありません"
+      },
+      {
+        "received": 118.555608963,
+        "title": "開扉・入室条件を確認中",
+        "phase": "WAIT_INITIAL_OPEN",
+        "reason": ""
+      },
+      {
+        "received": 142.557332814,
+        "title": "今回は乗車見送り：次の閉扉待ち",
+        "phase": "WAIT_SKIP_CLOSE",
+        "reason": "安全条件を満たす停車候補がありません"
+      },
+      {
+        "received": 169.55559402,
+        "title": "乗車見送り後：次の開扉待ち",
+        "phase": "WAIT_SKIP_OPEN",
+        "reason": "安全条件を満たす停車候補がありません"
+      }
+    ]
+  },
+  {
+    "bag": "/home/koko-chan-nuc/rosbag2_data/1129_ele_4",
+    "accepted_states": 67,
+    "history": [
+      {
+        "received": 22.335333327,
+        "title": "開始要求待ち",
+        "phase": "WAIT_START",
+        "reason": ""
+      }
+    ]
+  },
+  {
+    "bag": "/home/koko-chan-nuc/rosbag2_data/1129\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",
+    "accepted_states": 215,
+    "history": [
+      {
+        "received": 23.174300158,
+        "title": "開始要求待ち",
+        "phase": "WAIT_START",
+        "reason": ""
+      },
+      {
+        "received": 70.613681182,
+        "title": "開扉・入室条件を確認中",
+        "phase": "WAIT_INITIAL_OPEN",
+        "reason": ""
+      },
+      {
+        "received": 77.596127002,
+        "title": "今回は乗車見送り：次の閉扉待ち",
+        "phase": "WAIT_SKIP_CLOSE",
+        "reason": "安全条件を満たす停車候補がありません"
+      },
+      {
+        "received": 85.595340727,
+        "title": "乗車見送り後：次の開扉待ち",
+        "phase": "WAIT_SKIP_OPEN",
+        "reason": "安全条件を満たす停車候補がありません"
+      },
+      {
+        "received": 90.59505129,
+        "title": "開扉・入室条件を確認中",
+        "phase": "WAIT_INITIAL_OPEN",
+        "reason": ""
+      },
+      {
+        "received": 95.594903155,
+        "title": "入室中",
+        "phase": "ENTERING",
+        "reason": ""
+      },
+      {
+        "received": 104.594978596,
+        "title": "乗車位置・車体停止を確認中",
+        "phase": "WAIT_BOARD_STOP",
+        "reason": ""
+      },
+      {
+        "received": 105.596717285,
+        "title": "乗車後の閉扉確認待ち",
+        "phase": "WAIT_CLOSE",
+        "reason": "連続した閉扉確認を待っています"
+      },
+      {
+        "received": 113.595157817,
+        "title": "閉扉確認済み：昇降開始待ち",
+        "phase": "WAIT_LIFT_START",
+        "reason": "閉扉後の新しいIMU停止基準を待っています"
+      },
+      {
+        "received": 114.595202853,
+        "title": "閉扉確認済み：昇降開始待ち",
+        "phase": "WAIT_LIFT_START",
+        "reason": "閉扉後の昇降開始推定を待っています"
+      },
+      {
+        "received": 118.595217591,
+        "title": "昇降中：減速・停止を確認中（IMU推定）",
+        "phase": "WAIT_LIFT_STOP",
+        "reason": ""
+      },
+      {
+        "received": 127.5953863,
+        "title": "昇降停止後の退出条件を確認中",
+        "phase": "WAIT_DESTINATION",
+        "reason": "目的階の明示確認待ち：③から到着確認を送信"
+      },
+      {
+        "received": 214.594911737,
+        "title": "閉扉確認済み：昇降開始待ち",
+        "phase": "WAIT_LIFT_START",
+        "reason": "閉扉後の昇降開始推定を待っています"
+      }
+    ]
+  }
+]

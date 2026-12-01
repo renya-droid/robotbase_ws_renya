@@ -1,0 +1,22 @@
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from AcknowledgedStaticLayer
+[ RUN      ] AcknowledgedStaticLayer.OnlyAcknowledgesAfterMasterUpdateAndTracksMapReplacement
+[       OK ] AcknowledgedStaticLayer.OnlyAcknowledgesAfterMasterUpdateAndTracksMapReplacement (458 ms)
+[----------] 1 test from AcknowledgedStaticLayer (458 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (458 ms total)
+[  PASSED  ] 1 test.
+[WARN] [1795871673.007481908] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795871673.007495251] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795871673.023574517] [global_costmap.static_layer_test]: 
+	static_layer_test lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1795871673.023814219] [global_costmap.static_layer_test]: Subscribing to the map topic (/test_handoff_map) with transient local durability
+[INFO] [1795871673.028925250] [global_costmap.static_layer_test]: StaticLayer: Resizing static layer to 10 X 10 at 1.000000 m/pix
+[INFO] [1795871673.456376083] [global_costmap.static_layer_test]: Running Nav2 LifecycleNode rcl preshutdown (static_layer_test)
+[INFO] [1795871673.456432201] [global_costmap.static_layer_test]: Destroying bond (static_layer_test) to lifecycle manager.
+[INFO] [1795871673.457252508] [global_costmap.static_layer_test]: Destroying

@@ -1,0 +1,17 @@
+{
+  "deployed_matches": {
+    "elevator_control_gui.py": true,
+    "tools/elevator_progress.py": true,
+    "tools/watch_elevator_status.py": true,
+    "tests/test_elevator_progress.py": true,
+    "tests/test_elevator_status_gui.py": true
+  },
+  "control_and_config_unchanged": {
+    "config/entry.local.yaml": true,
+    "config/profiles/nakanoshima/entry.local.yaml": true,
+    "config/profiles/nakanoshima/site.yaml": true,
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py": true,
+    "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py": true,
+    "src/elevator_space_navigation/elevator_space_navigation/exit_map_switch.py": true
+  }
+}

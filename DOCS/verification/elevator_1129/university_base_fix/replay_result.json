@@ -1,0 +1,142 @@
+{
+  "bag": "/home/koko-chan-nuc/rosbag2_data/1129\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\",
+  "first_automatic_authorization": {
+    "t": 128.156990778,
+    "jst": "2026-11-29T14:07:22.694+09:00"
+  },
+  "history": {
+    "before": [
+      {
+        "t": 104.809515881,
+        "jst": "2026-11-29T14:06:59.346+09:00",
+        "phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR",
+        "confirmed": false,
+        "opened": false
+      },
+      {
+        "t": 113.256850984,
+        "jst": "2026-11-29T14:07:07.794+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_FRESH_STOPPED_BASELINE",
+        "confirmed": false,
+        "opened": false
+      },
+      {
+        "t": 113.28242974,
+        "jst": "2026-11-29T14:07:07.819+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_ACCELERATION_AFTER_CLOSED",
+        "confirmed": false,
+        "opened": false
+      },
+      {
+        "t": 118.282368368,
+        "jst": "2026-11-29T14:07:12.819+09:00",
+        "phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_STARTED",
+        "confirmed": false,
+        "opened": false
+      },
+      {
+        "t": 126.782743511,
+        "jst": "2026-11-29T14:07:21.319+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "confirmed": false,
+        "opened": false
+      },
+      {
+        "t": 128.156990778,
+        "jst": "2026-11-29T14:07:22.694+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "confirmed": false,
+        "opened": true
+      }
+    ],
+    "after": [
+      {
+        "t": 104.809515881,
+        "jst": "2026-11-29T14:06:59.346+09:00",
+        "phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR",
+        "confirmed": false,
+        "opened": false
+      },
+      {
+        "t": 113.256850984,
+        "jst": "2026-11-29T14:07:07.794+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_FRESH_STOPPED_BASELINE",
+        "confirmed": false,
+        "opened": false
+      },
+      {
+        "t": 113.28242974,
+        "jst": "2026-11-29T14:07:07.819+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_ACCELERATION_AFTER_CLOSED",
+        "confirmed": false,
+        "opened": false
+      },
+      {
+        "t": 118.282368368,
+        "jst": "2026-11-29T14:07:12.819+09:00",
+        "phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_STARTED",
+        "confirmed": false,
+        "opened": false
+      },
+      {
+        "t": 126.782743511,
+        "jst": "2026-11-29T14:07:21.319+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "confirmed": false,
+        "opened": false
+      },
+      {
+        "t": 128.156990778,
+        "jst": "2026-11-29T14:07:22.694+09:00",
+        "phase": "READY_EXIT",
+        "reason": "IMU_STOP_AND_OPEN_CONFIRMED_WAIT_EXIT",
+        "confirmed": true,
+        "opened": true
+      }
+    ]
+  },
+  "final": {
+    "before": {
+      "phase": "WAIT_DESTINATION",
+      "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+      "operation_id": "b9896dc63d634bc6953e3b8200986d49",
+      "leg_id": 1,
+      "arrival_id": "62806da9ce7147bb9dd2f482946d4708",
+      "confirmed": false,
+      "packet_state": "STOPPED_ESTIMATED",
+      "last_stamp": 1795928842.3151941,
+      "exit_door_after_stop": true,
+      "auto_exit_after_stop_open": false,
+      "allow_closed_continuation": true,
+      "stop_confirmed_at": 126.782743511,
+      "exit_door_observed_after_stop": true
+    },
+    "after": {
+      "phase": "READY_EXIT",
+      "reason": "IMU_STOP_AND_OPEN_CONFIRMED_WAIT_EXIT",
+      "operation_id": "22fc5fc7b5b647cdb520d36f6de7b848",
+      "leg_id": 1,
+      "arrival_id": "c0e3381695b74654ba74500b35bfc78d",
+      "confirmed": true,
+      "packet_state": "STOPPED_ESTIMATED",
+      "last_stamp": 1795928842.3151941,
+      "exit_door_after_stop": true,
+      "auto_exit_after_stop_open": true,
+      "allow_closed_continuation": false,
+      "stop_confirmed_at": 126.782743511,
+      "exit_door_observed_after_stop": true
+    }
+  },
+  "method": "Production LiftCycle with recorded IMU and confirmed door messages, armed at the recorded WAIT_CLOSE transition. Comparison ends at the first automatic authorization. No confirmations or commands are injected. Destination-map load/localization/exit motion are absent from this bag and tested separately with simulated services and observations; this does not claim a completed physical exit."
+}

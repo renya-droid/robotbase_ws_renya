@@ -1,0 +1,293 @@
+--- a/config/profiles/nakanoshima/entry.local.yaml
++++ b/config/profiles/nakanoshima/entry.local.yaml
+@@ -143,7 +143,7 @@
+     odom_topic: /odom
+     lift_cycle_enabled: true
+     lift_exit_door_after_imu_stop: true
+-    lift_auto_exit_after_stop_open: false
++    lift_auto_exit_after_stop_open: true
+     lift_allow_closed_continuation: true
+     elevator_bank_config: ''
+     waypoint_allow_map_switch: true
+@@ -158,7 +158,7 @@
+     manual_exit_local_x: 0.0
+     manual_exit_local_y: -1.2
+     entry_fixed_local_pose: []
+-    arrival_exit_mode: manual
++    arrival_exit_mode: auto
+     arrival_initial_pose: []
+     arrival_exit_local_pose: []
+     elevator_x_min: 227.001
+--- a/config/profiles/nakanoshima/site.yaml
++++ b/config/profiles/nakanoshima/site.yaml
+@@ -3,7 +3,7 @@
+ destination_floor: ''
+ measurements_reviewed: true
+ mux_config: ~/robotbase_ws_renya/params/real/twist_mux.yaml
+-require_human_destination: true
++require_human_destination: false
+ departure_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/atc4.yaml
+ departure_wait_waypoint_number: 146
+ arrival_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/atc6.yaml
+--- a/config/profiles/nakanoshima/README.md
++++ b/config/profiles/nakanoshima/README.md
+@@ -9,11 +9,13 @@
+ 
+ `geometry_review.png` のオレンジ線がドア、水色線がかご外周です。`geometry_pixels.yaml` に補正後の画像ピクセル座標を保存しています。ATC6側は現在の地図原点と既存の校正済みmap座標を一致させるため、小数ピクセルで表しています。座標は各地図YAMLの解像度・原点を使い、画像の上下反転を含めてピクセル中心から変換しました。PGM画像は変更していません。
+ 
+-`switch_map_before_exit: true` により、退出前にATC6へ切り替えます。`arrival_exit_mode: manual` により、人が目的階を確認し、到着側の地図・自己位置・開扉を確認した後、操作GUIの「④ 地図・退出目標を確認して退出を許可」で退出を開始します。車体全体の退出・停止と通常走行設定の復帰が確認できたら、ウェイポイント走行を `atc6.yaml` の1番から再開します。出発側は `atc4.yaml` の146番でエレベーターへ引き継ぎます。ROS domain は既存の実機設定から54を継承しています。
++`lift_auto_exit_after_stop_open: true` と `require_human_destination: false` により、昇降の加速・減速・停止継続と、その停止後の新しい開扉を確認すると、自動で退出準備へ進みます。`switch_map_before_exit: true` によりATC6へ切り替え、到着側の新しいAMCL・TF・開扉・車体停止・地図一致を確認し、global/local costmapを消去した後、`arrival_exit_mode: auto` で退出ゴールを送ります。③の端末での `EXIT` 入力と④の退出許可は不要です。車体全体の退出・停止と通常走行設定の復帰が確認できたら、ウェイポイント走行を `atc6.yaml` の1番から再開します。出発側は `atc4.yaml` の146番でエレベーターへ引き継ぎます。ROS domain は既存の実機設定から54を継承しています。
++
++IMUは階数を識別しません。この自動モードは、昇降後の最初の停止・開扉をATC6への到着候補として扱います。地図・自己位置・到着側ドアの確認が成立しない場合は退出せず待機・停止します。途中階を目的階と区別するための外部の階数信号は使用していません。設定変更後は制御を起動し直し、新しい実行manifestで上記3項目を確認してください。
+ 
+ 2026-11-28の `1128_4` rosbagをオフライン解析し、記録開始170〜200秒の閉扉中に `/hokuyo_scan` の外壁面と扉面を同一スキャン内で比較しました。扉は外壁より約0.393 m奥にあり、従来のドア座標は通路入口を指していました。地図解像度0.05 mに合わせてドアXを+0.40 m補正し、かご多角形の手前2頂点・X最小値・ドア基準の奥行上限を整合させました。ATC6側は同じ物理扉の奥行補正を適用したもので、到着側の独立したbag計測ではありません。両地図のドアを同じ量だけ補正することで、地図切替時の自己位置変換を維持しています。ドア幅・Y座標・奥側のかご形状・waypointは従来どおりです。
+ 
+-補正前ファイルと検証結果は `~/robotbase_ws_renya/backups/elevator_coordinates_1128_4_20261128/`、比較画像は `~/robotbase_ws_renya/DOCS/analysis/elevator_1128_4_review.png` に保存しています。bag後半には自己位置と地図のずれもあり、この固定座標補正で自己位置ずれ全体が解消するわけではありません。`site.yaml` の既存確認設定は変更していません。設定は以下で検証できます。
++補正前ファイルと検証結果は `~/robotbase_ws_renya/backups/elevator_coordinates_1128_4_20261128/`、比較画像は `~/robotbase_ws_renya/DOCS/analysis/elevator_1128_4_review.png` に保存しています。bag後半には自己位置と地図のずれもあり、この固定座標補正で自己位置ずれ全体が解消するわけではありません。2026-11-29に上記の自動退出へ変更しました。設定は以下で検証できます。
+ 
+ ```bash
+ ELEVATOR_PROFILE=nakanoshima python3 ~/kuwa_ws2/tools/configure.py check
+--- a/tests/test_profiles.py
++++ b/tests/test_profiles.py
+@@ -16,24 +16,30 @@
+     assert profile_paths()['entry.local.yaml']==ROOT/'config/entry.local.yaml'
+ 
+ 
+-def test_nakanoshima_coordinates_are_separate_and_require_measurement_review(monkeypatch):
++def test_nakanoshima_coordinates_are_separate_and_require_measurement_review(monkeypatch, tmp_path):
+     before=(ROOT/'config/entry.local.yaml').read_bytes()
+     monkeypatch.setenv('ELEVATOR_PROFILE','nakanoshima')
+-    with pytest.raises(ValueError) as exc:validate()
+-    assert 'measurements_reviewed' in str(exc.value)
+-    site,cfg=validate(allow_unreviewed=True)
+-    assert site['measurements_reviewed'] is False
++    site,cfg=validate()
++    assert site['measurements_reviewed'] is True
+     assert site['ros_domain_id']==54
+     entry=yaml.safe_load(profile_paths()['entry.local.yaml'].read_text())['elevator_entry_map_diff']['ros__parameters']
+     assert Path(entry['map_yaml_path']).name=='atc4.yaml'
+     arrival=yaml.safe_load(Path(cfg['elevator_entry_map_diff']['ros__parameters']['arrival_geometry_file']).read_text())['arrival_geometry']
+     assert Path(arrival['map_yaml_path']).name=='atc6.yaml'
+     assert entry['switch_map_before_exit'] is True and entry['switch_map_after_exit'] is False
+-    assert entry['lift_auto_exit_after_stop_open'] is False and entry['arrival_exit_mode']=='manual'
++    assert entry['lift_auto_exit_after_stop_open'] is True and entry['arrival_exit_mode']=='auto'
++    assert site['require_human_destination'] is False
+     assert Path(site['departure_waypoint_file']).name == 'atc4.yaml'
+     assert site['departure_wait_waypoint_number'] == 146
+     assert Path(site['arrival_waypoint_file']).name == 'atc6.yaml'
+     assert (ROOT/'config/entry.local.yaml').read_bytes()==before
++    import shutil
++    target=tmp_path/'config/profiles/nakanoshima'
++    shutil.copytree(profile_dir(),target)
++    unreviewed=dict(site,measurements_reviewed=False)
++    (target/'site.yaml').write_text(yaml.safe_dump(unreviewed))
++    with pytest.raises(ValueError,match='measurements_reviewed'):
++        validate(tmp_path)
+ 
+ 
+ def test_1018_bank_trial_requires_explicit_flag(monkeypatch, tmp_path):
+--- /dev/null
++++ b/src/elevator_space_navigation/test/test_nakanoshima_auto_exit.py
+@@ -0,0 +1,187 @@
++"""Exercise the selected profile through exit completion without ROS or motion."""
++import math
++from pathlib import Path
++from types import MethodType, SimpleNamespace as NS
++from unittest.mock import patch
++
++import pytest
++import yaml
++from builtin_interfaces.msg import Time as Stamp
++from nav2_msgs.srv import LoadMap
++
++from elevator_space_navigation.arrival_geometry import load_geometry
++from elevator_space_navigation.elevator_entry_map_diff import ElevatorEntryMapDiff
++from elevator_space_navigation.lift_cycle_ros import LiftCycleLink
++from elevator_space_navigation.motion_watchdog import MotionWatchdog
++from test_arrival_map import Handoff, sample_map
++from test_lift_cycle import Journey
++
++
++ROOT = Path(__file__).resolve().parents[3]
++PROFILE = ROOT / 'config/profiles/nakanoshima'
++
++
++def automatic_handoff():
++    cfg = yaml.safe_load((PROFILE / 'entry.local.yaml').read_text())['elevator_entry_map_diff']['ros__parameters']
++    site = yaml.safe_load((PROFILE / 'site.yaml').read_text())
++    assert cfg['lift_auto_exit_after_stop_open'] and cfg['arrival_exit_mode'] == 'auto'
++    assert not site['require_human_destination'] and not cfg.get('lift_require_human_destination', False)
++    journey = Journey(exit_door_after_stop=cfg['lift_exit_door_after_imu_stop'],
++                      auto_exit_after_stop_open=cfg['lift_auto_exit_after_stop_open'],
++                      allow_closed_continuation=cfg['lift_allow_closed_continuation'],
++                      wait_timeout=cfg['lift_wait_timeout_sec'])
++    journey.arrival()
++    h = Handoff()
++    for key, value in cfg.items():
++        setattr(h, key, value)
++    h.now = journey.now + .1
++    h.lift_cycle = journey.gate
++    h.arrival_geometry = load_geometry(PROFILE / cfg['arrival_geometry_file'])
++    h.arrival_map_stage = None
++    h.operation_phase = 'WAIT_DESTINATION'
++    h.operation_finished = h.path_checking = False
++    h.navigation_unresolved = lambda: False
++    h.lift_startup_snapshot = lambda: dict(ready=False)
++    h.preboard_wait_tick = lambda: False
++    h.lift_fault_stop = MethodType(LiftCycleLink.lift_fault_stop, h)
++    h.lift_exit_allowed = MethodType(LiftCycleLink.lift_exit_allowed, h)
++    h.robot_x, h.robot_y, h.robot_yaw = 228.801, 13.061, 0.
++    h.get_logger = lambda: NS(info=lambda _: None, warn=lambda _: None, error=lambda _: None)
++    h.elevator_polygon = list(zip(h.elevator_polygon_x, h.elevator_polygon_y))
++    for name in ('configure_door_based_frame', 'world_to_elevator_local',
++                 'robot_footprint_corners', 'elevator_local_to_world',
++                 'wait_for_door_reopen_and_exit', 'prepare_navigation_after_elevator_move',
++                 'force_exit_elevator'):
++        setattr(h, name, MethodType(getattr(ElevatorEntryMapDiff, name), h))
++    h.configure_door_based_frame()
++    h.doorway_region = MethodType(MotionWatchdog.doorway_region, h)
++    h.input_health = lambda: {'pose': dict(valid=True, stamp_sec=h.now),
++                             'scan': dict(valid=True, stamp_sec=h.now)}
++    h.inputs_valid = lambda: all(v['valid'] for v in h.input_health().values())
++    h.body_quiet = True
++    h.lift_body_stopped = lambda *args: h.body_quiet
++    h.get_door_state = lambda: ('OPEN', True, False, {'open': 10})
++    h.last_door_state_time = h.now
++    h.get_clock = lambda: NS(now=lambda: NS(nanoseconds=int(h.now*1e9), to_msg=lambda: Stamp(sec=int(h.now))))
++    h.set_inflation_radius = lambda: None
++    h.use_exit_path_precheck = False  # Nav2 submission is captured below; no action server.
++    h.door_reopen_settle_sec = 3.
++    h.sent, h.events, h.results = [], [], []
++    h.send_nav_goal = lambda x, y, mode: h.sent.append((x, y, mode)) or True
++    h.safety_event = lambda event, **kw: h.events.append(event)
++    h.publish_experiment_result = h.results.append
++    return h, journey
++
++
++def keep_fresh(h, j, delta=.1):
++    h.now += delta
++    j.now = h.now
++    assert h.lift_cycle.receive(j.packet('STOPPED_ESTIMATED'), h.now, h.now)
++    h.last_door_state_time = h.last_door_scan_stamp = h.last_door_pose_stamp = h.now
++
++
++@pytest.mark.parametrize('x,expected', [(3.3, 'INSIDE'), (.8, 'OUTSIDE'), (2.006, 'STRADDLING')])
++def test_before_exit_doorway_uses_arrival_frame_and_its_pose_barrier(x, expected):
++    h, j = automatic_handoff()
++    h.exit_map_switched = True
++    h.exit_map_geometry = {}  # The after-exit handoff's fields are unrelated.
++    h.exit_map_pose_requested_ros = h.now + 100
++    h.arrival_pose_request_ros = h.now - 1
++    h.robot_x, h.robot_y, h.robot_yaw = x, -.026, 0.
++    assert h.doorway_region() == expected
++    h.arrival_pose_request_ros = h.now
++    assert h.doorway_region() == 'UNKNOWN'
++    h.arrival_pose_request_ros = None
++    assert h.doorway_region() == 'UNKNOWN'
++
++
++@pytest.mark.parametrize('blocker', [None, 'pose', 'tf', 'door', 'body'])
++def test_nakanoshima_stop_open_map_localization_exit_and_whole_body_stop(blocker):
++    h, j = automatic_handoff()
++    assert not h.lift_cycle.confirmed and not h.sent
++    LiftCycleLink.lift_tick(h)
++    assert h.lift_cycle.confirmed and 'automatic_exit_authorized' in h.events
++    assert h.arrival_map_stage == 'LOAD' and h.operation_phase == 'ARRIVAL_MAP_SWITCH'
++
++    h.advance_arrival_map()
++    reply = LoadMap.Response(result=0, map=sample_map())
++    h.exit_map_client.futures[-1].set_result(reply)
++    h.arrival_map_callback(reply.map)
++    h.advance_arrival_map()
++    assert h.arrival_map_stage == 'INITIAL_POSE'
++    assert h.exit_map_client.requests[0].map_url.endswith('/atc6.yaml')
++    h.advance_arrival_map()
++    h.exit_pose_client.futures[-1].set_result(None)
++    h.advance_arrival_map()
++    assert h.arrival_map_stage == 'WAIT_LOCALIZATION'
++    h.robot_x, h.robot_y, h.robot_yaw = h.arrival_expected_pose
++    del h.arrival_pose_ready  # Use the production AMCL/TF/door/map/footprint checks.
++    h.motion_base_frame = 'robot/base_footprint'
++    transform = NS(header=NS(stamp=Stamp()), transform=NS(
++        translation=NS(x=h.robot_x, y=h.robot_y), rotation=NS(
++            x=0., y=0., z=math.sin(h.robot_yaw/2), w=math.cos(h.robot_yaw/2))))
++    h.arrival_tf_buffer = NS(lookup_transform=lambda *args: transform)
++
++    def fresh():
++        keep_fresh(h, j)
++        transform.header.stamp.sec = int(h.now)
++        transform.header.stamp.nanosec = round((h.now-int(h.now))*1e9)
++    fresh()
++    if blocker == 'pose':
++        h.input_health = lambda: {'pose': dict(valid=True, stamp_sec=h.arrival_pose_request_ros),
++                                 'scan': dict(valid=True, stamp_sec=h.now)}
++    elif blocker == 'tf':
++        transform.header.stamp.sec = int(h.arrival_pose_request_ros)-1
++    elif blocker == 'door':
++        h.get_door_state = lambda: ('UNKNOWN', False, False, {})
++    elif blocker == 'body':
++        h.body_quiet = False
++    h.advance_arrival_map()
++    assert not h.sent and not h.arrival_map_ready
++    if blocker:
++        assert not h.lift_exit_allowed()
++        assert h.arrival_map_stage == 'WAIT_LOCALIZATION' or h.stop_active
++        return
++    for _ in range(25):
++        fresh()
++        h.advance_arrival_map()
++        if h.arrival_map_stage == 'CLEAR_GLOBAL':
++            break
++    assert h.arrival_map_stage == 'CLEAR_GLOBAL'
++    for client, stage in ((h.global_costmap_clear_client, 'CLEAR_LOCAL'),
++                          (h.local_costmap_clear_client, 'READY')):
++        fresh()
++        h.advance_arrival_map()
++        client.futures[-1].set_result(None)
++        h.advance_arrival_map()
++        assert h.arrival_map_stage == stage and not h.sent
++    fresh()
++    h.advance_arrival_map()
++    assert h.arrival_map_ready and h.operation_phase == 'WAIT_REOPEN'
++    h.wait_for_door_reopen_and_exit()
++    assert not h.sent
++    for _ in range(31):
++        fresh()
++    h.wait_for_door_reopen_and_exit()
++    assert len(h.sent) == 1 and h.sent[0][2] == 'force_exit'
++    assert h.operation_phase == 'EXITING'
++    h.force_exit_elevator()
++    assert len(h.sent) == 1
++
++    # Nav2 success alone is not completion: confirm whole-body exit and stop.
++    h.consume_navigation_result = lambda *args: NS(status=4)
++    h.reset_lift_body_quiet = lambda: setattr(h, 'body_quiet', False)
++    with patch('time.monotonic', return_value=h.now):
++        ElevatorEntryMapDiff.nav_result_callback(h, None, *h.sent[0][:2], mode='force_exit')
++    assert h.operation_phase == 'WAIT_EXIT_STOP' and not h.operation_finished
++    h.robot_x, h.robot_y = h.sent[0][:2]
++    h.robot_yaw = h.arrival_preview['yaw']
++    fresh()
++    LiftCycleLink.lift_tick(h)
++    assert not h.operation_finished
++    h.body_quiet = True
++    fresh()
++    LiftCycleLink.lift_tick(h)
++    assert h.operation_phase == 'FINISHED' and h.lift_cycle.phase == 'COMPLETE'
++    assert 'whole_body_exit_stopped' in h.events and any(r.startswith('GOAL_REACHED') for r in h.results)
++    assert not h.stops
+--- a/src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py
++++ b/src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py
+@@ -109,7 +109,11 @@
+             # AMCL now reports destination-map coordinates. Comparing these
+             # corners with the departure doorway can invert INSIDE/OUTSIDE
+             # for mirrored cabins, preventing the waypoint completion ack.
+-            requested = getattr(self, 'exit_map_pose_requested_ros', None)
++            if getattr(self, 'switch_map_before_exit', False):
++                target = getattr(self, 'arrival_geometry', None)
++                requested = getattr(self, 'arrival_pose_request_ros', None)
++            else:
++                requested = getattr(self, 'exit_map_pose_requested_ros', None)
+             stamp = pose_health.get('stamp_sec')
+             if requested is None or stamp is None or stamp <= requested:
+                 return 'UNKNOWN'

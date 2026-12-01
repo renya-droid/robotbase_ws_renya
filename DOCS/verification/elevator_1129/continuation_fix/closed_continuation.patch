@@ -1,0 +1,347 @@
+--- a/src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py
++++ b/src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py
+@@ -9,7 +9,7 @@
+ 
+ 
+ class LiftCycle:
+-    def __init__(self, freshness=1.5, wait_timeout=120., min_motion=2., stop_hold=1., exit_door_after_stop=False, auto_exit_after_stop_open=False):
++    def __init__(self, freshness=1.5, wait_timeout=120., min_motion=2., stop_hold=1., exit_door_after_stop=False, auto_exit_after_stop_open=False, allow_closed_continuation=False):
+         for value in (freshness, wait_timeout, min_motion, stop_hold):
+             if not finite(value) or value <= 0:
+                 raise ValueError('lift cycle durations must be finite and positive')
+@@ -21,6 +21,11 @@
+             raise ValueError('auto_exit_after_stop_open must be boolean')
+         if auto_exit_after_stop_open and not exit_door_after_stop:
+             raise ValueError('automatic exit requires a fresh door observation after IMU stop')
++        if type(allow_closed_continuation) is not bool:
++            raise ValueError('allow_closed_continuation must be boolean')
++        if allow_closed_continuation and not exit_door_after_stop:
++            raise ValueError('closed continuation requires after-stop door observation')
++        self.allow_closed_continuation = allow_closed_continuation
+         self.auto_exit_after_stop_open = auto_exit_after_stop_open
+         self.exit_door_after_stop = exit_door_after_stop
+         self.stop_confirmed_at = None
+@@ -112,7 +117,7 @@
+                 self.was_open = False
+                 self.phase, self.reason = 'WAIT_LIFT_START', 'NEXT_LEG_NEEDS_NEW_EVIDENCE'
+ 
+-    def receive(self, p, now, ros_now):
++    def receive(self, p, now, ros_now, *, closed=False, door_observed_at=None, continuation_safe=False):
+         if not self.active or self.phase == 'FAULT':
+             return False
+         try:
+@@ -150,6 +155,7 @@
+         except (KeyError, TypeError, ValueError) as error:
+             self.fail(str(error))
+             return False
++        previous_state = self.packet_state
+         self.source = source
+         self.last_sequence, self.last_sample_sequence = seq, sample_seq
+         self.last_received, self.last_stamp = now, stamp
+@@ -190,8 +196,28 @@
+             else:
+                 self.fail('LIFT_DIRECTION_SEQUENCE_INVALID')
+         elif self.phase in ('WAIT_DESTINATION', 'READY_EXIT') and state != 'STOPPED_ESTIMATED':
+-            # No automatic re-arming when movement resumes without a door cycle.
+-            self.fail('LIFT_MOVED_AFTER_STOP')
++            if (self.allow_closed_continuation and self.phase == 'WAIT_DESTINATION'
++                    and not self.confirmed and not self.was_open
++                    and not self.exit_door_observed_after_stop
++                    and previous_state == 'STOPPED_ESTIMATED'
++                    and state.endswith('_ACCELERATING_ESTIMATED')
++                    and closed is True and continuation_safe is True
++                    and self.stop_confirmed_at is not None
++                    and finite(door_observed_at)
++                    and self.stop_confirmed_at < door_observed_at <= now
++                    and now - door_observed_at <= self.freshness
++                    and self.fresh(now, ros_now)):
++                # A closed cabin can stop and move again before any exit was
++                # authorized. Discard the old arrival; require a complete new
++                # acceleration/braking/stop sequence. Keep the trip deadline.
++                self._clear_leg()
++                self.leg_id += 1
++                self.closed_ros = stamp
++                self.direction = state.split('_')[0]
++                self.motion_at = stamp
++                self.phase, self.reason = 'WAIT_LIFT_STOP', 'MOTION_RESUMED_BEFORE_OPEN'
++            else:
++                self.fail('LIFT_MOVED_AFTER_STOP')
+         return self.phase != 'FAULT'
+ 
+     def confirm(self, p, now, ros_now):
+@@ -223,4 +249,5 @@
+     def snapshot(self):
+         return {k: getattr(self, k) for k in ('phase', 'reason', 'operation_id',
+                 'leg_id', 'arrival_id', 'confirmed', 'packet_state', 'last_stamp',
+-                'exit_door_after_stop', 'auto_exit_after_stop_open', 'stop_confirmed_at', 'exit_door_observed_after_stop')}
++                'exit_door_after_stop', 'auto_exit_after_stop_open', 'allow_closed_continuation',
++                'stop_confirmed_at', 'exit_door_observed_after_stop')}
+--- a/src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py
++++ b/src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py
+@@ -19,7 +19,7 @@
+ 
+ class LiftCycleLink:
+     def setup_lift_cycle(self):
+-        defaults = dict(lift_cycle_enabled=False, lift_exit_door_after_imu_stop=False, lift_auto_exit_after_stop_open=False, lift_imu_state_topic='/elevator_imu_monitor/state',
++        defaults = dict(lift_cycle_enabled=False, lift_exit_door_after_imu_stop=False, lift_auto_exit_after_stop_open=False, lift_allow_closed_continuation=False, lift_imu_state_topic='/elevator_imu_monitor/state',
+                         lift_floor_confirmation_topic='/elevator_floor_confirmation',
+                         lift_imu_freshness_sec=1.5, lift_wait_timeout_sec=120.,
+                         lift_min_motion_sec=2., lift_stop_hold_sec=1.,
+@@ -40,7 +40,8 @@
+         self.lift_cycle = LiftCycle(self.lift_imu_freshness_sec, self.lift_wait_timeout_sec,
+                                     self.lift_min_motion_sec, self.lift_stop_hold_sec,
+                                     exit_door_after_stop=self.lift_exit_door_after_imu_stop,
+-                                    auto_exit_after_stop_open=self.lift_auto_exit_after_stop_open)
++                                    auto_exit_after_stop_open=self.lift_auto_exit_after_stop_open,
++                                    allow_closed_continuation=self.lift_allow_closed_continuation)
+         if self.lift_require_human_destination and self.lift_auto_exit_after_stop_open:
+             raise ValueError('Human destination confirmation requires automatic authorization disabled')
+         if not math.isfinite(self.lift_body_stop_hold_sec) or self.lift_body_stop_hold_sec <= 0:
+@@ -83,7 +84,8 @@
+         self.lift_cycle = LiftCycle(self.lift_imu_freshness_sec, self.lift_wait_timeout_sec,
+                                     self.lift_min_motion_sec, self.lift_stop_hold_sec,
+                                     exit_door_after_stop=self.lift_exit_door_after_imu_stop,
+-                                    auto_exit_after_stop_open=self.lift_auto_exit_after_stop_open)
++                                    auto_exit_after_stop_open=self.lift_auto_exit_after_stop_open,
++                                    allow_closed_continuation=self.lift_allow_closed_continuation)
+         self.lift_board_wait_at = self.lift_exit_wait_at = None
+ 
+     @motion_locked
+@@ -92,10 +94,27 @@
+             packet = json.loads(msg.data)
+         except (ValueError, TypeError):
+             packet = {}
+-        self.lift_imu_readiness.observe(packet, *self.lift_times())
++        now, ros_now = self.lift_times()
++        self.lift_imu_readiness.observe(packet, now, ros_now)
+         if self.stop_active or getattr(self, 'shutdown_requested', False):
+             return
+-        self.lift_cycle.receive(packet, *self.lift_times())
++        context = {}
++        if self.lift_cycle.allow_closed_continuation and self.lift_cycle.phase == 'WAIT_DESTINATION':
++            raw, opened, closed, _ = self.get_door_state()
++            context = dict(
++                closed=raw == 'CLOSED' and closed and not opened,
++                door_observed_at=self.last_door_state_time,
++                continuation_safe=(self.operation_phase == 'WAIT_DESTINATION'
++                    and not self.operation_finished and not self.path_checking
++                    and not self.navigation_unresolved() and not self.lift_foreign_active_ids
++                    and self.arrival_map_stage is None and not self.arrival_map_ready
++                    and self.inputs_valid() and self.doorway_region() == 'INSIDE'
++                    and self.lift_body_stopped(now, ros_now)))
++        previous_leg = self.lift_cycle.leg_id
++        self.lift_cycle.receive(packet, now, ros_now, **context)
++        if self.lift_cycle.leg_id > previous_leg:
++            self.safety_event('lift_closed_continuation', lift_cycle=self.lift_cycle.snapshot())
++            self.publish_status('閉扉中の再昇降を検知：前の到着候補を破棄し、次の停止を待ちます')
+         self.lift_fault_stop()
+ 
+     @motion_locked
+--- a/src/elevator_space_navigation/test/test_lift_cycle.py
++++ b/src/elevator_space_navigation/test/test_lift_cycle.py
+@@ -352,3 +352,176 @@
+ 
+ def test_auto_exit_requires_after_stop_door_mode():
+     with pytest.raises(ValueError):LiftCycle(auto_exit_after_stop_open=True)
++
++
++def continuation_journey(**kwargs):
++    j = Journey(exit_door_after_stop=True, allow_closed_continuation=True, **kwargs)
++    j.arrival()
++    return j
++
++
++def resume_closed(j, state='DOWN_ACCELERATING_ESTIMATED', **changes):
++    j.now += .1
++    context = dict(closed=True, door_observed_at=j.now, continuation_safe=True)
++    context.update(changes)
++    return j.gate.receive(j.packet(state), j.now, j.now, **context)
++
++
++@pytest.mark.parametrize('direction', ['UP', 'DOWN'])
++def test_closed_continuation_discards_arrival_and_needs_new_complete_motion(direction):
++    j = continuation_journey()
++    old = dict(operation_id=j.gate.operation_id, leg_id=j.gate.leg_id,
++               arrival_id=j.gate.arrival_id, confirmed=True, stamp_ros=j.now)
++    deadline = j.gate.armed_at
++    assert resume_closed(j, f'{direction}_ACCELERATING_ESTIMATED')
++    assert j.gate.phase == 'WAIT_LIFT_STOP'
++    assert j.gate.reason == 'MOTION_RESUMED_BEFORE_OPEN'
++    assert j.gate.leg_id == 2 and j.gate.arrival_id == ''
++    assert j.gate.stop_confirmed_at is None and j.gate.armed_at == deadline
++    assert not j.gate.can_exit(j.now, j.now)
++    j.feed(f'{direction}_ACCELERATING_ESTIMATED', 1.)
++    j.feed(f'{direction}_CRUISING_ESTIMATED', 3.)
++    j.feed(f'{direction}_BRAKING_ESTIMATED', 1.)
++    j.feed('STOPPED_ESTIMATED', 1.3)
++    assert j.gate.phase == 'WAIT_DESTINATION'
++    old['stamp_ros'] = j.now
++    assert not j.gate.confirm(old, j.now, j.now)
++    assert not j.gate.can_exit(j.now, j.now)
++    j.now += .1
++    j.gate.tick(j.now, j.now, opened=True, door_observed_at=j.now)
++    assert not j.gate.can_exit(j.now, j.now)
++    assert j.confirm() and j.gate.can_exit(j.now, j.now)
++
++
++@pytest.mark.parametrize('context', [
++    {'closed': False}, {'closed': 1}, {'continuation_safe': False},
++    {'door_observed_at': None}, {'door_observed_at': float('nan')},
++    {'door_observed_at': 0.}, {'door_observed_at': 999.}])
++def test_closed_continuation_requires_valid_context(context):
++    j = continuation_journey()
++    assert not resume_closed(j, **context)
++    assert j.gate.reason == 'LIFT_MOVED_AFTER_STOP'
++
++
++@pytest.mark.parametrize('age', [0., 2.])
++def test_closed_continuation_rejects_pre_stop_and_stale_door(age):
++    j = continuation_journey()
++    observed = j.gate.stop_confirmed_at if age == 0 else j.now - age
++    assert not resume_closed(j, door_observed_at=observed)
++    assert j.gate.phase == 'FAULT'
++
++
++@pytest.mark.parametrize('state', ['DOWN_CRUISING_ESTIMATED', 'DOWN_BRAKING_ESTIMATED'])
++def test_closed_continuation_needs_new_acceleration(state):
++    j = continuation_journey()
++    assert not resume_closed(j, state)
++    assert j.gate.phase == 'FAULT'
++
++
++@pytest.mark.parametrize('previous', ['confirmed', 'opened'])
++def test_closed_continuation_never_recovers_an_exit_or_open_observation(previous):
++    j = continuation_journey()
++    if previous == 'confirmed':
++        assert j.confirm()
++    else:
++        j.now += .1
++        j.gate.tick(j.now, j.now, opened=True, door_observed_at=j.now)
++    assert not resume_closed(j)
++    assert j.gate.reason == 'LIFT_MOVED_AFTER_STOP'
++
++
++def test_closed_continuation_is_opt_in_and_requires_after_stop_mode():
++    j = Journey(exit_door_after_stop=True)
++    j.arrival()
++    assert not resume_closed(j)
++    assert j.gate.reason == 'LIFT_MOVED_AFTER_STOP'
++    with pytest.raises(ValueError):
++        LiftCycle(allow_closed_continuation=True)
++    with pytest.raises(ValueError):
++        LiftCycle(exit_door_after_stop=True, allow_closed_continuation=1)
++
++
++def test_continuation_does_not_extend_timeout_or_accept_unqualified_stop():
++    j = continuation_journey(wait_timeout=8.)
++    assert resume_closed(j)
++    j.feed('DOWN_ACCELERATING_ESTIMATED', 2.)
++    assert j.gate.reason == 'LIFT_WAIT_TIMEOUT'
++    j = continuation_journey()
++    assert resume_closed(j)
++    j.feed('STOPPED_ESTIMATED')
++    assert j.gate.reason == 'LIFT_STOP_WITHOUT_QUALIFIED_MOTION'
++
++
++@pytest.mark.parametrize('state', ['IMU_TIMEOUT', 'CALIBRATING'])
++def test_continuation_cannot_bypass_imu_fault_or_operator_stop(state):
++    j = continuation_journey()
++    assert not resume_closed(j, state)
++    assert j.gate.phase == 'FAULT'
++    j.gate.fail('OPERATOR_STOP')
++    assert not resume_closed(j)
++    assert j.gate.reason == 'OPERATOR_STOP'
++
++
++def continuation_owner(j):
++    n = LiftCycleLink()
++    n.motion_lock = threading.RLock()
++    n.stop_active = n.shutdown_requested = n.operation_finished = n.path_checking = False
++    n.lift_cycle = j.gate
++    n.lift_times = lambda: (j.now, j.now)
++    n.lift_imu_readiness = NS(observe=lambda *args: None)
++    n.operation_phase = 'WAIT_DESTINATION'
++    n.get_door_state = lambda: ('CLOSED', False, True, {})
++    n.last_door_state_time = j.now
++    n.navigation_unresolved = lambda: False
++    n.lift_foreign_active_ids = set()
++    n.arrival_map_stage = None
++    n.arrival_map_ready = False
++    n.inputs_valid = lambda: True
++    n.doorway_region = lambda: 'INSIDE'
++    n.lift_body_stopped = lambda *args: True
++    n.safety_event = lambda *args, **kwargs: None
++    n.publish_status = lambda *args: None
++    n.lift_fault_stop = lambda: None
++    return n
++
++
++def test_ros_callback_forwards_closed_and_body_context_without_sending_goal():
++    from std_msgs.msg import String
++    j = continuation_journey()
++    j.now += .1
++    n = continuation_owner(j)
++    events = []
++    n.safety_event = lambda event, **kw: events.append(event)
++    n.lift_imu_callback(String(data=json.dumps(j.packet('DOWN_ACCELERATING_ESTIMATED'))))
++    assert j.gate.phase == 'WAIT_LIFT_STOP' and j.gate.leg_id == 2
++    assert events == ['lift_closed_continuation']
++
++
++@pytest.mark.parametrize('changes', [
++    {'operation_phase': 'EXITING'}, {'operation_finished': True}, {'path_checking': True},
++    {'navigation_unresolved': lambda: True}, {'lift_foreign_active_ids': {'foreign'}},
++    {'arrival_map_stage': 'LOAD'}, {'arrival_map_ready': True},
++    {'inputs_valid': lambda: False}, {'doorway_region': lambda: 'STRADDLING'},
++    {'lift_body_stopped': lambda *args: False},
++    {'get_door_state': lambda: ('UNKNOWN', False, False, {})},
++    {'get_door_state': lambda: ('OPEN', True, False, {})}])
++def test_ros_callback_requires_stopped_whole_body_and_no_navigation(changes):
++    from std_msgs.msg import String
++    j = continuation_journey()
++    j.now += .1
++    n = continuation_owner(j)
++    for key, value in changes.items():
++        setattr(n, key, value)
++    n.lift_imu_callback(String(data=json.dumps(j.packet('DOWN_ACCELERATING_ESTIMATED'))))
++    assert j.gate.reason == 'LIFT_MOVED_AFTER_STOP' and j.gate.phase == 'FAULT'
++
++
++@pytest.mark.parametrize('flag', ['stop_active', 'shutdown_requested'])
++def test_ros_callback_does_not_resume_stopped_owner(flag):
++    from std_msgs.msg import String
++    j = continuation_journey()
++    j.now += .1
++    n = continuation_owner(j)
++    setattr(n, flag, True)
++    n.lift_imu_callback(String(data=json.dumps(j.packet('DOWN_ACCELERATING_ESTIMATED'))))
++    assert j.gate.leg_id == 1 and j.gate.phase == 'WAIT_DESTINATION'
+--- a/tools/configure.py
++++ b/tools/configure.py
+@@ -347,12 +347,15 @@
+         validate_departure_route(site)
+     if entry.get('cmd_vel_topic') != '/cmd_vel_stop' or entry.get('safety_lock_topic') != '/elevator_safety_stop':
+         raise ValueError('専用停止経路を維持してください')
+-    for key in ('entry_door_check_once', 'exit_door_check_once', 'lift_exit_door_after_imu_stop', 'lift_auto_exit_after_stop_open',
++    for key in ('entry_door_check_once', 'exit_door_check_once', 'lift_exit_door_after_imu_stop', 'lift_auto_exit_after_stop_open', 'lift_allow_closed_continuation',
+                 'switch_map_before_exit','switch_map_after_exit','lift_require_human_destination'):
+         if type(entry.get(key, False)) is not bool:
+             raise ValueError(key + ' must be boolean')
+     if entry.get('lift_auto_exit_after_stop_open', False) and not entry.get('lift_exit_door_after_imu_stop', False):
+         raise ValueError('自動退出にはIMU停止確認後の新しいドア判定が必要です')
++    if entry.get('lift_allow_closed_continuation', False) and not (
++            entry.get('lift_cycle_enabled', False) and entry.get('lift_exit_door_after_imu_stop', False)):
++        raise ValueError('閉扉中の再昇降には昇降監視と停止後のドア観測が必要です')
+     if entry.get('switch_map_before_exit', False):
+         if entry.get('switch_map_after_exit', False) or not entry.get('lift_exit_door_after_imu_stop', False):
+             raise ValueError('退出前の地図切替設定が競合しています')
+--- a/config/profiles/nakanoshima/entry.local.yaml
++++ b/config/profiles/nakanoshima/entry.local.yaml
+@@ -144,6 +144,7 @@
+     lift_cycle_enabled: true
+     lift_exit_door_after_imu_stop: true
+     lift_auto_exit_after_stop_open: false
++    lift_allow_closed_continuation: true
+     elevator_bank_config: ''
+     waypoint_allow_map_switch: true
+     exit_map_initial_pose:

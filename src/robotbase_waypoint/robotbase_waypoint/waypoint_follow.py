@@ -29,6 +29,7 @@ from .elevator_task import ElevatorTaskLink
 from .hokuyo_voice import HokuyoVoice
 from .map_switch_keepout import (
     destination_keepout_enabled, destination_keepout_mask, mask_grid_matches)
+from .navigation_guard import map_identity, NavigationGuard, stamp_ns
 from .waypoint_io import load_waypoints
 from .waypoint_visualize import route_markers, RouteMarkerPublisher
 
@@ -312,7 +313,7 @@ def split_ambiguous_section(waypoints, start: int, end: int) -> int:
     return end
 
 
-class WaypointFollower(ElevatorTaskLink, Node):
+class WaypointFollower(NavigationGuard, ElevatorTaskLink, Node):
     """Send continuous route sections and preserve task-specific stop handshakes."""
 
     def __init__(self, *, shutdown_request=None) -> None:
@@ -328,9 +329,10 @@ class WaypointFollower(ElevatorTaskLink, Node):
         self.declare_parameter('default_threshold', 1.0)
         self.declare_parameter('precise_threshold', 0.35)
         self.declare_parameter('stop_duration', 5.0)
-        self.declare_parameter('stop_on_failure', False)
+        self.declare_parameter('stop_on_failure', True)
         self.declare_parameter('map_frame', 'map')
         self.declare_parameter('base_frame', f'{default_prefix}/base_footprint')
+        self.declare_parameter('odom_frame', f'{default_prefix}/odom')
         self.declare_parameter('safety_cmd_vel_topic', '/cmd_vel_direct')
         self.declare_parameter('person_search_timeout_sec', 60.0)
         self.declare_parameter('person_search_ack_timeout_sec', 5.0)
@@ -403,6 +405,7 @@ class WaypointFollower(ElevatorTaskLink, Node):
         self.stop_on_failure = bool(self.get_parameter('stop_on_failure').value)
         self.map_frame = str(self.get_parameter('map_frame').value)
         self.base_frame = str(self.get_parameter('base_frame').value)
+        self.odom_frame = str(self.get_parameter('odom_frame').value)
         safety_cmd_vel_topic = str(
             self.get_parameter('safety_cmd_vel_topic').value)
         self.person_search_timeout_sec = float(
@@ -448,6 +451,7 @@ class WaypointFollower(ElevatorTaskLink, Node):
         self._configure_elevator()
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
+        self._init_navigation_guard()
         self.goal_handle = None
         self.goal_result_future = None
         self.goal_serial = 0
@@ -655,6 +659,7 @@ class WaypointFollower(ElevatorTaskLink, Node):
                 self.manual_paused,
                 getattr(self, 'map_switch', None) is not None,
                 getattr(self, 'elevator_task', None) is not None,
+                getattr(self, 'tf_retry', None) is not None,
         )):
             return False
         waypoint = self.waypoints[self.index]
@@ -770,6 +775,8 @@ class WaypointFollower(ElevatorTaskLink, Node):
         if (record is None or record.end_index is None or self._is_shutting_down()
                 or serial != self.goal_serial or self.manual_paused or self.finished):
             return
+        if hasattr(self, 'tf_edges') and not self._sample_tf_health()[0]:
+            return
         remaining = int(message.feedback.number_of_poses_remaining)
         count = record.end_index - record.start_index + 1
         if not 1 <= remaining <= count:
@@ -806,7 +813,7 @@ class WaypointFollower(ElevatorTaskLink, Node):
                 return response
             if not self._commit_state(
                     manual_paused=True, manual_pause_started_at=monotonic(),
-                    goal_serial=self.goal_serial + 1, holding_stop=True):
+                    goal_serial=self.goal_serial + 1, holding_stop=True, tf_retry=None):
                 return response
             self._publish_safety_zero()
             for record in self.goal_records.values():
@@ -859,7 +866,7 @@ class WaypointFollower(ElevatorTaskLink, Node):
             return
         record.accepted = goal_handle.accepted
         if not goal_handle.accepted:
-            self._handle_failure('goal was rejected by Nav2', serial)
+            self._handle_failure('goal was rejected by Nav2', serial, unconfirmed=True)
             return
         record.handle = goal_handle
         record.goal_id = goal_handle.goal_id
@@ -879,7 +886,8 @@ class WaypointFollower(ElevatorTaskLink, Node):
         # request. Do not cancel it here: an explicit cancel makes Nav2 publish
         # a stop between ordinary pass-through waypoints. Shutdown still owns
         # and cancels every unresolved goal through its GoalRecord.
-        if self._is_shutting_down():
+        if (self._is_shutting_down() or getattr(self, 'map_switch', None) is not None
+                or getattr(self, 'tf_retry', None) is not None):
             self._ensure_cancel_requested(record)
 
     def _goal_result(self, future, serial: int) -> None:
@@ -896,6 +904,13 @@ class WaypointFollower(ElevatorTaskLink, Node):
             self._handle_failure(f'goal result failed: {error}', serial, unconfirmed=True)
             return
         if wrapped_result.status == GoalStatus.STATUS_SUCCEEDED:
+            if hasattr(self, 'tf_edges'):
+                healthy, reason = self._sample_tf_health()
+                if not healthy:
+                    self._handle_failure(
+                        f'Nav2 success cannot be verified with unhealthy TF: {reason}',
+                        serial, unconfirmed=True)
+                    return
             if record.verify_endpoint_on_success:
                 # During preemption, the old FollowPath can finish before the
                 # new plan arrives. Nav2 may then succeed the replacement
@@ -925,9 +940,14 @@ class WaypointFollower(ElevatorTaskLink, Node):
             self.get_logger().info(f'[WP:{waypoint.number}] reached by Nav2')
             self._arrive_at_waypoint(exact_arrival=True)
         elif wrapped_result.status == GoalStatus.STATUS_ABORTED:
-            self._handle_failure('Nav2 aborted the waypoint', serial)
+            if not self._begin_tf_retry(serial, wrapped_result.result):
+                self._handle_failure(
+                    f'Nav2 aborted the waypoint: error_code='
+                    f'{getattr(wrapped_result.result, "error_code", None)} '
+                    f'error_msg={getattr(wrapped_result.result, "error_msg", "")}',
+                    serial, unconfirmed=True)
         elif wrapped_result.status == GoalStatus.STATUS_CANCELED:
-            self._handle_failure('Nav2 canceled the waypoint', serial)
+            self._handle_failure('Nav2 canceled the waypoint', serial, unconfirmed=True)
         else:
             self._handle_failure(
                 f'Nav2 returned status {wrapped_result.status}', serial, unconfirmed=True)
@@ -945,6 +965,12 @@ class WaypointFollower(ElevatorTaskLink, Node):
         if self.manual_paused:
             self._continue_manual_pause()
             return
+        if getattr(self, 'tf_retry', None) is not None:
+            self._continue_tf_retry()
+            return
+        tf_healthy = True
+        if hasattr(self, 'tf_edges'):
+            tf_healthy, _ = self._sample_tf_health()
         if self.person_area_stop_pending:
             self._continue_person_area_stop()
             return
@@ -976,6 +1002,12 @@ class WaypointFollower(ElevatorTaskLink, Node):
                     self._complete_or_loop()
                 else:
                     self._advance()
+            return
+
+        if not tf_healthy:
+            self.get_logger().warning(
+                'Waypoint progress held: TF is not fresh/transformable',
+                throttle_duration_sec=2.0)
             return
 
         if self.navigation_mode == 'through_poses':
@@ -1230,6 +1262,10 @@ class WaypointFollower(ElevatorTaskLink, Node):
             return
         name = self.waypoints[self.index].change_map
         self._begin_holding_stop()
+        self._commit_state(goal_serial=self.goal_serial + 1, tf_retry=None,
+                           goal_handle=None, goal_result_future=None)
+        for record in self.goal_records.values():
+            self._ensure_cancel_requested(record)
         try:
             names = set(self.get_node_names())
             if 'amcl' not in names or 'slam_toolbox' in names:
@@ -1251,6 +1287,7 @@ class WaypointFollower(ElevatorTaskLink, Node):
                     'waypoints': waypoints, 'started': monotonic(),
                     'ready_at': monotonic() + SHUTDOWN_ZERO_SETTLE_SEC,
                     'future': None, 'pose_confirmed': False,
+                    'stable': None, 'reloads': 0, 'reason': 'starting handoff',
                     'mask_path': mask_path, 'mask_geometry': mask_geometry,
                     'mask_stamp': None}):
                 return
@@ -1279,25 +1316,44 @@ class WaypointFollower(ElevatorTaskLink, Node):
         if state['stage'] == 'fault':
             return
         if monotonic() - state['started'] > self.map_switch_timeout_sec:
-            self._map_switch_failed('map service/localization confirmation timed out')
+            self._map_switch_failed('map service/localization confirmation timed out: '
+                                    + state.get('reason', state['stage']))
             return
         if state['stage'] == 'ready':
             if monotonic() < state['ready_at']:
                 return
             if any(not record.resolved for record in self.goal_records.values()):
+                for record in self.goal_records.values():
+                    self._ensure_cancel_requested(record)
                 return
-            client = self.mask_client if state['mask_path'] else self.map_client
-            if not client.service_is_ready():
+            if not self._poll_localization_active():
                 return
-            request = LoadMap.Request()
-            request.map_url = str(state['mask_path'] or state['path'])
-
-            def dispatch():
-                state['stage'] = 'mask_loading' if state['mask_path'] else 'loading'
-                state['future'] = client.call_async(request)
-
+            if state['reloads'] >= self.map_reload_limit:
+                self._map_switch_failed('map reload limit reached: ' + state['reason'])
+                return
             try:
-                self._commit_mission(dispatch)
+                self._commit_mission(self._persist_map_path, state, mask=bool(state['mask_path']))
+            except Exception as error:  # noqa: BLE001
+                self._map_switch_failed(str(error))
+        elif state['stage'] in ('persisting', 'mask_persisting'):
+            if not state['future'].done():
+                return
+            try:
+                results = state['future'].result().results
+                if len(results) != 1 or not results[0].successful:
+                    raise RuntimeError(f'Could not persist destination yaml_filename: {results}')
+                mask = state['stage'] == 'mask_persisting'
+                client = self.mask_client if mask else self.map_client
+                if not client.service_is_ready():
+                    self._reset_map_confirmation(
+                        state, 'map service unavailable after persisting path')
+                    return
+                request = LoadMap.Request()
+                request.map_url = str(state['mask_path'] if mask else state['path'])
+                state['future'] = client.call_async(request)
+                state['stage'] = 'mask_loading' if mask else 'loading'
+                if not mask:
+                    state['reloads'] += 1
             except Exception as error:  # noqa: BLE001
                 self._map_switch_failed(str(error))
         elif state['stage'] == 'mask_loading':
@@ -1329,7 +1385,25 @@ class WaypointFollower(ElevatorTaskLink, Node):
             try:
                 result = state['future'].result()
                 if result.result != LoadMap.Response.RESULT_SUCCESS:
-                    raise RuntimeError(f'LoadMap returned result={result.result}')
+                    self._reset_map_confirmation(state, f'LoadMap returned result={result.result}')
+                    return
+                state['map_identity'] = map_identity(result.map)
+                state['map_stamp'] = stamp_ns(result.map.header.stamp)
+                state['pose_confirmed'] = False
+                state['stable'] = None
+                state['stage'] = 'map_confirming'
+                state['loaded_at'] = monotonic()
+            except Exception as error:  # noqa: BLE001
+                self._map_switch_failed(str(error))
+        elif state['stage'] == 'map_confirming':
+            if not self._destination_map_matches(state):
+                if monotonic() - state['loaded_at'] > self.tf_retry_interval_sec:
+                    self._reset_map_confirmation(
+                        state, 'destination map publication not confirmed')
+                return
+            if not self._poll_localization_active():
+                return
+            try:
                 first = state['waypoints'][0]
                 pose = PoseWithCovarianceStamped()
                 pose.header.frame_id = self.map_frame
@@ -1340,14 +1414,14 @@ class WaypointFollower(ElevatorTaskLink, Node):
                 pose.pose.covariance[0] = pose.pose.covariance[7] = 0.25
                 pose.pose.covariance[35] = math.radians(15.0) ** 2
                 state['pose_stamp'] = pose.header.stamp
+                self.tf_edges.clear()
                 if not self._commit_mission(self.initial_pose_publisher.publish, pose):
                     return
                 state['stage'] = 'localizing'
                 state['ready_at'] = monotonic() + self.map_switch_settle_sec
             except Exception as error:  # noqa: BLE001
                 self._map_switch_failed(str(error))
-        elif (state['stage'] == 'localizing' and state['pose_confirmed']
-                and monotonic() >= state['ready_at']):
+        elif state['stage'] == 'localizing' and self._map_barrier_ready(state):
             if not self._commit_state(
                     waypoints=state['waypoints'], index=0, hokuyo_reached_index=-1,
                     goal_serial=self.goal_serial + 1,
@@ -1367,6 +1441,7 @@ class WaypointFollower(ElevatorTaskLink, Node):
                 return
             if not self._commit_state(map_switch=None, holding_stop=False):
                 return
+            self.committed_map = (state['map_identity'], state['map_stamp'])
             self.get_logger().info(f"Map {state['name']} ready; restarting at waypoint 1")
             self._send_current_goal()
 

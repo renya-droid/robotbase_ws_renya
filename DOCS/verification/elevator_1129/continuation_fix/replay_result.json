@@ -1,0 +1,278 @@
+{
+  "bag": "/home/koko-chan-nuc/rosbag2_data/1129ele_2",
+  "armed_at": 126.16108775138855,
+  "history": {
+    "before": [
+      {
+        "t": 126.16108775138855,
+        "jst": "2026-11-29T13:46:47.633+09:00",
+        "phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR",
+        "leg_id": 0,
+        "opened": false
+      },
+      {
+        "t": 139.8795404434204,
+        "jst": "2026-11-29T13:47:01.351+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_FRESH_STOPPED_BASELINE",
+        "leg_id": 1,
+        "opened": false
+      },
+      {
+        "t": 140.22675728797913,
+        "jst": "2026-11-29T13:47:01.698+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_ACCELERATION_AFTER_CLOSED",
+        "leg_id": 1,
+        "opened": false
+      },
+      {
+        "t": 142.7267484664917,
+        "jst": "2026-11-29T13:47:04.198+09:00",
+        "phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_STARTED",
+        "leg_id": 1,
+        "opened": false
+      },
+      {
+        "t": 157.72681069374084,
+        "jst": "2026-11-29T13:47:19.199+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "leg_id": 1,
+        "opened": false
+      },
+      {
+        "t": 164.72701859474182,
+        "jst": "2026-11-29T13:47:26.199+09:00",
+        "phase": "FAULT",
+        "reason": "LIFT_MOVED_AFTER_STOP",
+        "leg_id": 1,
+        "opened": false
+      }
+    ],
+    "after_with_recorded_stop": [
+      {
+        "t": 126.16108775138855,
+        "jst": "2026-11-29T13:46:47.633+09:00",
+        "phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR",
+        "leg_id": 0,
+        "opened": false
+      },
+      {
+        "t": 139.8795404434204,
+        "jst": "2026-11-29T13:47:01.351+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_FRESH_STOPPED_BASELINE",
+        "leg_id": 1,
+        "opened": false
+      },
+      {
+        "t": 140.22675728797913,
+        "jst": "2026-11-29T13:47:01.698+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_ACCELERATION_AFTER_CLOSED",
+        "leg_id": 1,
+        "opened": false
+      },
+      {
+        "t": 142.7267484664917,
+        "jst": "2026-11-29T13:47:04.198+09:00",
+        "phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_STARTED",
+        "leg_id": 1,
+        "opened": false
+      },
+      {
+        "t": 157.72681069374084,
+        "jst": "2026-11-29T13:47:19.199+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "leg_id": 1,
+        "opened": false
+      },
+      {
+        "t": 164.72701859474182,
+        "jst": "2026-11-29T13:47:26.199+09:00",
+        "phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_RESUMED_BEFORE_OPEN",
+        "leg_id": 2,
+        "opened": false
+      },
+      {
+        "t": 165.24993348121643,
+        "jst": "2026-11-29T13:47:26.722+09:00",
+        "phase": "FAULT",
+        "reason": "OPERATOR_STOP",
+        "leg_id": 2,
+        "opened": false
+      }
+    ],
+    "after_sensor_only": [
+      {
+        "t": 126.16108775138855,
+        "jst": "2026-11-29T13:46:47.633+09:00",
+        "phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR",
+        "leg_id": 0,
+        "opened": false
+      },
+      {
+        "t": 139.8795404434204,
+        "jst": "2026-11-29T13:47:01.351+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_FRESH_STOPPED_BASELINE",
+        "leg_id": 1,
+        "opened": false
+      },
+      {
+        "t": 140.22675728797913,
+        "jst": "2026-11-29T13:47:01.698+09:00",
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_ACCELERATION_AFTER_CLOSED",
+        "leg_id": 1,
+        "opened": false
+      },
+      {
+        "t": 142.7267484664917,
+        "jst": "2026-11-29T13:47:04.198+09:00",
+        "phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_STARTED",
+        "leg_id": 1,
+        "opened": false
+      },
+      {
+        "t": 157.72681069374084,
+        "jst": "2026-11-29T13:47:19.199+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "leg_id": 1,
+        "opened": false
+      },
+      {
+        "t": 164.72701859474182,
+        "jst": "2026-11-29T13:47:26.199+09:00",
+        "phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_RESUMED_BEFORE_OPEN",
+        "leg_id": 2,
+        "opened": false
+      },
+      {
+        "t": 176.72673296928406,
+        "jst": "2026-11-29T13:47:38.198+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "leg_id": 2,
+        "opened": false
+      },
+      {
+        "t": 177.77963733673096,
+        "jst": "2026-11-29T13:47:39.251+09:00",
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+        "leg_id": 2,
+        "opened": true
+      }
+    ]
+  },
+  "events": {
+    "before": [],
+    "after_with_recorded_stop": [
+      {
+        "t": 164.72701859474182,
+        "event": "lift_closed_continuation",
+        "lift_cycle": {
+          "phase": "WAIT_LIFT_STOP",
+          "reason": "MOTION_RESUMED_BEFORE_OPEN",
+          "operation_id": "365e8ed2c5794edbbe89ce74906563b3",
+          "leg_id": 2,
+          "arrival_id": "",
+          "confirmed": false,
+          "packet_state": "DOWN_ACCELERATING_ESTIMATED",
+          "last_stamp": 1795927646.1970448,
+          "exit_door_after_stop": true,
+          "auto_exit_after_stop_open": false,
+          "allow_closed_continuation": true,
+          "stop_confirmed_at": null,
+          "exit_door_observed_after_stop": false
+        }
+      }
+    ],
+    "after_sensor_only": [
+      {
+        "t": 164.72701859474182,
+        "event": "lift_closed_continuation",
+        "lift_cycle": {
+          "phase": "WAIT_LIFT_STOP",
+          "reason": "MOTION_RESUMED_BEFORE_OPEN",
+          "operation_id": "fb37b961703243a196fc0f4efccc92dc",
+          "leg_id": 2,
+          "arrival_id": "",
+          "confirmed": false,
+          "packet_state": "DOWN_ACCELERATING_ESTIMATED",
+          "last_stamp": 1795927646.1970448,
+          "exit_door_after_stop": true,
+          "auto_exit_after_stop_open": false,
+          "allow_closed_continuation": true,
+          "stop_confirmed_at": null,
+          "exit_door_observed_after_stop": false
+        }
+      }
+    ]
+  },
+  "ignored_stop_in_sensor_only": [
+    {
+      "t": 165.24993348121643,
+      "command": "stop"
+    }
+  ],
+  "final": {
+    "before": {
+      "phase": "FAULT",
+      "reason": "LIFT_MOVED_AFTER_STOP",
+      "operation_id": "8246b66060ef4be79067307fd65bcbb6",
+      "leg_id": 1,
+      "arrival_id": "",
+      "confirmed": false,
+      "packet_state": "DOWN_ACCELERATING_ESTIMATED",
+      "last_stamp": 1795927646.1970448,
+      "exit_door_after_stop": true,
+      "auto_exit_after_stop_open": false,
+      "stop_confirmed_at": 157.72681069374084,
+      "exit_door_observed_after_stop": false
+    },
+    "after_with_recorded_stop": {
+      "phase": "FAULT",
+      "reason": "OPERATOR_STOP",
+      "operation_id": "365e8ed2c5794edbbe89ce74906563b3",
+      "leg_id": 2,
+      "arrival_id": "",
+      "confirmed": false,
+      "packet_state": "DOWN_ACCELERATING_ESTIMATED",
+      "last_stamp": 1795927646.6914008,
+      "exit_door_after_stop": true,
+      "auto_exit_after_stop_open": false,
+      "allow_closed_continuation": true,
+      "stop_confirmed_at": null,
+      "exit_door_observed_after_stop": false
+    },
+    "after_sensor_only": {
+      "phase": "WAIT_DESTINATION",
+      "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+      "operation_id": "fb37b961703243a196fc0f4efccc92dc",
+      "leg_id": 2,
+      "arrival_id": "8e9b7830ed4a456a98339dd31835bed0",
+      "confirmed": false,
+      "packet_state": "STOPPED_ESTIMATED",
+      "last_stamp": 1795927666.1979365,
+      "exit_door_after_stop": true,
+      "auto_exit_after_stop_open": false,
+      "allow_closed_continuation": true,
+      "stop_confirmed_at": 176.72673296928406,
+      "exit_door_observed_after_stop": true
+    }
+  },
+  "method": "Production LiftCycleLink IMU and timer callbacks; recorded door callback; real input health, footprint doorway test and odometry body-stop checks. 0.1s door publications stand in for timer ticks. No ROS context or commands. Fixed sensor inputs do not reproduce Nav2/AMCL or physical response. after_with_recorded_stop honors the recorded operator stop. after_sensor_only explicitly omits that stop solely to inspect subsequent sensor-driven gate states; it is not a completed real run."
+}

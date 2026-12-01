@@ -1,0 +1,120 @@
+{
+  "bag": "/home/koko-chan-nuc/rosbag2_data/1129-3",
+  "method": "Production door classifier + confirmation callback and LiftCycle, with recorded scan/pose receipts and recorded input health. No ROS context, publishers, playback, or motion. Offline counterfactual, not full Nav2/AMCL execution.",
+  "offset_m": 0.21,
+  "windows": {
+    "outside_closed": [
+      1460,
+      1490
+    ],
+    "outside_open": [
+      1503,
+      1507
+    ],
+    "inside_closed": [
+      1527,
+      1535
+    ],
+    "inside_open": [
+      1540,
+      1545
+    ]
+  },
+  "state_counts": {
+    "before": {
+      "outside_closed": {
+        "CLOSED": 299
+      },
+      "outside_open": {
+        "OPEN": 40
+      },
+      "inside_closed": {
+        "BLOCKED": 80
+      },
+      "inside_open": {
+        "OPEN": 50
+      }
+    },
+    "after": {
+      "outside_closed": {
+        "CLOSED": 299
+      },
+      "outside_open": {
+        "OPEN": 40
+      },
+      "inside_closed": {
+        "CLOSED": 80
+      },
+      "inside_open": {
+        "OPEN": 50
+      }
+    }
+  },
+  "first_confirmed_closed_after_boarding": {
+    "before": [],
+    "after": [
+      1522.626939535141
+    ]
+  },
+  "gate_history": {
+    "before": [
+      {
+        "t": 1519.870759487152,
+        "phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR"
+      }
+    ],
+    "after": [
+      {
+        "t": 1519.870759487152,
+        "phase": "WAIT_CLOSE",
+        "reason": "WAIT_CLOSED_DOOR"
+      },
+      {
+        "t": 1522.626939535141,
+        "phase": "WAIT_LIFT_START",
+        "reason": "WAIT_FRESH_STOPPED_BASELINE"
+      },
+      {
+        "t": 1527.6872386932373,
+        "phase": "WAIT_LIFT_STOP",
+        "reason": "MOTION_STARTED"
+      },
+      {
+        "t": 1536.1873304843903,
+        "phase": "WAIT_DESTINATION",
+        "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION"
+      }
+    ]
+  },
+  "final_gate": {
+    "before": {
+      "phase": "WAIT_CLOSE",
+      "reason": "WAIT_CLOSED_DOOR",
+      "operation_id": "6917f2b6fb1e44e88db9a20f7386136a",
+      "leg_id": 0,
+      "arrival_id": "",
+      "confirmed": false,
+      "packet_state": "STOPPED_ESTIMATED",
+      "last_stamp": 1795921237.0756962,
+      "exit_door_after_stop": true,
+      "auto_exit_after_stop_open": false,
+      "stop_confirmed_at": null,
+      "exit_door_observed_after_stop": false
+    },
+    "after": {
+      "phase": "WAIT_DESTINATION",
+      "reason": "WAIT_EXPLICIT_FLOOR_CONFIRMATION",
+      "operation_id": "08caef170eba40e6835ae6267682586d",
+      "leg_id": 1,
+      "arrival_id": "1ad99beb9dfc432a99abd667416f04c5",
+      "confirmed": false,
+      "packet_state": "STOPPED_ESTIMATED",
+      "last_stamp": 1795921237.0756962,
+      "exit_door_after_stop": true,
+      "auto_exit_after_stop_open": false,
+      "stop_confirmed_at": 1536.1873304843903,
+      "exit_door_observed_after_stop": true
+    }
+  }
+}
