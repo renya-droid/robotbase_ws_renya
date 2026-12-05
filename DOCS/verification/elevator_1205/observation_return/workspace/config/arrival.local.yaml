@@ -1,0 +1,32 @@
+# 既存kuwa_wsの1013ele用実測座標。新規実測ではありません。
+arrival_geometry:
+  door_left_x: 44.298343658447266
+  door_left_y: 7.2010178565979
+  door_right_x: 45.20166778564453
+  door_right_y: 7.103000164031982
+  elevator_inside_sign: 1.0
+  use_door_based_elevator: true
+  use_elevator_polygon: true
+  elevator_polygon_x:
+  - 43.98731231689453
+  - 44.15085983276367
+  - 45.940914154052734
+  - 45.79412078857422
+  elevator_polygon_y:
+  - 7.327237129211426
+  - 8.86912727355957
+  - 8.470598220825195
+  - 7.162367820739746
+  elevator_x_min: 43.98731231689453
+  elevator_x_max: 45.940914154052734
+  elevator_y_min: 7.162367820739746
+  elevator_y_max: 8.86912727355957
+  elevator_local_x_min: -0.9
+  elevator_local_x_max: 0.9
+  elevator_local_y_min: 0.0
+  elevator_local_y_max: 1.15
+  door_front_local_x_min: -0.55
+  door_front_local_x_max: 0.55
+  door_front_local_y_min: 0.0
+  door_front_local_y_max: 0.6
+  map_yaml_path: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/maps/1013ele.yaml.yaml

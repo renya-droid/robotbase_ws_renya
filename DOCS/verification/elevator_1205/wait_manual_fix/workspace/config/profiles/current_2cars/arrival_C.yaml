@@ -1,0 +1,32 @@
+# Cの画像推定形状を1018→1121の地図原点差で変換。現地未確認。
+arrival_geometry:
+  door_left_x: -16.257474
+  door_left_y: 7.292693
+  door_right_x: -15.908458
+  door_right_y: 8.380069
+  elevator_inside_sign: 1.0
+  use_door_based_elevator: true
+  use_elevator_polygon: true
+  elevator_polygon_x:
+  - -16.046928
+  - -17.469342
+  - -18.035051
+  - -16.712532
+  elevator_polygon_y:
+  - 8.911063
+  - 9.30083
+  - 7.384071
+  - 6.977016
+  elevator_x_min: -18.035051
+  elevator_x_max: -16.046928
+  elevator_y_min: 6.977016
+  elevator_y_max: 9.30083
+  elevator_local_x_min: -1.03
+  elevator_local_x_max: 1.04
+  elevator_local_y_min: 0.29
+  elevator_local_y_max: 1.77
+  door_front_local_x_min: -0.55
+  door_front_local_x_max: 0.55
+  door_front_local_y_min: 0.0
+  door_front_local_y_max: 0.6
+  map_yaml_path: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/maps/1121.yaml

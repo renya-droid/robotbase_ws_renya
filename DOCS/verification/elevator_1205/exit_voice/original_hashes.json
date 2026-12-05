@@ -1,0 +1,5 @@
+{
+  "src/elevator_space_navigation/audio/exit_clear_way.wav": "ce5b00a8e46c061286bc48d55a64b6f346032f2907ae0d8a9fa5acd3054fb81f",
+  "src/elevator_space_navigation/test/test_voice_announcements.py": "e968abdc2e9228033744bbecb288fbbdc8ecb4af44051a2161e357a2605205fa",
+  "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py": "552822d45593cfb1d723e764dea03fc82a10809341e4feab5c71c133654c8bf2"
+}

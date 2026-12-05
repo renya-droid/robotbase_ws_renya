@@ -1,0 +1,306 @@
+--- before/src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py
++++ after/src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py
+@@ -183,9 +183,10 @@
+                 raise ValueError('Each elevator needs its own destination initial pose')
+         self.bank_selector = ArrivalSelector(elevators)
+         self.bank_messages = {}
+-        self.bank_wait_timeout = float(config.get('wait_timeout_sec', 90.))
+-        if not math.isfinite(self.bank_wait_timeout) or self.bank_wait_timeout <= 0:
++        timeout = config.get('wait_timeout_sec', 0.)
++        if type(timeout) not in (int, float) or not math.isfinite(timeout) or timeout < 0:
+             raise ValueError('Invalid arrival wait timeout')
++        self.bank_wait_timeout = float(timeout)  # Zero means no preboarding wait limit.
+         for e in elevators:
+             self.create_subscription(String, e['door_topic'],
+                 lambda msg, i=e['id']: self.bank_door_callback(i, msg), 10,
+@@ -300,7 +301,7 @@
+                     if elapsed>self.cancel_timeout_sec:self.request_motion_stop('BANK_YIELD_CANCEL_TIMEOUT')
+                     return
+                 self.bank_stage='YIELD_WAIT'
+-            if elapsed>self.bank_wait_timeout:
++            if self.bank_wait_timeout > 0 and elapsed>self.bank_wait_timeout:
+                 self.request_motion_stop('BANK_YIELD_TIMEOUT');return
+             approach = self.bank_selector.elevators[self.bank_selected]['approach']
+             clear=(not self.bank_dynamic_doorway_occupied()
+@@ -319,7 +320,7 @@
+             self.operation_phase = 'WAIT_ARRIVAL'
+             self.publish_status(f'waypoint到達：{len(self.bank_selector.elevators)}基の開扉を監視して到着かごを待っています')
+         if self.bank_stage == 'WAIT_ARRIVAL':
+-            if time.monotonic()-self.bank_started > self.bank_wait_timeout:
++            if self.bank_wait_timeout > 0 and time.monotonic()-self.bank_started > self.bank_wait_timeout:
+                 self.request_motion_stop('BANK_ARRIVAL_TIMEOUT')
+                 return
+             if not self.inputs_valid() or self.navigation_unresolved():
+@@ -369,6 +370,7 @@
+         if select_only:
+             return
+         if (self.bank_stage == 'READY_TO_BOARD' and not self.entry_enabled
++                and self.bank_wait_timeout > 0
+                 and time.monotonic()-self.bank_ready_at > self.bank_wait_timeout):
+             self.request_motion_stop('BANK_OPEN_RECONFIRM_TIMEOUT')
+             return
+@@ -379,7 +381,7 @@
+             if not self.bank_approach_authorized(*e['approach'][:2]):
+                 self.operation_phase='BANK_WAIT_OPEN'
+                 self.publish_status('ドア外で待機：新しい観測と安全な接近位置を確認しています')
+-                if time.monotonic()-self.bank_started>self.bank_wait_timeout:
++                if self.bank_wait_timeout > 0 and time.monotonic()-self.bank_started>self.bank_wait_timeout:
+                     self.request_motion_stop('BANK_OPEN_RECONFIRM_TIMEOUT')
+                 return
+             self.manual_goal_yaw = e['approach'][2]
+--- before/src/elevator_space_navigation/elevator_space_navigation/runtime_preflight.py
++++ after/src/elevator_space_navigation/elevator_space_navigation/runtime_preflight.py
+@@ -22,10 +22,15 @@
+         raise ValueError('elevator velocity/lock priorities must both be 254')
+     if stop['timeout'] != 0.5 or lock['timeout'] != 0.0:
+         raise ValueError('elevator input timeout must be 0.5; lock must persist with timeout 0')
+-    if any(v['priority'] >= 254 for v in topics.values() if v is not stop):
++    manual = [v for v in topics.values() if v['topic'].lstrip('/') == 'cmd_vel_teleop']
++    if (len(manual) != 1 or manual[0]['priority'] != 255
++            or manual[0]['timeout'] != 0.5):
++        raise ValueError('keyboard teleop must have priority 255 and timeout 0.5')
++    if any(v['priority'] >= 254 for v in topics.values() if v is not stop and v is not manual[0]):
+         raise ValueError('another velocity input competes with the dedicated stop')
+     return {'velocity_topic': velocity_topic, 'lock_topic': lock_topic,
+-            'priority': 254, 'velocity_timeout_sec': 0.5, 'lock_timeout_sec': 0.0}
++            'priority': 254, 'velocity_timeout_sec': 0.5, 'lock_timeout_sec': 0.0,
++            'manual_topic': manual[0]['topic'], 'manual_priority': 255}
+ 
+ 
+ def inspect_runtime(workspace, params_path, mux_path):
+--- before/src/elevator_space_navigation/elevator_space_navigation/stop_route.py
++++ after/src/elevator_space_navigation/elevator_space_navigation/stop_route.py
+@@ -14,6 +14,9 @@
+     'locks.elevator_stop.topic': '/elevator_safety_stop',
+     'locks.elevator_stop.timeout': 0.0,
+     'locks.elevator_stop.priority': 254,
++    'topics.teleop.topic': '/cmd_vel_teleop',
++    'topics.teleop.timeout': 0.5,
++    'topics.teleop.priority': 255,
+ }
+ 
+ 
+@@ -49,7 +52,8 @@
+             return
+         now = time.monotonic()
+         expected_endpoints = [('/cmd_vel_stop', 'geometry_msgs/msg/Twist'),
+-                              ('/elevator_safety_stop', 'std_msgs/msg/Bool')]
++                              ('/elevator_safety_stop', 'std_msgs/msg/Bool'),
++                              ('/cmd_vel_teleop', 'geometry_msgs/msg/Twist')]
+         try:
+             endpoints = all(any(
+                 info.node_name == 'twist_mux' and info.node_namespace == '/'
+--- before/src/elevator_space_navigation/test/test_stop_route.py
++++ after/src/elevator_space_navigation/test/test_stop_route.py
+@@ -1,10 +1,13 @@
+ from concurrent.futures import Future
+ from types import SimpleNamespace as NS
++from pathlib import Path
+ 
+ import pytest
++import yaml
+ from rclpy.parameter import Parameter
+ 
+ from elevator_space_navigation.stop_route import EXPECTED, StopRoute
++from elevator_space_navigation.runtime_preflight import validate_mux
+ 
+ 
+ class Graph:
+@@ -22,10 +25,10 @@
+     def get_subscriptions_info_by_topic(self, topic):
+         return [] if not self.endpoints else [NS(
+             node_name='twist_mux', node_namespace='/',
+-            topic_type='geometry_msgs/msg/Twist' if topic == '/cmd_vel_stop' else 'std_msgs/msg/Bool')]
++            topic_type='std_msgs/msg/Bool' if topic == '/elevator_safety_stop' else 'geometry_msgs/msg/Twist')]
+ 
+ 
+-@pytest.mark.parametrize('fault', [None, 'wrong_priority', 'wrong_type', 'missing_endpoint', 'timeout', 'exception'])
++@pytest.mark.parametrize('fault', [None, 'wrong_priority', 'wrong_manual_priority', 'wrong_type', 'missing_endpoint', 'timeout', 'exception'])
+ def test_loaded_mux_configuration_and_endpoint_check(monkeypatch, fault):
+     now = [100.]
+     monkeypatch.setattr('elevator_space_navigation.stop_route.time.monotonic', lambda: now[0])
+@@ -36,6 +39,8 @@
+     values = [Parameter(name=name, value=value).get_parameter_value() for name, value in EXPECTED.items()]
+     if fault == 'wrong_priority':
+         values[3] = Parameter(name='priority', value=10).get_parameter_value()
++    if fault == 'wrong_manual_priority':
++        values[-1] = Parameter(name='priority', value=100).get_parameter_value()
+     if fault == 'wrong_type':
+         values[5] = Parameter(name='timeout', value=False).get_parameter_value()
+     if fault == 'missing_endpoint':
+@@ -52,3 +57,22 @@
+         graph.endpoints = False
+         check.poll()
+         assert not check.verified
++
++
++def manual_override_config():
++    return yaml.safe_load((Path(__file__).resolve().parents[3]/'reference/twist_mux.example.yaml').read_text())
++
++
++def test_keyboard_priority_is_allowed_above_elevator_stop():
++    checked=validate_mux(manual_override_config())
++    assert checked['manual_priority']==255 and checked['priority']==254
++
++
++@pytest.mark.parametrize('change', ['old_manual_priority', 'competing_navigation', 'missing_keyboard'])
++def test_manual_override_policy_rejects_inconsistent_mux_settings(change):
++    config=manual_override_config()
++    topics=config['twist_mux']['ros__parameters']['topics']
++    if change=='old_manual_priority':topics['teleop']['priority']=100
++    elif change=='competing_navigation':topics['navigation']['priority']=255
++    else:del topics['teleop']
++    with pytest.raises(ValueError):validate_mux(config)
+--- before/src/elevator_space_navigation/test/test_elevator_bank.py
++++ after/src/elevator_space_navigation/test/test_elevator_bank.py
+@@ -336,3 +336,30 @@
+     h.bank_stage = 'WAIT_ARRIVAL'
+     h.bank_tick()
+     assert h.bank_selected is None and not h.nav_client.sent
++
++
++@pytest.mark.parametrize('stage', ['WAIT_ARRIVAL', 'READY_TO_BOARD', 'APPROACH'])
++def test_zero_wait_timeout_does_not_stop_after_thirty_minutes(waiting_bank, stage):
++    h = waiting_bank
++    h.bank_wait_timeout = 0.
++    if stage != 'WAIT_ARRIVAL':
++        h.observe_door(2, 'OPEN,confirmed_open=1,inputs_valid=1')
++    h.bank_stage = stage
++    h.bank_ready_at = h.now
++    h.now += 1800.
++    h.bank_tick()
++    assert not h.stop_active and not h.nav_client.sent
++    if stage == 'WAIT_ARRIVAL':
++        h.fresh()
++        h.observe_door(2, 'OPEN,confirmed_open=1,inputs_valid=1')
++        h.bank_tick()
++        assert h.bank_selected == 2 and len(h.nav_client.sent) == 1
++
++
++def test_positive_reopening_timeout_remains_available(waiting_bank):
++    h = waiting_bank
++    h.bank_stage = 'READY_TO_BOARD'
++    h.bank_ready_at = h.now
++    h.now += 91.
++    h.bank_tick()
++    assert h.stop_active and h.stop_reason == 'BANK_OPEN_RECONFIRM_TIMEOUT'
+--- before/src/elevator_space_navigation/test/test_bank_yield.py
++++ after/src/elevator_space_navigation/test/test_bank_yield.py
+@@ -33,8 +33,10 @@
+     assert h.safety_lock_pub.messages[-1].data is False
+ 
+ 
+-def test_unresolved_goal_never_releases_lock_and_times_out(monkeypatch):
++@pytest.mark.parametrize('wait_timeout', [0., 90.])
++def test_unresolved_goal_never_releases_lock_and_times_out(monkeypatch, wait_timeout):
+     h=node(monkeypatch);h.nav_pending=True;h.nav_terminal=False;h.nav_request_at=h.now
++    h.bank_wait_timeout=wait_timeout
+     h.bank_pause_approach();h.occupied=False
+     h.now+=1.;h.fresh();ElevatorBankLink.bank_tick(h)
+     assert h.bank_stage=='YIELD_CANCEL' and h.safety_lock_pub.messages[-1].data
+@@ -102,3 +104,12 @@
+     assert not ElevatorBankLink.bank_dynamic_doorway_occupied(h)
+     h.latest_scan.ranges=[.9]*6  # Returns in front of the robot near its endpoint.
+     assert ElevatorBankLink.bank_dynamic_doorway_occupied(h)
++
++
++def test_zero_wait_timeout_keeps_yielding_without_clearing_an_obstacle(monkeypatch):
++    h=node(monkeypatch);h.bank_wait_timeout=0.
++    h.bank_pause_approach()
++    h.now+=1800.;h.fresh()
++    ElevatorBankLink.bank_tick(h)
++    assert not h.stop_active and h.bank_stage=='YIELD_WAIT'
++    assert not h.nav_client.sent
+--- before/src/elevator_space_navigation/test/test_bank_arrivals.py
++++ after/src/elevator_space_navigation/test/test_bank_arrivals.py
+@@ -77,6 +77,8 @@
+     bank_path.write_text(yaml.safe_dump({'elevators': [cabin]}))
+     _, arrivals = validate_bank(entry, tmp_path)
+     assert set(arrivals) == {1}
++    bank_path.write_text(yaml.safe_dump({'elevators': [cabin], 'wait_timeout_sec': 0.}))
++    assert set(validate_bank(entry, tmp_path)[1]) == {1}
+     second = dict(cabin, id=2)
+     bank_path.write_text(yaml.safe_dump({'elevators': [cabin, second]}))
+     with pytest.raises(ValueError, match='topic'):
+--- before/tools/configure.py
++++ after/tools/configure.py
+@@ -136,8 +136,8 @@
+     elevators = bank.get('elevators') if isinstance(bank, dict) else None
+     if not isinstance(elevators, list) or not elevators:
+         raise ValueError('bankには実測済みの号機設定が1件以上必要です')
+-    timeout = bank.get('wait_timeout_sec', 90.)
+-    if not finite(timeout) or timeout <= 0:
++    timeout = bank.get('wait_timeout_sec', 0.)
++    if not finite(timeout) or timeout < 0:
+         raise ValueError('bankの待機期限が不正です')
+     sys.path.insert(0, str(ROOT/'src/elevator_space_navigation'))
+     from elevator_space_navigation.elevator_bank import (
+--- before/config/profiles/current_2cars/bank.yaml
++++ after/config/profiles/current_2cars/bank.yaml
+@@ -69,4 +69,5 @@
+     door_front_local_x_max: 0.55
+     door_front_local_y_min: 0.0
+     door_front_local_y_max: 0.6
+-wait_timeout_sec: 90.0
++# No deadline while waiting outside for an arrival, reopening or a clear approach.
++wait_timeout_sec: 0.0
+--- before/reference/twist_mux.example.yaml
++++ after/reference/twist_mux.example.yaml
+@@ -9,9 +9,9 @@
+         timeout: 0.5
+         priority: 254
+       teleop:
+-        topic: cmd_vel_teleop
++        topic: /cmd_vel_teleop
+         timeout: 0.5
+-        priority: 100
++        priority: 255
+       direct:
+         topic: cmd_vel_direct
+         timeout: 0.5
+--- before/src/elevator_space_navigation/elevator_space_navigation/exiting_yield_ros.py
++++ after/src/elevator_space_navigation/elevator_space_navigation/exiting_yield_ros.py
+@@ -300,7 +300,12 @@
+             self.exiting_approach.reset()
+             if stage != 'IDLE': self.request_motion_stop('YIELD_TIMED_BODY_LEFT_OUTSIDE')
+             return
+-        if stage != 'IDLE' and now-self.exiting_yield_started > self.exiting_yield_timeout_sec:
++        # Waiting stationary outside for people/the door has no time limit.
++        # A return drive keeps its own bounded execution time, excluding that wait.
++        motion_started = (getattr(self, 'exiting_yield_return_started', self.exiting_yield_started)
++                          if stage in ('RETURNING', 'WAIT_RETURN_STOP') else self.exiting_yield_started)
++        if (stage not in ('IDLE', 'WAIT_CLEAR')
++                and now-motion_started > self.exiting_yield_timeout_sec):
+             self.request_motion_stop('YIELD_WAIT_TIMEOUT'); return
+         if stage != 'IDLE' and self.exiting_yield_wait_geometry != self.exiting_yield_geometry():
+             self.request_motion_stop('YIELD_WAIT_GEOMETRY_CHANGED'); return
+--- before/src/elevator_space_navigation/test/test_exiting_yield.py
++++ after/src/elevator_space_navigation/test/test_exiting_yield.py
+@@ -170,6 +170,27 @@
+     assert not h.nav_client.sent
+ 
+ 
++def test_stationary_wait_clear_has_no_wait_time_limit(monkeypatch):
++    h=owner(monkeypatch);h.scene['rear_free']=False
++    approach(h)
++    assert h.exiting_yield_stage=='WAIT_CLEAR'
++    tick(h,cloud(.6),delta=1800.)
++    assert not h.stop_active and h.exiting_yield_stage=='WAIT_CLEAR'
++    assert not h.nav_client.sent and not h.exiting_backup_client.sent
++
++
++def test_return_motion_budget_starts_after_the_unlimited_wait(monkeypatch):
++    h=owner(monkeypatch);h.scene['rear_free']=False;approach(h)
++    h.exiting_yield_started=h.now-1800.
++    h.exiting_yield_stage,h.operation_phase='RETURNING','YIELD_RETURNING'
++    h.exiting_yield_return_started=h.now
++    h.monitor_exiting_return=lambda *args:None
++    tick(h,delta=.1)
++    assert not h.stop_active
++    tick(h,delta=61.)
++    assert h.stop_active and h.stop_reason=='YIELD_WAIT_TIMEOUT'
++
++
+ @pytest.mark.parametrize('blocker', ['rear_unknown', 'map_wall', 'heading', 'behavior_axes',
+                                    'server', 'foreign_nav', 'foreign_backup'])
+ def test_unsafe_reverse_stays_stationary(monkeypatch, blocker):

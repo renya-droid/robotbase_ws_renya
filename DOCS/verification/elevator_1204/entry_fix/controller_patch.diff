@@ -1,0 +1,143 @@
+--- before/elevator_space_navigation/elevator_bank_ros.py
++++ after/elevator_space_navigation/elevator_bank_ros.py
+@@ -200,6 +200,14 @@
+         self.bank_messages[index] = msg
+         if index == self.bank_selected:
+             self.door_state_callback(msg)
++        if (getattr(self, 'bank_enabled', False)
++                and self.bank_stage == 'WAIT_ARRIVAL'
++                and self.bank_selector.available(index, time.monotonic())):
++            # A confirmed opening can be shorter than the main-loop period.
++            # Bind the cabin while this observation is current, without sending
++            # a navigation goal from the door subscription. The main loop must
++            # recheck the latest door state before approaching or boarding.
++            self.bank_tick(select_only=True)
+ 
+     def bank_snapshot(self):
+         return dict(enabled=getattr(self, 'bank_enabled', False),
+@@ -237,7 +245,7 @@
+         self.safety_event('bank_yield_navigation_terminal')
+ 
+     @motion_locked
+-    def bank_tick(self):
++    def bank_tick(self, *, select_only=False):
+         if not getattr(self, 'bank_enabled', False) or self.stop_active or self.shutdown_requested:
+             return
+         if self.bank_stage in ('YIELD_CANCEL','YIELD_WAIT'):
+@@ -311,7 +319,11 @@
+             self.publish_geometry_markers()
+             self.bank_stage = 'APPROACH'
+             self.operation_phase = 'BANK_APPROACH'
+-            self.publish_status(f'EV{index}の開扉を確認：ドア外の接近点へ移動します')
++            self.safety_event('bank_arrival_selected', selected_id=index,
++                              source='door_callback' if select_only else 'main_loop')
++            self.publish_status(f'EV{index}の開扉を確認：接近前の開扉・障害物を再確認します')
++        if select_only:
++            return
+         if (self.bank_stage == 'READY_TO_BOARD' and not self.entry_enabled
+                 and time.monotonic()-self.bank_ready_at > self.bank_wait_timeout):
+             self.request_motion_stop('BANK_OPEN_RECONFIRM_TIMEOUT')
+--- before/test/test_elevator_bank.py
++++ after/test/test_elevator_bank.py
+@@ -205,3 +205,101 @@
+     with pytest.raises(ValueError, match='Door-front|use_door_front'):
+         ElevatorBankLink.setup_elevator_bank(h)
+     assert not subscriptions
++
++
++@pytest.fixture
++def waiting_bank(monkeypatch):
++    from std_msgs.msg import String
++    from test_motion_watchdog import Harness
++    from elevator_space_navigation.elevator_bank_ros import ElevatorBankLink
++    from elevator_space_navigation.elevator_entry_map_diff import ElevatorEntryMapDiff
++    h = Harness(monkeypatch)
++    h.bank_enabled, h.bank_stage, h.bank_selected = True, 'WAIT_ARRIVAL', None
++    h.bank_started, h.bank_wait_timeout = h.now, 90.
++    h.bank_messages = {}
++    h.entry_enabled = False
++    params = dict(door_left_x=-.5, door_left_y=0., door_right_x=.5,
++                  door_right_y=0., elevator_inside_sign=1.)
++    h.bank_selector = ArrivalSelector([
++        dict(id=2, approach=[0., -1., 0.], parameters=params),
++        dict(id=3, approach=[2., -1., 0.], parameters=params),
++    ])
++    h.bank_tick = lambda **kwargs: ElevatorBankLink.bank_tick(h, **kwargs)
++    h.observe_door = lambda index, text: ElevatorBankLink.bank_door_callback(
++        h, index, String(data=text))
++    h.configure_door_based_frame = lambda: ElevatorEntryMapDiff.configure_door_based_frame(h)
++    h.publish_geometry_markers = lambda: None
++    h.bank_dynamic_doorway_occupied = lambda: False
++    return h
++
++
++def test_short_confirmed_open_binds_cabin_without_dispatching_navigation(waiting_bank):
++    h = waiting_bank
++    h.observe_door(3, 'OPEN,confirmed_open=1,inputs_valid=1')
++    assert h.bank_selected == 3 and h.bank_stage == 'APPROACH'
++    assert not h.nav_client.sent and not h.entry_enabled
++    assert any(e['event'] == 'bank_arrival_selected' and e['selected_id'] == 3
++               and e['source'] == 'door_callback' for e in h.events())
++
++
++@pytest.mark.parametrize('changed', ['CLOSED', 'BLOCKED', 'UNKNOWN'])
++def test_changed_door_before_next_tick_cannot_use_latched_arrival_to_move(waiting_bank, changed):
++    h = waiting_bank
++    h.observe_door(2, 'OPEN,confirmed_open=1,inputs_valid=1')
++    h.now += .1
++    h.observe_door(2, f'{changed},confirmed_open=0,inputs_valid=1')
++    h.now += .4
++    h.bank_tick()
++    assert h.bank_selected == 2 and h.operation_phase == 'BANK_WAIT_OPEN'
++    assert not h.nav_client.sent and not h.entry_enabled
++    # A later new confirmed opening can allow the ordinary approach path.
++    h.observe_door(2, 'OPEN,confirmed_open=1,inputs_valid=1')
++    assert not h.nav_client.sent
++    h.bank_tick()
++    assert len(h.nav_client.sent) == 1
++    assert not h.entry_enabled
++
++
++def test_expired_open_cannot_start_approach_after_callback_selection(waiting_bank):
++    h = waiting_bank
++    h.observe_door(2, 'OPEN,confirmed_open=1,inputs_valid=1')
++    h.now += .7
++    h.bank_tick()
++    assert h.bank_selected == 2 and not h.nav_client.sent
++
++
++@pytest.mark.parametrize('text', [
++    'OPEN,confirmed_open=0,inputs_valid=1',
++    'OPEN,confirmed_open=1,inputs_valid=0',
++    'CLOSED,confirmed_open=1,inputs_valid=1',
++    'BLOCKED,confirmed_open=1,inputs_valid=1',
++])
++def test_callback_never_selects_unconfirmed_or_invalid_open(waiting_bank, text):
++    h = waiting_bank
++    h.observe_door(2, text)
++    assert h.bank_selected is None and not h.nav_client.sent
++
++
++@pytest.mark.parametrize('condition', ['stopped', 'shutdown', 'invalid_inputs', 'navigation_active'])
++def test_callback_selection_respects_existing_owner_gates(waiting_bank, condition):
++    h = waiting_bank
++    if condition == 'stopped':
++        h.stop_active = True
++    elif condition == 'shutdown':
++        h.shutdown_requested = True
++    elif condition == 'invalid_inputs':
++        h.inputs_valid = lambda: False
++    else:
++        h.nav_pending = True
++    h.observe_door(2, 'OPEN,confirmed_open=1,inputs_valid=1')
++    assert h.bank_selected is None and not h.nav_client.sent
++
++
++def test_open_before_waypoint_arrival_cannot_select_cabin(waiting_bank):
++    h = waiting_bank
++    h.bank_stage = 'WAIT_WAYPOINT'
++    h.observe_door(2, 'OPEN,confirmed_open=1,inputs_valid=1')
++    h.observe_door(2, 'CLOSED,confirmed_open=0,inputs_valid=1')
++    h.bank_stage = 'WAIT_ARRIVAL'
++    h.bank_tick()
++    assert h.bank_selected is None and not h.nav_client.sent

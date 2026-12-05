@@ -1,0 +1,10 @@
+[
+  {
+    "path": "/home/koko-chan-nuc/kuwa_ws2/src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py",
+    "sha256": "8414b620776e3cba358e320bd4b9cdc2fa66733ab41668b6eb839e5404f0216a"
+  },
+  {
+    "path": "/home/koko-chan-nuc/kuwa_ws2/src/elevator_space_navigation/test/test_elevator_bank.py",
+    "sha256": "6c4485a45fe3c26e137637013098f0e0f99a27af02a96f88a6831907616e080a"
+  }
+]

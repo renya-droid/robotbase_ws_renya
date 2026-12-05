@@ -1,0 +1,72 @@
+2026-12-05 rosbag 1205 調査
+対象: /home/koko-chan-nuc/rosbag2_data/1205
+記録: 2026-12-05 15:17:42.404～15:22:39.356 JST、296.952秒、109821メッセージ。
+
+結論
+
+EV3へのドア外接近と入室はともにNav2 SUCCEEDED(error_code=0)。
+入室完了時は車体全体INSIDE。今回の失敗点は自動降車へ進む前の昇降連携。
+IMUの停止推定と新鮮な開扉確認で降車準備へ進んだ後、開扉後の3秒待機を
+終える前にドア判定がBLOCKEDへ戻った。その後、再度の昇降検出を
+LIFT_MOVED_AFTER_STOPとして停止保持し、追従側へNG_SAFETY_STOPを送った。
+入室待ち上限による停止ではない。退出用のNav2目標は一度も送られていない。
+
+時系列（イベント内stamp_ros。ドア、IMU、キー操作は記録受信時刻）
+
+15:18:07.055 初期TFとscan履歴の安定確認に成功、waypoint走行開始。
+15:19:48.510 WP10到達。要求座標は後方移動済み(2.82,7.88,2.79rad)。
+15:20:15.560 EV3のconfirmed_openをdoor_callbackで捕捉し選択。
+15:20:15.692 ドア外接近点(1.325052,6.383521)へbank_approach要求。
+15:20:32.939 接近Nav2 SUCCEEDED。32.942にWAIT_START。
+15:20:35.189 再確認成立後、WAIT_INITIAL_OPENで入室候補を評価。
+15:20:56.647 入室目標(-1.374280,7.116279)へmode=entry要求。
+15:21:07.102 入室Nav2 SUCCEEDED、車体INSIDE。07.104入室完了。
+15:21:07.897 車体停止確認後、WAIT_LIFT_START。
+15:21:14.402 IMU DOWN_ACCELERATING_ESTIMATED。
+15:21:17.402 IMU DOWN_BRAKING_ESTIMATED。
+15:21:21.402 IMU STOPPED_ESTIMATED。
+15:21:21.647 EV3 confirmed_open=1。
+15:21:22.587 昇降連携の追加停止確認が成立しWAIT_DESTINATION。
+15:21:22.798 IMU停止・停止後の開扉によるautomatic_exit_authorized。
+15:21:22.887 WAIT_REOPENへ。周期状態では23.187に残り約3.0秒、24.187に約2.0秒。
+15:21:24.847 EV3 BLOCKED、confirmed_open=0。25.186からドア確認待ちへ戻る。
+15:21:28.402 IMU UP_ACCELERATING_ESTIMATED。
+15:21:28.403 WAIT_REOPENからSTOP_LATCHED、reason=LIFT_MOVED_AFTER_STOP。
+15:21:28.406 NG_SAFETY_STOP。28.407以降/elevator_safety_stop=trueを維持。
+15:21:29.189 waypoint追従が失敗受理、次のwaypointは送信しない。
+15:21:32.640 キー操作開始。停止ロック保持中も/cmd_velへ手動指令が出ている。
+15:21:35.447 再びEV3 confirmed_open=1。ただし既に停止保持済みで自動復帰しない。
+15:21:36.402 IMUは再びSTOPPED_ESTIMATED。
+
+処理上の原因
+
+lift_cycle.pyのWAIT_DESTINATION/READY_EXITでは、停止後にSTOPPED_ESTIMATED以外を
+受けると原則LIFT_MOVED_AFTER_STOPになる。
+再発進を継続走行として扱う例外は、未承認・停止後の開扉未観測・新鮮な閉扉等が必要。
+今回はREADY_EXITへ承認済み、停止後の開扉観測済み、allow_closed_continuation=false。
+再発進を待ち直す条件に入らずFAULTとなった。
+再検討対象は、途中停止・開扉を経て再び昇降した場合の降車承認の取消と待ち直し。
+今回のbagだけでは実際の停止階、指定された目的階、各ドアの真の開閉は確定できない。
+方向・停止はIMU推定、OPEN/BLOCKEDはLiDAR判定である。
+加速度は再発進時+0.729m/s^2、続くサンプル+0.814m/s^2で、単一サンプルの揺れではない。
+停止前の/cmd_velは15:21:07.139～15:21:32.587までゼロで、キー操作開始より先に
+昇降再検出が起きている。今回の停止原因をキー操作の開始とは扱わない。
+
+前回変更の反映
+
+run_yoagbmdg/manifest.jsonのbank.wait_timeout_sec=0.0。
+elevator_bank_ros.py、stop_route.py、lift_cycle.py、lift_cycle_ros.py、IMU detector.pyは
+現行ソースのSHA256が実行manifestと一致。
+初期TF安定待ち、後方WP10、開扉直後のEV選択、接近・入室が実記録で成立。
+
+手動優先も実記録で成立。停止ロック中の非ゼロteleop605件中603件について、
+30ms以内の/cmd_velに全速度成分の一致を確認。残り2件はこの時間窓で一致未検出。
+実機の物理応答をすべて保証する数値ではなく、記録されたmux出力との照合結果。
+
+成果物
+
+analyze.py: 既存のオフライン読出しを利用し状態・イベント・ログを抽出。
+summary.json: 原本SHA256、記録区間、状態遷移、IMU遷移、最終状態。
+records.json / events.json / navigation_logs.txt / warnings.json: 抽出結果。
+inspect_motion.py / motion.json: 速度指令・ロック・odomの区間集計と手動出力照合。
+解析中はROSノード、bag配信、制御指令を起動していない。制御コード・設定変更なし。

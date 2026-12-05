@@ -1,0 +1,119 @@
+2026-12-04 1018_ele 起動時のTF待機タイムアウト調査・修正
+時刻はJST。
+
+結論
+
+最新1204_1の停止は、1018_eleの目標座標をNav2へ送る前に発生した。
+地図やウェイポイント座標の不一致ではなく、起動待機で最新scanの時刻が
+直近odom TFの時刻を一時的に上回るたびに、連続正常2秒の確認がリセットされる。
+前回の「起動時にTFを待つ」修正だけでは、この非同期受信順序を扱えなかった。
+
+原本の確認
+
+対象: /home/koko-chan-nuc/rosbag2_data/1204 と 1204_1。
+MCAPをrosbag2_pyでオフライン読出しし、SHA256を各JSONに保存した。
+ROS初期化、DDS通信、bag配信、制御指令、実機走行は行っていない。
+
+両bagの/mapはframe=map、653x1406、resolution約0.05m、
+origin=(-14.325,-34.925)。1018.yamlと1018.pgmから再構成した占有セルと
+全セル一致した。1018_ele.yamlの10点はすべて地図内、中心セルはfree=0。
+中心点の確認であり、車体全体・動的障害物・全経路の走行可能性を保証しない。
+
+最新1204_1:
+18:26:15.431 1018_ele.yamlの10点を読み込み。
+18:26:18.189 Waiting for initial TF and localization scan history...
+18:26:38.203 Initial localization timed out: （当時は理由が空文字）
+同bagにはNavigateToPoseのstatus、FollowPathのstatus、planがない。
+つまり今回の失敗はWP1の座標を使って走行する前の段階である。
+
+1204には前回の修正前の起動記録があり、18:21:19.788の成功検証失敗は
+map->odomの最古時刻が要求時刻より約0.350秒未来だった。
+今回の1204_1は起動待機処理が実際に反映された後の別の失敗である。
+
+原因の再現
+
+記録された静的TF、map->robot/odom、robot/odom->robot/base_footprintと
+/scan3の時刻を、受信順に実tf2 Bufferへ投入した。
+対象は1204_1の18:26:18.000から21秒。購読開始を模した空の動的TF履歴を使用。
+AMCLのmap->odomは中央値約0.981秒未来にstampされていた。
+
+修正前の判定: 1046回中870回が正常、連続正常の最長は1.701136秒。
+起動直後の履歴不足に加え、最新scanに対する未来外挿が124回発生した。
+例: scan stamp=1796376379.952732に対し、最新TF=1796376379.952231。
+差は約0.5msでも即時に異常とし、連続正常2秒の待機を再開始していた。
+
+修正内容
+
+navigation_guard.py:
+・フレームごとに直近最大32件のscan時刻と受信時刻を保持。
+・最新scanの鮮度を確認した上で、新しい順に変換可能なscanを探す。
+・候補の受信時刻とstampは両方とも既存の0.5秒以内を要求。
+・同一scanの実時刻でmap、odomの両方への変換を要求。
+・TFの更新監視、現在時刻のmap->odom、odom->baseの鮮度確認は継続。
+・TFが未到着の最新scanの代わりに、まだ新鮮な直前scanを使えるようにした。
+
+waypoint_follow.py:
+・初期待機の状態・理由を2秒ごとに表示。
+・タイムアウト直前の1サンプルだけ正常でも、直前の失敗理由を残す。
+
+地図、ウェイポイント座標、TF許容時間、鮮度閾値は変更していない。
+作業開始前からのparams/real/nav2.yaml等の変更は今回の修正対象外。
+
+検証
+
+同じ実TF Bufferへの入力では修正後1046回中994回が正常、
+連続正常の最長19.933251秒。起動直後の履歴不足以外は正常が継続した。
+
+製品コードの_wait_for_initial_localizationを同じbag入力で実行:
+・修正前のTF判定: 20.017309秒でタイムアウト、停止解除なし。
+・修正後のTF判定: 3.074276秒で準備完了。
+・map->odomを意図的に全欠落: 20.017309秒でタイムアウト、停止解除なし。
+停止出力はメモリ上の記録に置換し、実際のpublisher/action clientは使用しない。
+これはオフライン検証であり、修正後の実機走行成功を意味しない。
+
+関連pytest 155件成功（tests.log）。
+実Bufferでscan先着・TF後着、履歴の期限切れ、TF途絶、同一scanでの両座標系
+変換の必要性、タイムアウト理由、停止・再開の遮断を検証した。
+地図切替、ThroughPoses、エレベーター連携の既存テストも含む。
+
+反映
+
+installはbuild/robotbase_waypoint経由でsrcへのリンクを参照する構成。
+起動用Python環境で修正後ソースを参照することを確認した。
+koko_waypoint_followを再起動すれば反映される。実機は自動起動していない。
+
+成果物
+
+1204.json / 1204_1.json: 原本ハッシュ、TF、scan時刻、AMCL姿勢、地図照合、ログ。
+1204_logs.txt / 1204_1_logs.txt: ROSログの発生時刻（受信時刻とは区別）。
+navigation_guard_before.py: 比較用の修正前TF判定ソース。
+tf_check_before.json / tf_check.json: 修正前後のTF判定集計。
+startup_checks.json / offline_checks.log: 製品の起動待機処理の比較・障害注入。
+analyze_bags.py / check_tf.py: オフライン再現スクリプト。
+tests.log: 関連155件の実行結果。
+
+再現例（ROS Pythonが使える環境）:
+  python3 DOCS/verification/navigation_1204/analyze_bags.py
+  python3 DOCS/verification/navigation_1204/check_tf.py
+
+再点検（同日、利用者からの再確認依頼）
+
+追加の実機bagはなく、最新記録は引き続き1204_1だった。
+変更したTF判定・起動待機と、停止・再開・地図切替の呼出し関係を再読した。
+今回のTF修正について、新たな実装上の問題は確認されず、制御コードの追加変更なし。
+
+・robotbase_waypointの機能テスト全体と起動シェルのテスト: 219件成功。
+  review_tests.log。flake8/pep257のスタイル検査はこの集計に含めない。
+・最新bagで空のTF履歴から開始する時刻を0.25秒ずつ80通り変更:
+  全80通りが起動準備完了、所要時間3.010～3.125秒。
+・map->odom、odom->base、scanをそれぞれ全欠落させた3条件:
+  すべてタイムアウトし、停止解除なし。
+  review_checks.py / review_checks.json / review_checks.log。
+・1018上で、各目標の向きも含めて現在のNav2設定の矩形footprint
+  （前後各0.30m、左右各0.34m）を1cm間隔、各4209点で確認:
+  WP1～10すべて占有・未観測セルに入るサンプル0。
+  footprint_checks.json。設定上の矩形の静的サンプリングであり、車体の
+  実寸確認、目標間のNav2経路生成、動的障害物、実機走行は別途未検証。
+
+今回の起動時TF問題はオフラインの再現条件では解消した。
+修正後の実機での走行・エレベーター完遂を証明する新しい記録はまだない。

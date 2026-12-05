@@ -1,0 +1,1352 @@
+[
+  {
+    "jst": "16:26:41.052",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 70
+    }
+  },
+  {
+    "jst": "16:26:41.153",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 61
+    }
+  },
+  {
+    "jst": "16:26:41.252",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 7,
+      "doorway": 49
+    }
+  },
+  {
+    "jst": "16:26:41.352",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 12,
+      "doorway": 38
+    }
+  },
+  {
+    "jst": "16:26:41.452",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 18,
+      "doorway": 25
+    }
+  },
+  {
+    "jst": "16:26:41.552",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 20,
+      "doorway": 12
+    }
+  },
+  {
+    "jst": "16:26:41.652",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 24,
+      "doorway": 8
+    }
+  },
+  {
+    "jst": "16:26:41.752",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 26,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:41.852",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 26,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:41.952",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 26,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:42.052",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 28,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:42.152",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 28,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:42.252",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 28,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:42.352",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 28,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:42.452",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 27,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:42.552",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 29,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:42.652",
+    "door": "OPEN",
+    "counts": {
+      "inside": 3,
+      "outside": 27,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:42.752",
+    "door": "OPEN",
+    "counts": {
+      "inside": 18,
+      "outside": 26,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:42.852",
+    "door": "OPEN",
+    "counts": {
+      "inside": 28,
+      "outside": 21,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:42.952",
+    "door": "OPEN",
+    "counts": {
+      "inside": 33,
+      "outside": 13,
+      "doorway": 4
+    }
+  },
+  {
+    "jst": "16:26:43.052",
+    "door": "OPEN",
+    "counts": {
+      "inside": 41,
+      "outside": 5,
+      "doorway": 7
+    }
+  },
+  {
+    "jst": "16:26:43.152",
+    "door": "OPEN",
+    "counts": {
+      "inside": 51,
+      "outside": 0,
+      "doorway": 3
+    }
+  },
+  {
+    "jst": "16:26:43.252",
+    "door": "OPEN",
+    "counts": {
+      "inside": 54,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:43.352",
+    "door": "OPEN",
+    "counts": {
+      "inside": 57,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:43.452",
+    "door": "OPEN",
+    "counts": {
+      "inside": 59,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:43.553",
+    "door": "OPEN",
+    "counts": {
+      "inside": 59,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:43.652",
+    "door": "OPEN",
+    "counts": {
+      "inside": 54,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:43.752",
+    "door": "OPEN",
+    "counts": {
+      "inside": 52,
+      "outside": 0,
+      "doorway": 1
+    }
+  },
+  {
+    "jst": "16:26:43.853",
+    "door": "OPEN",
+    "counts": {
+      "inside": 49,
+      "outside": 0,
+      "doorway": 6
+    }
+  },
+  {
+    "jst": "16:26:43.952",
+    "door": "OPEN",
+    "counts": {
+      "inside": 41,
+      "outside": 0,
+      "doorway": 13
+    }
+  },
+  {
+    "jst": "16:26:44.052",
+    "door": "OPEN",
+    "counts": {
+      "inside": 25,
+      "outside": 0,
+      "doorway": 12
+    }
+  },
+  {
+    "jst": "16:26:44.152",
+    "door": "OPEN",
+    "counts": {
+      "inside": 9,
+      "outside": 0,
+      "doorway": 13
+    }
+  },
+  {
+    "jst": "16:26:44.252",
+    "door": "OPEN",
+    "counts": {
+      "inside": 1,
+      "outside": 0,
+      "doorway": 26
+    }
+  },
+  {
+    "jst": "16:26:44.352",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 35
+    }
+  },
+  {
+    "jst": "16:26:44.452",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 43
+    }
+  },
+  {
+    "jst": "16:26:44.552",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 51
+    }
+  },
+  {
+    "jst": "16:26:44.652",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 59
+    }
+  },
+  {
+    "jst": "16:26:44.753",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 67
+    }
+  },
+  {
+    "jst": "16:26:44.852",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 81
+    }
+  },
+  {
+    "jst": "16:26:44.952",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 87
+    }
+  },
+  {
+    "jst": "16:26:45.052",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 94
+    }
+  },
+  {
+    "jst": "16:26:45.152",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 97
+    }
+  },
+  {
+    "jst": "16:26:45.252",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 104
+    }
+  },
+  {
+    "jst": "16:26:45.352",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 108
+    }
+  },
+  {
+    "jst": "16:26:45.452",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 110
+    }
+  },
+  {
+    "jst": "16:26:45.552",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 113
+    }
+  },
+  {
+    "jst": "16:26:45.652",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:45.752",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 110
+    }
+  },
+  {
+    "jst": "16:26:45.852",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 107
+    }
+  },
+  {
+    "jst": "16:26:45.952",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 103
+    }
+  },
+  {
+    "jst": "16:26:46.052",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 98
+    }
+  },
+  {
+    "jst": "16:26:46.152",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 90
+    }
+  },
+  {
+    "jst": "16:26:46.252",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 81
+    }
+  },
+  {
+    "jst": "16:26:46.352",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 70
+    }
+  },
+  {
+    "jst": "16:26:46.452",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 59
+    }
+  },
+  {
+    "jst": "16:26:46.552",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 49
+    }
+  },
+  {
+    "jst": "16:26:46.652",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 38
+    }
+  },
+  {
+    "jst": "16:26:46.752",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 27
+    }
+  },
+  {
+    "jst": "16:26:46.852",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 14
+    }
+  },
+  {
+    "jst": "16:26:46.952",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 9
+    }
+  },
+  {
+    "jst": "16:26:47.052",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 1
+    }
+  },
+  {
+    "jst": "16:26:47.152",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:47.252",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:47.352",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:47.452",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:47.553",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:47.653",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:47.752",
+    "door": "OPEN",
+    "counts": {
+      "inside": 13,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:47.852",
+    "door": "OPEN",
+    "counts": {
+      "inside": 48,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:47.952",
+    "door": "OPEN",
+    "counts": {
+      "inside": 48,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:48.052",
+    "door": "OPEN",
+    "counts": {
+      "inside": 35,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:48.152",
+    "door": "OPEN",
+    "counts": {
+      "inside": 23,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:48.252",
+    "door": "OPEN",
+    "counts": {
+      "inside": 5,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:48.352",
+    "door": "OPEN",
+    "counts": {
+      "inside": 1,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:48.452",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:48.552",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:48.652",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:48.752",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:48.852",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:48.952",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:49.052",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:49.152",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:49.252",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:49.352",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:49.453",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:49.552",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:49.652",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:49.752",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:49.852",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:49.953",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:50.053",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:50.152",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:50.252",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:50.352",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 0
+    }
+  },
+  {
+    "jst": "16:26:50.452",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 9
+    }
+  },
+  {
+    "jst": "16:26:50.552",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 12
+    }
+  },
+  {
+    "jst": "16:26:50.652",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 18
+    }
+  },
+  {
+    "jst": "16:26:50.752",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 31
+    }
+  },
+  {
+    "jst": "16:26:50.852",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 40
+    }
+  },
+  {
+    "jst": "16:26:50.952",
+    "door": "OPEN",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 48
+    }
+  },
+  {
+    "jst": "16:26:51.052",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 55
+    }
+  },
+  {
+    "jst": "16:26:51.152",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 64
+    }
+  },
+  {
+    "jst": "16:26:51.252",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 73
+    }
+  },
+  {
+    "jst": "16:26:51.352",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 81
+    }
+  },
+  {
+    "jst": "16:26:51.452",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 87
+    }
+  },
+  {
+    "jst": "16:26:51.552",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 93
+    }
+  },
+  {
+    "jst": "16:26:51.652",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 99
+    }
+  },
+  {
+    "jst": "16:26:51.752",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 103
+    }
+  },
+  {
+    "jst": "16:26:51.852",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 108
+    }
+  },
+  {
+    "jst": "16:26:51.952",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:52.052",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:52.152",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 110
+    }
+  },
+  {
+    "jst": "16:26:52.252",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:52.352",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:52.452",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 110
+    }
+  },
+  {
+    "jst": "16:26:52.552",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:52.652",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:52.752",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:52.852",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 110
+    }
+  },
+  {
+    "jst": "16:26:52.952",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:53.052",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:53.152",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:53.253",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:53.352",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 112
+    }
+  },
+  {
+    "jst": "16:26:53.452",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:53.552",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 112
+    }
+  },
+  {
+    "jst": "16:26:53.652",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:53.752",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 110
+    }
+  },
+  {
+    "jst": "16:26:53.852",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:53.952",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:54.052",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:54.152",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 112
+    }
+  },
+  {
+    "jst": "16:26:54.252",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 112
+    }
+  },
+  {
+    "jst": "16:26:54.352",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:54.452",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:54.552",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:54.652",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:54.752",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 110
+    }
+  },
+  {
+    "jst": "16:26:54.852",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 110
+    }
+  },
+  {
+    "jst": "16:26:54.952",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:55.052",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 110
+    }
+  },
+  {
+    "jst": "16:26:55.153",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:55.252",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:55.353",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 112
+    }
+  },
+  {
+    "jst": "16:26:55.453",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 110
+    }
+  },
+  {
+    "jst": "16:26:55.552",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:55.653",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  },
+  {
+    "jst": "16:26:55.753",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 110
+    }
+  },
+  {
+    "jst": "16:26:55.852",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 110
+    }
+  },
+  {
+    "jst": "16:26:55.953",
+    "door": "BLOCKED",
+    "counts": {
+      "inside": 0,
+      "outside": 0,
+      "doorway": 111
+    }
+  }
+]

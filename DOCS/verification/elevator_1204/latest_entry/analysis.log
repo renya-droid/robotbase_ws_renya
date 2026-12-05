@@ -1,0 +1,81 @@
+{
+  "bag": "/home/koko-chan-nuc/rosbag2_data/1204_2",
+  "waiting_start": "2026-12-04T18:53:58.725+09:00",
+  "stop": "2026-12-04T18:55:28.730+09:00",
+  "wait_sec": 90.00465536117554,
+  "doors": {
+    "2": {
+      "count": 900,
+      "raw_counts": {
+        "CLOSED": 865,
+        "BLOCKED": 32,
+        "OPEN": 3
+      },
+      "confirmed_open_count": 0,
+      "confirmed": [],
+      "invalid_count": 0
+    },
+    "3": {
+      "count": 900,
+      "raw_counts": {
+        "CLOSED": 693,
+        "BLOCKED": 169,
+        "OPEN": 38
+      },
+      "confirmed_open_count": 1,
+      "confirmed": [
+        {
+          "t": 1796378074.069626,
+          "jst": "2026-12-04T18:54:34.069+09:00",
+          "raw": "OPEN",
+          "confirmed_open": "1",
+          "confirmed_closed": "0",
+          "observed": "35",
+          "open": "21",
+          "closed": "5",
+          "blocked": "9",
+          "inputs_valid": "1",
+          "scan_health": "OK",
+          "pose_health": "OK",
+          "scan_age": "0.06802937999600545",
+          "pose_age": "0.7647964560019318",
+          "scan_stamp_age": "0.09745001792907715",
+          "pose_stamp_age": "0.8038604259490967",
+          "scan_stamp_ros": "1796378073.9713423",
+          "pose_stamp_ros": "1796378073.264932"
+        }
+      ],
+      "invalid_count": 0
+    }
+  },
+  "source_checks": {
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_bank.py": {
+      "current": "534a5c7825168a7142f32349e9f40d9851a05591c452f90947ebd7316bde601b",
+      "recorded": "534a5c7825168a7142f32349e9f40d9851a05591c452f90947ebd7316bde601b",
+      "matches": true
+    },
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py": {
+      "current": "59941f6e05abbe0bbe9ee67705d6e1be917dfb3a5ffd598a8722b8c97fb52b6e",
+      "recorded": "59941f6e05abbe0bbe9ee67705d6e1be917dfb3a5ffd598a8722b8c97fb52b6e",
+      "matches": true
+    },
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_door_node.py": {
+      "current": "2b0a88bd11e97b58356ff74b3fc7d230522e562f4c9b6e312b0fca323f49ed73",
+      "recorded": "2b0a88bd11e97b58356ff74b3fc7d230522e562f4c9b6e312b0fca323f49ed73",
+      "matches": true
+    },
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py": {
+      "current": "2a56e296e1f82c237608ea5bf7a76d2d2d3e746c3def339a6e4b643bdc7181bf",
+      "recorded": "2a56e296e1f82c237608ea5bf7a76d2d2d3e746c3def339a6e4b643bdc7181bf",
+      "matches": true
+    }
+  },
+  "nominal_loop_period_sec": 0.5,
+  "nominal_poll_choices": [],
+  "event_driven_first_selection": {
+    "jst": "2026-12-04T18:54:34.069+09:00",
+    "selected": 3
+  },
+  "callback_tick_times_recorded": false,
+  "entry_goal_count": 0
+}

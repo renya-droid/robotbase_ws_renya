@@ -1,0 +1,8 @@
+[
+  "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py",
+  "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py",
+  "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+  "config/profiles/current_2cars/entry.local.yaml",
+  "src/elevator_space_navigation/elevator_space_navigation/post_entry_update.py",
+  "src/elevator_space_navigation/test/test_post_entry_update.py"
+]

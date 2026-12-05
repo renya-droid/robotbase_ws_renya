@@ -1,0 +1,218 @@
+2026-12-01 エレベーターの安全停止：現在の全条件と発生場面
+
+結論
+
+kuwa_ws2のエレベーター制御全体を読み、名前付きの停止理由を76系列抽出した。
+複数箇所で使う同じコードや、例外の詳細文だけが異なるものは1系列として集計。
+停止・FAULTへ渡す呼出箇所の数は79。76個の独立した安全装置という意味ではない。
+
+現在のnakanoshima設定で区分すると、
+  自動停止の候補として残る理由                 46系列
+  現設定では無効の機能・設定に関する理由        25系列
+  操作者による停止・終了・手動引継ぎ             3系列
+  通常は先に乗車前の一時待機へ移る分岐           1系列
+  既に起きた停止を昇降制御へ反映する内部理由     1系列
+  合計                                        76系列
+
+ここで「候補」は現在の設定で関係するコードという意味。前段の別の監視が先に
+停止する、待機へ分岐する、通常は到達しない防御的な状態不整合の検査も含む。
+全76系列の発生条件・想定例・ソース行はall_conditions.txtとstop_conditions.csv。
+任意の例外文言まで有限の個数として数えたものではない。
+
+今回の確認範囲
+
+・現在のディスク上のkuwa_ws2の入退室、MotionWatchdog、LiftCycle、乗車見送り、
+  Nav2設定切替、退出前/後地図切替、複数基、追加軌道監視、IMU検出器、停止mux確認。
+・選択設定はconfig/profiles/nakanoshima。大学と同じ動作設定、退出後地図切替、
+  自動退出true、閉扉中の再昇降継続false、乗車前のデータ待機true。
+・実行中プロセスのパラメーターを照会したものではない。
+  起動済みの制御が古い設定なら、この区分や期限と異なることがある。
+・この監査は静的なソース確認と既存の模擬テストであり、全故障の実機注入ではない。
+・ROS context、bag再生、速度・Action送信、ノード起動・再起動はしていない。
+・ロボット側Nav2、駆動ドライバー、物理非常停止、外部/stop等の停止は76系列の外。
+・起動時の設定不備による起動拒否、任意の未処理例外によるプロセス終了も別。
+
+現設定の46系列を段階別に見る
+
+1. 共通監視：4系列
+  STOP_ROUTE_UNVERIFIED：走行・経路確認中に停止muxを確認できなくなった。
+  INPUT_INVALID：走行・経路確認中にLiDAR/自己位置が無効・古い。
+  WATCHDOG_DELAY：同処理中の監視間隔が0.5秒超。
+  DOOR_NOT_CONFIRMED_OPEN：開扉が必要な場面で確定が得られない。
+  入室・退出開始時の確定を記憶する設定なので、走行中は後述の免除がある。
+
+2. Nav2・経路：11系列
+  NAV_ACCEPT_TIMEOUT：NavigateToPoseの受付応答が3秒超。
+  NAV_RESULT_TIMEOUT：受付後の走行結果が60秒超。
+  NAV_SEND_EXCEPTION / NAV_RESPONSE_EXCEPTION / NAV_RESULT_EXCEPTION：
+    走行要求送信・受付・結果取得の異常。
+  NAV_REJECTED：Nav2が走行要求を拒否。
+  NAV_TERMINAL_FAILURE：Nav2のABORT/CANCEL。ただし安全な入室失敗退避へ
+    進めるケースや、複数基の譲り用取消は別扱い。
+  PLANNER_SEND_EXCEPTION / PLANNER_RESPONSE_EXCEPTION / PLANNER_RESULT_EXCEPTION：
+    経路計算の通信・応答・結果の例外。通常の経路なしは見送りと区別する。
+  ENTRY_ADMISSION_TIMEOUT：入室送信の保留後10秒で開始条件が再成立しない。
+
+3. 入退室用/通常のNav2設定切替：4系列
+  CONTROLLER_SNAPSHOT_TIMEOUT：元のMPPI重みの取得要求が5秒超。
+  CONTROLLER_SNAPSHOT_FAILED：設定取得の例外、MPPIでない、後退不可、critic不一致等。
+  NAV_PROFILE_UPDATE_TIMEOUT：設定更新要求が5秒超で未完了。次の確認呼出し時に検出。
+  NAV_PROFILE_UPDATE_FAILED：costmap/MPPI設定の拒否・応答不正・例外。
+  入室前だけでなく、通常設定へ復帰する場面でも失敗し得る。
+
+4. 乗車前・見送り中の不整合：4系列
+  PREBOARD_DATA_LOST_DURING_NAVIGATION：入力不足で一時待機したいが走行が未終端。
+  PREBOARD_WAIT_BODY_NOT_OUTSIDE：一時待機する際、車体がドア外に収まらない。
+  BOARDING_SKIP_NOT_IDLE_OUTSIDE：見送りを決める際に走行中、状態不整合、ドア外でない。
+  BOARDING_SKIP_INPUT_OR_OUTSIDE_LOST：見送り中に入力・停止mux・ドア外位置等を失う。
+
+5. 入室・乗車停止・退避：4系列
+  LIFT_IMU_UNAVAILABLE_DURING_BOARDING：入室中・乗車停止確認中にIMU準備を失う。
+  BOARD_BODY_STOP_TIMEOUT：入室成功後180秒以内に全車体INSIDEと停止を確認できない。
+  ENTRY_RETREAT_EXCEPTION：入室失敗後の退避処理で例外。
+  ENTRY_RETREAT_NOT_OUTSIDE：退避Nav2成功後にも車体全体がドア外でない。
+
+6. 閉扉・昇降の順序と期限：8系列
+  LIFT_WAIT_TIMEOUT：乗車・車体停止確認からの通算180秒超。
+  LIFT_CLOCK_REVERSED：ROS時刻が乗車開始時刻より前に巻き戻った。
+  LIFT_IMU_STALE：IMU推定の受信またはsample stampが1.5秒超古い。
+  LIFT_IMU_MISSING：乗車後1.5秒超、新しい有効なIMUパケットを得られない。
+  LIFT_MOTION_WITHOUT_NEW_BASELINE：閉扉後の新しい停止基準なしで移動状態になる。
+  LIFT_STOP_WITHOUT_QUALIFIED_MOTION：減速確認なし、または発進から2秒未満で停止推定。
+  LIFT_DIRECTION_SEQUENCE_INVALID：上昇監視中の下降状態など順序が不整合。
+  LIFT_MOVED_AFTER_STOP：停止確認後に停止以外の推定を受信。
+
+7. IMUメッセージの検査：7系列
+  LIFT_IMU_PROTOCOL：schema、ID、frame、sequence等の形式が不正。
+  LIFT_IMU_INVALID_TIME：時刻/ageが無効、非有限、負値等。
+  LIFT_IMU_STALE_STAMP：サンプルが1.5秒超古い、または0.1秒超未来。
+  LIFT_IMU_SOURCE_CHANGED：乗車中に監視ノードID、校正generation、frameが変わる。
+  LIFT_IMU_CLOCK_REVERSED：新しいsequenceのサンプル時刻が逆転・同値。
+  LIFT_IMU_SAMPLE_GAP：推定受信間隔/サンプル時刻間隔が1.5秒超途切れる。
+  LIFT_IMU_INDETERMINATE：校正未完了、UNKNOWN、IMU_TIMEOUT、INVALID_IMU等。
+  生IMU受信1秒超の途絶や検出器の90秒行程上限でも、これらの異常へつながる。
+  不完全なパケットのKeyError/TypeError等は例外文字列のままFAULTへ渡る場合もあり、
+  名前付き76系列に別コードとして追加していない。
+
+8. 退出と車体停止：3系列
+  LIFT_OWNER_FINISHED_BEFORE_BODY_EXIT：車体退出未確認なのに上位処理が終了扱い。
+  LIFT_EXIT_AUTHORIZATION_LOST：退出中・退出停止確認中にIMU鮮度/停止や行程許可を失う。
+  EXIT_BODY_STOP_TIMEOUT：退出Nav2成功後180秒以内に全車体OUTSIDEと停止を得られない。
+  退出停止確認用の180秒より先に、乗車後の通算180秒が尽きる場合もある。
+
+9. 退出後の地図切替：1系列（内部に複数の原因）
+  EXIT_MAP_SWITCH_FAILED：下記のいずれか。
+    a. 切替開始時に車体全体の退出・停止・Nav2終端が未確認。
+    b. 退出停止位置の座標変換が失敗。
+    c. 切替中に停止証拠が失われる、未終端/他のactive goalがある。
+    d. LoadMap失敗、応答地図の内容不一致、初期位置/costmapサービス等の例外。
+    e. 切替開始から30秒以内に全処理が完了しない。
+  不一致の地図配信、サービス未起動、AMCL/TF更新不足などは直ちに停止するものと、
+  一旦待機して30秒の期限で停止するものがある。
+
+地図切替30秒の中で確認していること
+
+・LoadMap成功だけでなく、新しく配信された/mapの寸法・原点・占有セルhashが一致。
+・初期位置設定より後のscan/AMCLメッセージであること。
+・AMCLのframeがmap、位置/向きが有効であること。
+・変換した退出停止位置からAMCLが0.30m以内、yaw差0.35rad（約20度）以内。
+・AMCLのXY共分散が0.25以下、yaw共分散が0.25以下（コード上の値）。
+・TFが初期位置設定後で、受信時ROS時刻に対して0.5秒以内、未来許容0.1秒。
+・TFの値が有限・四元数が正規化され、AMCLとの位置差0.15m以内、yaw差0.2rad以内。
+・これらが連続2秒成立。
+・global/local costmapの消去応答、通常Nav2設定への復帰。
+・切替中もodomの静止証拠が続き、Nav2の未終端/他者のactive goalがないこと。
+
+現設定では無効な25系列
+
+・複数基の接近/譲り/号機待ち：BANK_の9系列。elevator_bank_configが空。
+・退出前の到着地図切替/手動待機：ARRIVAL_の5系列。switch_map_before_exit=false。
+・追加軌道監視：SWEEP_の6系列とLIFT_EVALUATION_UNAVAILABLE。sweep_monitor_enabled=false。
+・ACTIVE_MAP_CHANGED_OR_MISMATCHED：専用条件が現在の退出後切替設定に合わない。
+・DOOR_OPEN_DURING_LIFT_MOTION：lift_exit_door_after_imu_stop=trueなので使わない。
+・BOARDING_SKIP_TIMEOUT：boarding_skip_timeout_sec=0で無効。
+・EXPERIMENT_TIMEOUT：experiment_timeout_sec=0、研究記録も未設定。
+詳細を含む全25系列もall_conditions.txtに記載している。
+
+別枠の5系列
+
+・MANUAL_STOP、SHUTDOWN、OPERATOR_TAKEOVERは人の停止/終了/手動引継ぎ。
+・LIFT_PREBOARD_DATA_UNAVAILABLEは、現在のpreboard_data_wait_enabled=trueでは
+  通常その前の一時待機が働く。設定を外した場合や前後で条件が変化した場合を区別。
+・OWNER_STOPPEDは既に停止した上位制御を昇降FAULTへ反映する二次理由。
+  これを最初の原因と数えない。
+
+停止要求後のNav2取消にも別の確認がある
+
+・取消送信/応答処理で例外：CANCEL_FAILED。
+・取消応答が拒否または自分のgoal IDと一致せず、走行が未終端：CANCEL_FAILED。
+・未終端のまま取消の3秒期限を超える：CANCEL_TIMEOUT。
+これらは既存の停止要求の後に起きる状態で、76系列の最初の停止理由とは別。
+停止ロックは保持し、取り消せたという応答だけで実停止確認済みとはしない。
+
+止まって見えても「安全停止保持」ではない処理
+
+・開始要求前、IMU校正中、Nav2準備中、他者のactive goal、停止mux未確認等：開始待ち/拒否。
+・乗車前にscan/pose/IMU不足：車体がドア外で未終端Nav2がなければ一時停止出力を
+  保持して待機。回復後に改めて条件確認して再探索する。手動停止は自動解除しない。
+・Hokuyoが古い/未受信、観測ガード不足、候補安定待ち、幾何座標不整合：観測/条件待ち。
+・開扉未確認、最初の開扉後3秒待ち、退出前の新しい開扉後3秒待ち：通常の待機。
+・降車者らしい点群6点以上：通過待ち。3秒静止なら候補評価を継続し、
+  移動する点群が20秒以上解消しなければ乗車見送りへ。人物識別そのものではない。
+・危険90%以上、未観測90%以上、合計90%以上、探索領域0、安全候補0、
+  経路拒否/経路なし/曲がり過大：乗車見送り。次の閉扉→開扉後に再判定。
+・見送り待機の時間上限は現在0（無効）。ただし待機中の位置・停止経路等は監視。
+・階移動の停止後に開扉を認識できない：待機。ただし乗車後の通算180秒で停止する。
+・不正な/古い目的階確認は受理しない。現設定は停止・新開扉で自動退出許可。
+
+今回の修正で残っているもの、解消したもの
+
+・21cmの内側扉面補正：11/29午前の閉扉見逃しへの対策。
+  LIFT_WAIT_TIMEOUT自体を削除したのではない。他の遮蔽・位置ずれなら再び時間切れし得る。
+・自動退出true・人の確認不要：最後の乗車の手動確認待ちを解消。
+  IMUの鮮度/停止・新しい開扉等の条件は残る。
+・LIFT_MOVED_AFTER_STOPは残る。大学と同じ設定にそろえる指示に従い、
+  中之島だけの再昇降継続例外を外している。13:47の記録は同理由で停止する。
+・大学と同じ設定でも、乗車後の通算180秒、走行60秒、切替30秒等は残る。
+・単に安全停止の件数を減らす目的で監視条件を外していない。
+
+現在の監視の限界
+
+・安全停止要求はロボットの速度ゼロ・twist_mux専用永続ロック・Nav2取消。
+  エレベーター設備の昇降や扉を止める指令ではない。
+・safety_snapshot.physical_stop_verifiedはfalse。ソフトの停止要求と物理停止を区別。
+・entry_door_check_once/exit_door_check_once=trueにより、ゴール開始時の開扉を記憶し、
+  入退室走行中のドア再判定だけでの停止は免除される。実際の閉扉に必ず反応して
+  ロボットを止める方式とは言えない。Nav2側の障害物反応とは別の処理。
+・停止理由コードの監査だけで、未処理例外・OS/電源断・駆動系・外部停止までの
+  全挙動を保証することはできない。
+
+次回に向けて確認する優先箇所
+
+1. 乗車前にIMU校正、AMCL/scan、Nav2、停止muxが継続して正常。
+2. 外側/内側の開閉をGUIで確認。閉扉待ちが長引く場合は180秒の起点を意識する。
+3. 停止後の再移動推定と、新しい開扉確認の順序を記録する。
+4. 狭い入口でNav2が停滞しないか、入室・退出それぞれの60秒期限を確認。
+5. 退出後のATC6切替は、地図・初期位置サービス、scan/AMCL/TF、costmapサービスと
+  通常設定復帰を含めて30秒。GUIの地図切替詳細・待機理由で切り分ける。
+
+検証
+
+既存の安全停止関連テスト323件成功。
+対象：昇降、MotionWatchdog、退出前/後切替、MPPI設定、見送り、停止mux、軌道監視、IMU。
+追加で複数基・譲り待ち・入室失敗退避・終了処理の84件成功。合計407件。
+これは既存テストの確認であり、全76系列のすべての入力分岐や実機を網羅した証明ではない。
+catalog.pyは抽出コードと説明の集合一致を確認し、説明漏れを検出する。
+ソースとプロファイルのSHA256を保存し、調査中に変化していないことを確認する。
+
+成果物
+
+all_conditions.txt：全76系列の条件・想定例・ソース箇所。
+stop_conditions.csv：同一覧を表形式で利用するためのファイル。
+catalog.json：件数・分類・適用・全ソース参照。
+call_sites.json：停止呼出79箇所と構文上の分岐。分岐一覧は実行条件の論理積ではない。
+source_sha256.json：対象制御・IMUソースと現地設定のハッシュ。
+catalog.py：再実行可能な静的抽出・一覧生成。
+safety_tests.log、additional_tests.log：合計407件の検証結果。
+
+本調査では制御コード・設定・GUIは変更していない。

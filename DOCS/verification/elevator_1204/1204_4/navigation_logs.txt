@@ -1,0 +1,160 @@
+2026-12-04T21:18:36.585+09:00 elevator_entry_map_diff 20 ドア基準エレベータ座標系: door_center=(0.89, 10.46), door_width=1.14, inside_axis=(-0.95, 0.31)
+2026-12-04T21:18:36.609+09:00 elevator_entry_map_diff 20 地図を読み込みました: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/maps/1018.pgm
+2026-12-04T21:18:36.609+09:00 elevator_entry_map_diff 20 解像度=0.05, 原点=(-14.325, -34.925)
+2026-12-04T21:18:36.744+09:00 elevator_entry_map_diff 20 エレベータ空き空間探索ノードを開始しました
+2026-12-04T21:19:11.959+09:00 koko_waypoint_follower 20 Loaded 10 waypoints from '/home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1018_ele.yaml', start=1, loop=False, frame=robot/base_footprint, stop_on_failure=True, navigation_only=False, navigation_mode=to_pose
+2026-12-04T21:19:12.209+09:00 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+2026-12-04T21:19:13.212+09:00 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+2026-12-04T21:19:13.714+09:00 koko_waypoint_follower 20 Waiting for initial TF and localization scan history...
+2026-12-04T21:19:15.730+09:00 koko_waypoint_follower 20 Initial localization waiting: TF healthy; confirming stability 1.3/2.0s
+2026-12-04T21:19:16.465+09:00 koko_waypoint_follower 20 Initial TF and localization scan ready
+2026-12-04T21:19:16.466+09:00 koko_waypoint_follower 20 [WP:1] 1/10 goal=(14.85, -4.60, 2.80 rad), section_end=WP:1, poses=1
+2026-12-04T21:19:16.538+09:00 koko_waypoint_follower 20 [WP:1] distance=15.55 m
+2026-12-04T21:19:17.538+09:00 koko_waypoint_follower 20 [WP:1] distance=15.55 m
+2026-12-04T21:19:18.638+09:00 koko_waypoint_follower 20 [WP:1] distance=15.55 m
+2026-12-04T21:19:19.738+09:00 koko_waypoint_follower 20 [WP:1] distance=15.55 m
+2026-12-04T21:19:20.738+09:00 koko_waypoint_follower 20 [WP:1] distance=15.55 m
+2026-12-04T21:19:21.838+09:00 koko_waypoint_follower 20 [WP:1] distance=15.55 m
+2026-12-04T21:19:22.938+09:00 koko_waypoint_follower 20 [WP:1] distance=15.55 m
+2026-12-04T21:19:23.938+09:00 koko_waypoint_follower 20 [WP:1] distance=15.55 m
+2026-12-04T21:19:24.938+09:00 koko_waypoint_follower 20 [WP:1] distance=15.54 m
+2026-12-04T21:19:26.038+09:00 koko_waypoint_follower 20 [WP:1] distance=15.54 m
+2026-12-04T21:19:27.038+09:00 koko_waypoint_follower 20 [WP:1] distance=15.54 m
+2026-12-04T21:19:28.138+09:00 koko_waypoint_follower 20 [WP:1] distance=15.55 m
+2026-12-04T21:19:29.138+09:00 koko_waypoint_follower 20 [WP:1] distance=15.53 m
+2026-12-04T21:19:30.238+09:00 koko_waypoint_follower 20 [WP:1] distance=15.40 m
+2026-12-04T21:19:31.238+09:00 koko_waypoint_follower 20 [WP:1] distance=15.33 m
+2026-12-04T21:19:32.238+09:00 koko_waypoint_follower 20 [WP:1] distance=15.35 m
+2026-12-04T21:19:33.338+09:00 koko_waypoint_follower 20 [WP:1] distance=15.34 m
+2026-12-04T21:19:34.338+09:00 koko_waypoint_follower 20 [WP:1] distance=15.34 m
+2026-12-04T21:19:35.438+09:00 koko_waypoint_follower 20 [WP:1] distance=15.33 m
+2026-12-04T21:19:36.538+09:00 koko_waypoint_follower 20 [WP:1] distance=15.33 m
+2026-12-04T21:19:37.638+09:00 koko_waypoint_follower 20 [WP:1] distance=15.32 m
+2026-12-04T21:19:38.738+09:00 koko_waypoint_follower 20 [WP:1] distance=15.32 m
+2026-12-04T21:19:39.739+09:00 koko_waypoint_follower 20 [WP:1] distance=15.31 m
+2026-12-04T21:19:40.838+09:00 koko_waypoint_follower 20 [WP:1] distance=15.33 m
+2026-12-04T21:19:41.838+09:00 koko_waypoint_follower 20 [WP:1] distance=15.32 m
+2026-12-04T21:19:42.938+09:00 koko_waypoint_follower 20 [WP:1] distance=15.33 m
+2026-12-04T21:19:44.038+09:00 koko_waypoint_follower 20 [WP:1] distance=15.33 m
+2026-12-04T21:19:45.038+09:00 koko_waypoint_follower 20 [WP:1] distance=15.32 m
+2026-12-04T21:19:46.138+09:00 koko_waypoint_follower 20 [WP:1] distance=15.32 m
+2026-12-04T21:19:47.138+09:00 koko_waypoint_follower 20 [WP:1] distance=15.32 m
+2026-12-04T21:19:48.238+09:00 koko_waypoint_follower 20 [WP:1] distance=15.31 m
+2026-12-04T21:19:49.338+09:00 koko_waypoint_follower 20 [WP:1] distance=15.31 m
+2026-12-04T21:19:50.338+09:00 koko_waypoint_follower 20 [WP:1] distance=15.30 m
+2026-12-04T21:19:51.438+09:00 koko_waypoint_follower 20 [WP:1] distance=15.32 m
+2026-12-04T21:19:52.538+09:00 koko_waypoint_follower 20 [WP:1] distance=15.31 m
+2026-12-04T21:19:53.638+09:00 koko_waypoint_follower 20 [WP:1] distance=15.31 m
+2026-12-04T21:19:54.638+09:00 koko_waypoint_follower 20 [WP:1] distance=15.32 m
+2026-12-04T21:19:54.899+09:00 koko_waypoint_follower 40 [WP:1] Nav2 aborted the waypoint: error_code=208 error_msg=
+2026-12-04T21:21:08.092+09:00 koko_waypoint_follower 20 Loaded 10 waypoints from '/home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1018_ele.yaml', start=1, loop=False, frame=robot/base_footprint, stop_on_failure=True, navigation_only=False, navigation_mode=to_pose
+2026-12-04T21:21:08.343+09:00 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+2026-12-04T21:21:09.345+09:00 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+2026-12-04T21:21:10.349+09:00 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+2026-12-04T21:21:10.599+09:00 koko_waypoint_follower 20 Waiting for initial TF and localization scan history...
+2026-12-04T21:21:12.630+09:00 koko_waypoint_follower 20 Initial localization waiting: TF healthy; confirming stability 1.2/2.0s
+2026-12-04T21:21:13.478+09:00 koko_waypoint_follower 20 Initial TF and localization scan ready
+2026-12-04T21:21:13.479+09:00 koko_waypoint_follower 20 [WP:1] 1/10 goal=(14.85, -4.60, 2.80 rad), section_end=WP:1, poses=1
+2026-12-04T21:21:13.564+09:00 koko_waypoint_follower 20 [WP:1] distance=0.97 m
+2026-12-04T21:21:13.565+09:00 koko_waypoint_follower 20 [WP:1] threshold reached at 0.97 m
+2026-12-04T21:21:13.566+09:00 koko_waypoint_follower 20 [WP:2] 2/10 goal=(11.20, -3.70, 2.73 rad), section_end=WP:2, poses=1
+2026-12-04T21:21:14.663+09:00 koko_waypoint_follower 20 [WP:2] distance=2.83 m
+2026-12-04T21:21:15.665+09:00 koko_waypoint_follower 20 [WP:2] distance=2.84 m
+2026-12-04T21:21:16.702+09:00 koko_waypoint_follower 20 [WP:2] distance=2.84 m
+2026-12-04T21:21:17.765+09:00 koko_waypoint_follower 20 [WP:2] distance=2.85 m
+2026-12-04T21:21:18.864+09:00 koko_waypoint_follower 20 [WP:2] distance=2.85 m
+2026-12-04T21:21:19.963+09:00 koko_waypoint_follower 20 [WP:2] distance=2.85 m
+2026-12-04T21:21:21.063+09:00 koko_waypoint_follower 20 [WP:2] distance=2.81 m
+2026-12-04T21:21:22.064+09:00 koko_waypoint_follower 20 [WP:2] distance=2.62 m
+2026-12-04T21:21:23.064+09:00 koko_waypoint_follower 20 [WP:2] distance=2.28 m
+2026-12-04T21:21:24.163+09:00 koko_waypoint_follower 20 [WP:2] distance=1.85 m
+2026-12-04T21:21:25.163+09:00 koko_waypoint_follower 20 [WP:2] distance=1.54 m
+2026-12-04T21:21:26.164+09:00 koko_waypoint_follower 20 [WP:2] distance=1.26 m
+2026-12-04T21:21:27.164+09:00 koko_waypoint_follower 20 [WP:2] threshold reached at 1.00 m
+2026-12-04T21:21:27.165+09:00 koko_waypoint_follower 20 [WP:3] 3/10 goal=(7.65, -2.30, 3.06 rad), section_end=WP:3, poses=1
+2026-12-04T21:21:27.263+09:00 koko_waypoint_follower 20 [WP:3] distance=4.79 m
+2026-12-04T21:21:28.263+09:00 koko_waypoint_follower 20 [WP:3] distance=4.53 m
+2026-12-04T21:21:29.363+09:00 koko_waypoint_follower 20 [WP:3] distance=4.16 m
+2026-12-04T21:21:30.363+09:00 koko_waypoint_follower 20 [WP:3] distance=3.71 m
+2026-12-04T21:21:31.363+09:00 koko_waypoint_follower 20 [WP:3] distance=3.30 m
+2026-12-04T21:21:32.463+09:00 koko_waypoint_follower 20 [WP:3] distance=2.78 m
+2026-12-04T21:21:33.465+09:00 koko_waypoint_follower 20 [WP:3] distance=2.35 m
+2026-12-04T21:21:34.563+09:00 koko_waypoint_follower 20 [WP:3] distance=1.89 m
+2026-12-04T21:21:35.563+09:00 koko_waypoint_follower 20 [WP:3] distance=1.53 m
+2026-12-04T21:21:36.564+09:00 koko_waypoint_follower 20 [WP:3] distance=1.25 m
+2026-12-04T21:21:37.664+09:00 koko_waypoint_follower 20 [WP:3] distance=1.02 m
+2026-12-04T21:21:37.764+09:00 koko_waypoint_follower 20 [WP:3] threshold reached at 0.99 m
+2026-12-04T21:21:37.764+09:00 koko_waypoint_follower 20 [WP:4] 4/10 goal=(5.95, -1.75, 3.00 rad), section_end=WP:4, poses=1
+2026-12-04T21:21:38.763+09:00 koko_waypoint_follower 20 [WP:4] distance=2.53 m
+2026-12-04T21:21:39.763+09:00 koko_waypoint_follower 20 [WP:4] distance=2.13 m
+2026-12-04T21:21:40.863+09:00 koko_waypoint_follower 20 [WP:4] distance=1.76 m
+2026-12-04T21:21:41.965+09:00 koko_waypoint_follower 20 [WP:4] distance=1.41 m
+2026-12-04T21:21:43.063+09:00 koko_waypoint_follower 20 [WP:4] distance=1.10 m
+2026-12-04T21:21:43.465+09:00 koko_waypoint_follower 20 [WP:4] threshold reached at 0.99 m
+2026-12-04T21:21:43.466+09:00 koko_waypoint_follower 20 [WP:5] 5/10 goal=(3.35, -1.05, 2.91 rad), section_end=WP:5, poses=1
+2026-12-04T21:21:44.063+09:00 koko_waypoint_follower 20 [WP:5] distance=3.53 m
+2026-12-04T21:21:45.064+09:00 koko_waypoint_follower 20 [WP:5] distance=3.24 m
+2026-12-04T21:21:46.163+09:00 koko_waypoint_follower 20 [WP:5] distance=2.80 m
+2026-12-04T21:21:47.163+09:00 koko_waypoint_follower 20 [WP:5] distance=2.34 m
+2026-12-04T21:21:48.263+09:00 koko_waypoint_follower 20 [WP:5] distance=1.88 m
+2026-12-04T21:21:49.263+09:00 koko_waypoint_follower 20 [WP:5] distance=1.51 m
+2026-12-04T21:21:50.363+09:00 koko_waypoint_follower 20 [WP:5] distance=1.12 m
+2026-12-04T21:21:50.865+09:00 koko_waypoint_follower 20 [WP:5] threshold reached at 0.98 m
+2026-12-04T21:21:50.866+09:00 koko_waypoint_follower 20 [WP:6] 6/10 goal=(0.05, -0.15, 1.21 rad), section_end=WP:6, poses=1
+2026-12-04T21:21:51.463+09:00 koko_waypoint_follower 20 [WP:6] distance=4.24 m
+2026-12-04T21:21:52.464+09:00 koko_waypoint_follower 20 [WP:6] distance=3.92 m
+2026-12-04T21:21:53.563+09:00 koko_waypoint_follower 20 [WP:6] distance=3.46 m
+2026-12-04T21:21:54.563+09:00 koko_waypoint_follower 20 [WP:6] distance=3.00 m
+2026-12-04T21:21:55.563+09:00 koko_waypoint_follower 20 [WP:6] distance=2.53 m
+2026-12-04T21:21:56.564+09:00 koko_waypoint_follower 20 [WP:6] distance=2.09 m
+2026-12-04T21:21:57.663+09:00 koko_waypoint_follower 20 [WP:6] distance=1.69 m
+2026-12-04T21:21:58.664+09:00 koko_waypoint_follower 20 [WP:6] distance=1.38 m
+2026-12-04T21:21:59.763+09:00 koko_waypoint_follower 20 [WP:6] distance=1.09 m
+2026-12-04T21:22:00.164+09:00 koko_waypoint_follower 20 [WP:6] threshold reached at 1.00 m
+2026-12-04T21:22:00.165+09:00 koko_waypoint_follower 20 [WP:7] 7/10 goal=(0.40, 1.45, 1.30 rad), section_end=WP:7, poses=1
+2026-12-04T21:22:00.764+09:00 koko_waypoint_follower 20 [WP:7] distance=1.99 m
+2026-12-04T21:22:01.864+09:00 koko_waypoint_follower 20 [WP:7] distance=1.87 m
+2026-12-04T21:22:02.963+09:00 koko_waypoint_follower 20 [WP:7] distance=1.74 m
+2026-12-04T21:22:04.063+09:00 koko_waypoint_follower 20 [WP:7] distance=1.52 m
+2026-12-04T21:22:05.065+09:00 koko_waypoint_follower 20 [WP:7] distance=1.27 m
+2026-12-04T21:22:06.163+09:00 koko_waypoint_follower 20 [WP:7] distance=1.02 m
+2026-12-04T21:22:06.366+09:00 koko_waypoint_follower 20 [WP:7] threshold reached at 0.98 m
+2026-12-04T21:22:06.367+09:00 koko_waypoint_follower 20 [WP:8] 8/10 goal=(0.85, 3.35, 1.24 rad), section_end=WP:8, poses=1
+2026-12-04T21:22:07.163+09:00 koko_waypoint_follower 20 [WP:8] distance=2.74 m
+2026-12-04T21:22:08.163+09:00 koko_waypoint_follower 20 [WP:8] distance=2.41 m
+2026-12-04T21:22:09.263+09:00 koko_waypoint_follower 20 [WP:8] distance=1.94 m
+2026-12-04T21:22:10.364+09:00 koko_waypoint_follower 20 [WP:8] distance=1.53 m
+2026-12-04T21:22:11.464+09:00 koko_waypoint_follower 20 [WP:8] distance=1.21 m
+2026-12-04T21:22:12.365+09:00 koko_waypoint_follower 20 [WP:8] threshold reached at 0.98 m
+2026-12-04T21:22:12.366+09:00 koko_waypoint_follower 20 [WP:9] 9/10 goal=(1.50, 5.45, 1.28 rad), section_end=WP:9, poses=1
+2026-12-04T21:22:12.563+09:00 koko_waypoint_follower 20 [WP:9] distance=3.13 m
+2026-12-04T21:22:13.563+09:00 koko_waypoint_follower 20 [WP:9] distance=2.85 m
+2026-12-04T21:22:14.664+09:00 koko_waypoint_follower 20 [WP:9] distance=2.43 m
+2026-12-04T21:22:15.763+09:00 koko_waypoint_follower 20 [WP:9] distance=1.93 m
+2026-12-04T21:22:16.863+09:00 koko_waypoint_follower 20 [WP:9] distance=1.55 m
+2026-12-04T21:22:17.963+09:00 koko_waypoint_follower 20 [WP:9] distance=1.18 m
+2026-12-04T21:22:18.664+09:00 koko_waypoint_follower 20 [WP:9] threshold reached at 1.00 m
+2026-12-04T21:22:18.665+09:00 koko_waypoint_follower 20 [WP:10] 10/10 goal=(2.82, 7.88, 2.79 rad), section_end=WP:10, poses=1
+2026-12-04T21:22:19.063+09:00 koko_waypoint_follower 20 [WP:10] distance=3.66 m
+2026-12-04T21:22:20.064+09:00 koko_waypoint_follower 20 [WP:10] distance=3.39 m
+2026-12-04T21:22:21.163+09:00 koko_waypoint_follower 20 [WP:10] distance=2.95 m
+2026-12-04T21:22:22.164+09:00 koko_waypoint_follower 20 [WP:10] distance=2.51 m
+2026-12-04T21:22:23.263+09:00 koko_waypoint_follower 20 [WP:10] distance=2.03 m
+2026-12-04T21:22:24.263+09:00 koko_waypoint_follower 20 [WP:10] distance=1.67 m
+2026-12-04T21:22:25.363+09:00 koko_waypoint_follower 20 [WP:10] distance=1.32 m
+2026-12-04T21:22:26.363+09:00 koko_waypoint_follower 20 [WP:10] distance=1.09 m
+2026-12-04T21:22:27.364+09:00 koko_waypoint_follower 20 [WP:10] distance=0.85 m
+2026-12-04T21:22:28.463+09:00 koko_waypoint_follower 20 [WP:10] distance=0.58 m
+2026-12-04T21:22:29.563+09:00 koko_waypoint_follower 20 [WP:10] distance=0.35 m
+2026-12-04T21:22:30.663+09:00 koko_waypoint_follower 20 [WP:10] distance=0.20 m
+2026-12-04T21:22:31.664+09:00 koko_waypoint_follower 20 [WP:10] distance=0.11 m
+2026-12-04T21:22:32.763+09:00 koko_waypoint_follower 20 [WP:10] distance=0.14 m
+2026-12-04T21:22:33.763+09:00 koko_waypoint_follower 20 [WP:10] distance=0.20 m
+2026-12-04T21:22:34.864+09:00 koko_waypoint_follower 20 [WP:10] distance=0.16 m
+2026-12-04T21:22:35.865+09:00 koko_waypoint_follower 20 [WP:10] distance=0.15 m
+2026-12-04T21:22:36.532+09:00 koko_waypoint_follower 20 [WP:10] reached by Nav2
+2026-12-04T21:22:36.533+09:00 koko_waypoint_follower 20 [WP:10] waiting for elevator cycle
+2026-12-04T21:23:23.410+09:00 elevator_entry_map_diff 20 ドア基準エレベータ座標系: door_center=(0.89, 10.46), door_width=1.14, inside_axis=(-0.95, 0.31)
+2026-12-04T21:25:14.708+09:00 koko_waypoint_follower 40 Elevator cycle failed: NG_SAFETY_STOP; no next waypoint will be sent
+2026-12-04T21:25:55.728+09:00 elevator_entry_map_diff 20 Nav2 profile request normal: global radius=0.700, scaling=3.000; local radius=0.700, scaling=5.000
+2026-12-04T21:25:55.751+09:00 elevator_entry_map_diff 20 Nav2 costmap -> normal profile (inflation=0.70)

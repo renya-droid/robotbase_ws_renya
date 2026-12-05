@@ -1,0 +1,5 @@
+Approach-to-timeout seconds: 90.40840315818787
+Nav modes: {'bank_approach': 1}
+Door counts: {2: {'count': 904, 'raw_counts': {'CLOSED': 858, 'OPEN': 41, 'BLOCKED': 5}, 'confirmed_open_count': 20, 'invalid_count': 0}, 3: {'count': 904, 'raw_counts': {'CLOSED': 1, 'BLOCKED': 903}, 'confirmed_open_count': 0, 'invalid_count': 0}}
+Failed startup checks: {'door_open': 89, 'body_stopped': 1}
+Source match: True

@@ -73,7 +73,7 @@ case "$(basename "${waypoint_file}")" in
     fi
     echo "操作 GUI の環境設定は nakanoshima を選択してください。退出完了後、atc6.yaml の1番から続行します。"
     ;;
-  1018.yaml)
+  1018.yaml|1018_ele.yaml)
     arrival_map_file="${workspace_root}/maps_waypoints/maps/1121.yaml"
     arrival_waypoint_file="${waypoints_dir}/1121way.yaml"
     ;;

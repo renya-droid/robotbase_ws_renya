@@ -1,0 +1,7 @@
+Counter({('BLOCKED', ('doorway',), None): 72, ('OPEN', (), None): 26, ('OPEN', ('doorway',), None): 14, ('OPEN', ('inside',), None): 12, ('OPEN', ('outside',), None): 9, ('OPEN', ('inside', 'doorway'), None): 7, ('OPEN', ('outside', 'doorway'), None): 5, ('OPEN', ('inside', 'outside'), None): 3, ('OPEN', ('inside', 'outside', 'doorway'), None): 2})
+{'jst': '16:26:43.752', 'door': 'OPEN', 'counts': {'inside': 52, 'outside': 0, 'doorway': 1}}
+{'jst': '16:26:47.553', 'door': 'OPEN', 'counts': {'inside': 0, 'outside': 0, 'doorway': 0}}
+{'jst': '16:26:48.052', 'door': 'OPEN', 'counts': {'inside': 35, 'outside': 0, 'doorway': 0}}
+{'jst': '16:26:50.952', 'door': 'OPEN', 'counts': {'inside': 0, 'outside': 0, 'doorway': 48}}
+{'jst': '16:26:51.052', 'door': 'BLOCKED', 'counts': {'inside': 0, 'outside': 0, 'doorway': 55}}
+{'jst': '16:26:53.052', 'door': 'BLOCKED', 'counts': {'inside': 0, 'outside': 0, 'doorway': 111}}

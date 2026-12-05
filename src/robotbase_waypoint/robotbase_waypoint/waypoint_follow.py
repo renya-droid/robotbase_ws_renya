@@ -535,13 +535,64 @@ class WaypointFollower(NavigationGuard, ElevatorTaskLink, Node):
                 voice.play(disabled)
 
     def start(self) -> None:
-        """Wait for Nav2 and dispatch the first waypoint."""
+        """Wait for Nav2 and local TF history before dispatching the first waypoint."""
+        self.initial_localization_pending = True
         while rclpy.ok() and not self._is_shutting_down():
             if self.action_client.wait_for_server(timeout_sec=SHUTDOWN_SPIN_SEC):
-                self._send_current_goal()
+                if (self._wait_for_initial_localization()
+                        and self._commit_state(initial_localization_pending=False)):
+                    self._send_current_goal()
                 return
             self.get_logger().info(
                 f'Waiting for /{self.action_name} action server...', throttle_duration_sec=1.0)
+
+    def _wait_for_initial_localization(self) -> bool:
+        """Fill this listener's history without moving or weakening the TF guard."""
+        started = monotonic()
+        stable_since = None
+        reason = 'waiting for TF and localization scan'
+        last_failure = reason
+        last_logged = started
+        self.get_logger().info('Waiting for initial TF and localization scan history...')
+        while rclpy.ok() and not self._is_shutting_down():
+            self._publish_safety_zero()
+            self._publish_stop(True)
+            # start() runs before the main spin loop. TFListener and guard
+            # subscriptions must execute here, including AMCL's future-dated
+            # map->odom samples until they cover current time and scan stamps.
+            rclpy.spin_once(self, timeout_sec=SHUTDOWN_SPIN_SEC)
+            if self._is_shutting_down():
+                return False
+            healthy, reason = self._sample_tf_health()
+            now = monotonic()
+            if not healthy:
+                last_failure = reason
+            if now - started >= self.tf_retry_timeout_sec:
+                detail = reason if not healthy else (
+                    f'TF did not stay healthy for {self.tf_recovery_stable_sec:.1f}s; '
+                    f'last failure: {last_failure}')
+                self.request_shutdown(f'Initial localization timed out: {detail}')
+                self.get_logger().error(self.shutdown_request.reason)
+                return False
+            if not healthy or self.manual_paused:
+                stable_since = None
+            elif stable_since is None:
+                stable_since = now
+            if now - last_logged >= 2.:
+                detail = reason if not healthy else (
+                    f'TF healthy; confirming stability '
+                    f'{0. if stable_since is None else now - stable_since:.1f}'
+                    f'/{self.tf_recovery_stable_sec:.1f}s')
+                self.get_logger().info(f'Initial localization waiting: {detail}')
+                last_logged = now
+            if (stable_since is not None
+                    and now - stable_since >= self.tf_recovery_stable_sec):
+                if not self._publish_stop(False):
+                    self.request_shutdown('Initial localization stop release failed')
+                    return False
+                self.get_logger().info('Initial TF and localization scan ready')
+                return True
+        return False
 
     def _init_shutdown_state(self, shutdown_request=None) -> None:
         self.shutdown_request = shutdown_request or ShutdownRequest()
@@ -649,6 +700,8 @@ class WaypointFollower(NavigationGuard, ElevatorTaskLink, Node):
 
     def _send_current_goal(self, *, extend_after: Optional[int] = None) -> bool:
         self._publish_hokuyo_state()
+        if getattr(self, 'initial_localization_pending', False):
+            return False
         if any((
                 self._is_shutting_down(),
                 self.finished,
@@ -794,6 +847,9 @@ class WaypointFollower(NavigationGuard, ElevatorTaskLink, Node):
         response.success = False
         if self._is_shutting_down() or self.finished:
             response.message = 'Waypoint follower is stopping or finished'
+            return response
+        if getattr(self, 'initial_localization_pending', False):
+            response.message = 'Initial localization is pending; robot is held stopped'
             return response
         if getattr(self, 'map_switch', None) is not None:
             response.message = 'Map switch in progress; robot is held stopped'

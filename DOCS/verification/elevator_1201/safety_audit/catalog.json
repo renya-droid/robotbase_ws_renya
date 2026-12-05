@@ -1,0 +1,1994 @@
+{
+  "profile": "nakanoshima",
+  "scope": "Current disk source, not a query of running processes. Robot-side Nav2/driver/hardware stops and uncaught-process crashes are outside the named-code count.",
+  "count_definition": "Distinct named stop-reason families; repeated call sites merged; variable exception/detail suffixes merged as *. Not a count of independent hardware safety devices or predicted failures.",
+  "named_reason_families": 76,
+  "stop_call_sites": 79,
+  "counts": {
+    "現在OFF（条件・設定）": 4,
+    "現在OFF（退出前切替）": 5,
+    "現在OFF（複数基）": 9,
+    "現設定の自動停止候補": 46,
+    "現在OFF（追加軌道監視）": 7,
+    "通常は先に一時待機": 1,
+    "操作による停止": 3,
+    "既存停止への連動": 1
+  },
+  "automatic_categories": {
+    "乗車前・見送り": 4,
+    "入室・乗車停止": 4,
+    "設定切替": 4,
+    "共通監視": 4,
+    "Nav2・経路": 11,
+    "退出・停止確認": 3,
+    "地図切替": 1,
+    "閉扉・昇降": 8,
+    "IMU入力検査": 7
+  },
+  "notes": [
+    "The code can also forward a generic KeyError/TypeError/ValueError message for malformed lift packets; these arbitrary strings are not additional enumerated named codes.",
+    "Current applicability is reviewed for configuration, not a formal proof of runtime reachability. Earlier guards may stop first or route into waiting."
+  ],
+  "catalog": [
+    {
+      "code": "ACTIVE_MAP_CHANGED_OR_MISMATCHED",
+      "applicability": "現在OFF（条件・設定）",
+      "category": "地図切替",
+      "title": "活動中の地図が不一致",
+      "trigger": "verify_active_map=trueかつswitch_map_after_exit=falseで、限定した活動段階に別の/mapが来る。",
+      "example": "現在の退出後切替trueではこの分岐は使わない。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/exit_map_switch.py",
+          "line": 132,
+          "function": "exit_map_callback",
+          "method": "request_motion_stop",
+          "argument": "'ACTIVE_MAP_CHANGED_OR_MISMATCHED'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "getattr(self, 'verify_active_map', False) and (not self.switch_map_after_exit) and (observed != self.exit_departure_map_identity) and (self.operation_phase not in ('WAIT_INITIAL_OPEN', 'FINISHED')) and (not self.stop_active)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ARRIVAL_HOLD_AUTHORIZATION_LOST",
+      "applicability": "現在OFF（退出前切替）",
+      "category": "退出前切替",
+      "title": "到着側待機の許可条件喪失",
+      "trigger": "ARRIVAL_HOLD中にcan_exit=false。",
+      "example": "manual/map_only/preview等の退出前切替用。現在は使わない。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py",
+          "line": 358,
+          "function": "lift_tick",
+          "method": "request_motion_stop",
+          "argument": "'ARRIVAL_HOLD_AUTHORIZATION_LOST'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not self.lift_cycle.can_exit(now, ros_now)",
+              "branch": "then"
+            },
+            {
+              "test": "self.operation_phase == 'ARRIVAL_HOLD'",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ARRIVAL_INITIAL_POSE_OUTSIDE_CABIN",
+      "applicability": "現在OFF（退出前切替）",
+      "category": "退出前切替",
+      "title": "初期姿勢が到着かご内に収まらない",
+      "trigger": "退出前地図切替の初期姿勢で車体footprintがかご外へはみ出す。",
+      "example": "switch_map_before_exit=true時だけ。現在はfalse。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/arrival_map.py",
+          "line": 76,
+          "function": "begin_arrival_map",
+          "method": "request_motion_stop",
+          "argument": "'ARRIVAL_INITIAL_POSE_OUTSIDE_CABIN'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not footprint_inside(self.arrival_expected_pose, self.arrival_geometry, dims)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ARRIVAL_MAP_CHANGED_AFTER_READY",
+      "applicability": "現在OFF（退出前切替）",
+      "category": "退出前切替",
+      "title": "準備後に到着地図が変化",
+      "trigger": "到着側準備完了後に/mapが期待内容と一致しなくなる。",
+      "example": "退出前切替用。現在は使わない。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/arrival_map.py",
+          "line": 96,
+          "function": "arrival_map_callback",
+          "method": "request_motion_stop",
+          "argument": "'ARRIVAL_MAP_CHANGED_AFTER_READY'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "getattr(self, 'arrival_map_ready', False) and observed != self.arrival_expected_map_identity",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ARRIVAL_MAP_FAILED *",
+      "applicability": "現在OFF（退出前切替）",
+      "category": "退出前切替",
+      "title": "到着切替処理の例外",
+      "trigger": "退出前の地図・姿勢・costmapサービス等で例外。",
+      "example": "退出前切替用。現在は使わない。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/arrival_map.py",
+          "line": 200,
+          "function": "advance_arrival_map",
+          "method": "fail_arrival",
+          "argument": "'ARRIVAL_MAP_FAILED ' + str(exc)",
+          "syntactic_if_ancestors": []
+        }
+      ]
+    },
+    {
+      "code": "ARRIVAL_MAP_TIMEOUT_OR_STOP_EVIDENCE_LOST",
+      "applicability": "現在OFF（退出前切替）",
+      "category": "退出前切替",
+      "title": "到着切替の時間・静止条件喪失",
+      "trigger": "30秒超、退出許可喪失、車体静止未確認、別のactive goal。",
+      "example": "退出前切替用。現在は使わない。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/arrival_map.py",
+          "line": 198,
+          "function": "advance_arrival_map",
+          "method": "fail_arrival",
+          "argument": "'ARRIVAL_MAP_TIMEOUT_OR_STOP_EVIDENCE_LOST'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "now - self.arrival_map_started > self.arrival_map_timeout_sec or not self.lift_cycle.can_exit(now, ros) or (not self.lift_body_stopped(now, ros)) or self.lift_foreign_active_ids",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BANK_APPROACH_LEFT_OUTSIDE",
+      "applicability": "現在OFF（複数基）",
+      "category": "複数基",
+      "title": "接近中にドア外の余裕を失う",
+      "trigger": "接近・譲り待ち中、車体頂点がドア手前0.3m以上外に収まらない。",
+      "example": "複数基モードだけ。現在は無効。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 292,
+          "function": "watchdog_tick",
+          "method": "request_motion_stop",
+          "argument": "'BANK_APPROACH_LEFT_OUTSIDE'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "getattr(self, 'bank_enabled', False) and self.operation_phase in ('BANK_APPROACH', 'BANK_YIELDING') and (max((self.world_to_elevator_local(x, y)[1] for x, y in self.robot_footprint_corners(self.robot_x, self.robot_y, self.robot_yaw))) >= -0.3)",
+              "branch": "then"
+            },
+            {
+              "test": "interval is not None and interval > self.watchdog_max_gap_sec",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "invalid",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "not self.stop_route.verified",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "moving and (not self.stop_active)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BANK_APPROACH_NOT_OUTSIDE",
+      "applicability": "現在OFF（複数基）",
+      "category": "複数基",
+      "title": "接近到達時にドア外でない",
+      "trigger": "接近ゴール成功後に車体全体OUTSIDEを確認できない。",
+      "example": "複数基モードだけ。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py",
+          "line": 342,
+          "function": "bank_approach_result",
+          "method": "request_motion_stop",
+          "argument": "'BANK_APPROACH_NOT_OUTSIDE'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.doorway_region() != 'OUTSIDE'",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BANK_ARRIVAL_TIMEOUT",
+      "applicability": "現在OFF（複数基）",
+      "category": "複数基",
+      "title": "到着エレベーター待ち超過",
+      "trigger": "WAIT_ARRIVALでbank_wait_timeout超。",
+      "example": "複数基モードだけ。bank.yamlの期限。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py",
+          "line": 272,
+          "function": "bank_tick",
+          "method": "request_motion_stop",
+          "argument": "'BANK_ARRIVAL_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "time.monotonic() - self.bank_started > self.bank_wait_timeout",
+              "branch": "then"
+            },
+            {
+              "test": "self.bank_stage == 'WAIT_ARRIVAL'",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BANK_DOOR_OBSERVATION_LOST",
+      "applicability": "現在OFF（複数基）",
+      "category": "複数基",
+      "title": "接近中のドア観測喪失",
+      "trigger": "接近・譲り中にドア入力が無効・未受信・古い。",
+      "example": "複数基モードだけ。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 296,
+          "function": "watchdog_tick",
+          "method": "request_motion_stop",
+          "argument": "'BANK_DOOR_OBSERVATION_LOST'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "getattr(self, 'bank_enabled', False) and self.operation_phase in ('BANK_APPROACH', 'BANK_YIELDING') and (not self.door_source_valid or self.last_door_state_time is None or now - self.last_door_state_time > self.door_state_stale_sec)",
+              "branch": "then"
+            },
+            {
+              "test": "getattr(self, 'bank_enabled', False) and self.operation_phase in ('BANK_APPROACH', 'BANK_YIELDING') and (max((self.world_to_elevator_local(x, y)[1] for x, y in self.robot_footprint_corners(self.robot_x, self.robot_y, self.robot_yaw))) >= -0.3)",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "interval is not None and interval > self.watchdog_max_gap_sec",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "invalid",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "not self.stop_route.verified",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "moving and (not self.stop_active)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BANK_GEOMETRY_OR_OUTSIDE_INVALID",
+      "applicability": "現在OFF（複数基）",
+      "category": "複数基",
+      "title": "選択号機の形状・位置不整合",
+      "trigger": "号機選択後に幾何が無効、または車体全体がそのドア外でない。",
+      "example": "複数基モードだけ。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py",
+          "line": 308,
+          "function": "bank_tick",
+          "method": "request_motion_stop",
+          "argument": "'BANK_GEOMETRY_OR_OUTSIDE_INVALID'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not self.elevator_geometry_valid or self.doorway_region() != 'OUTSIDE'",
+              "branch": "then"
+            },
+            {
+              "test": "self.bank_stage == 'WAIT_ARRIVAL'",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BANK_OPEN_RECONFIRM_TIMEOUT",
+      "applicability": "現在OFF（複数基）",
+      "category": "複数基",
+      "title": "接近後の再開扉確認待ち超過",
+      "trigger": "接近後に新鮮な開扉や開始条件がそろわずbank_wait_timeout超。",
+      "example": "複数基モードだけ。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py",
+          "line": 317,
+          "function": "bank_tick",
+          "method": "request_motion_stop",
+          "argument": "'BANK_OPEN_RECONFIRM_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.bank_stage == 'READY_TO_BOARD' and (not self.entry_enabled) and (time.monotonic() - self.bank_ready_at > self.bank_wait_timeout)",
+              "branch": "then"
+            }
+          ]
+        },
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py",
+          "line": 326,
+          "function": "bank_tick",
+          "method": "request_motion_stop",
+          "argument": "'BANK_OPEN_RECONFIRM_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "time.monotonic() - self.bank_started > self.bank_wait_timeout",
+              "branch": "then"
+            },
+            {
+              "test": "not self.bank_selector.available(self.bank_selected, time.monotonic())",
+              "branch": "then"
+            },
+            {
+              "test": "self.bank_stage == 'APPROACH' and (not self.navigation_unresolved())",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BANK_YIELD_CANCEL_TIMEOUT",
+      "applicability": "現在OFF（複数基）",
+      "category": "複数基",
+      "title": "譲るためのNav2取消が未完了",
+      "trigger": "譲り開始から3秒超、未終端の接近ゴールが残る。",
+      "example": "複数基モードだけ。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py",
+          "line": 251,
+          "function": "bank_tick",
+          "method": "request_motion_stop",
+          "argument": "'BANK_YIELD_CANCEL_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "elapsed > self.cancel_timeout_sec",
+              "branch": "then"
+            },
+            {
+              "test": "self.navigation_unresolved()",
+              "branch": "then"
+            },
+            {
+              "test": "self.bank_stage == 'YIELD_CANCEL'",
+              "branch": "then"
+            },
+            {
+              "test": "self.bank_stage in ('YIELD_CANCEL', 'YIELD_WAIT')",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BANK_YIELD_INPUT_OR_STOP_ROUTE_LOST",
+      "applicability": "現在OFF（複数基）",
+      "category": "複数基",
+      "title": "譲り待ちの入力・停止経路喪失",
+      "trigger": "譲り待ち中のscan/pose無効またはmux未確認。",
+      "example": "複数基モードだけ。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py",
+          "line": 246,
+          "function": "bank_tick",
+          "method": "request_motion_stop",
+          "argument": "'BANK_YIELD_INPUT_OR_STOP_ROUTE_LOST'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not self.inputs_valid() or not self.stop_route.verified",
+              "branch": "then"
+            },
+            {
+              "test": "self.bank_stage in ('YIELD_CANCEL', 'YIELD_WAIT')",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BANK_YIELD_TIMEOUT",
+      "applicability": "現在OFF（複数基）",
+      "category": "複数基",
+      "title": "譲り待ち超過",
+      "trigger": "譲り開始からbank_wait_timeout超。",
+      "example": "複数基モードだけ。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py",
+          "line": 255,
+          "function": "bank_tick",
+          "method": "request_motion_stop",
+          "argument": "'BANK_YIELD_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "elapsed > self.bank_wait_timeout",
+              "branch": "then"
+            },
+            {
+              "test": "self.bank_stage in ('YIELD_CANCEL', 'YIELD_WAIT')",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BOARDING_SKIP_INPUT_OR_OUTSIDE_LOST",
+      "applicability": "現設定の自動停止候補",
+      "category": "乗車前・見送り",
+      "title": "見送り待機中の安全条件喪失",
+      "trigger": "見送り中に停止mux未確認、scan/pose無効、車体がOUTSIDEでない、未終端ゴールがある。",
+      "example": "待機中の位置ずれ・通信途絶。入力不足は先に一時待機へ分岐する場合もある。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/boarding_admission.py",
+          "line": 149,
+          "function": "boarding_wait_tick",
+          "method": "request_motion_stop",
+          "argument": "'BOARDING_SKIP_INPUT_OR_OUTSIDE_LOST'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not self.stop_route.verified or not self.inputs_valid() or self.doorway_region() != 'OUTSIDE' or self.navigation_unresolved()",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BOARDING_SKIP_NOT_IDLE_OUTSIDE",
+      "applicability": "現設定の自動停止候補",
+      "category": "乗車前・見送り",
+      "title": "見送り時に安全な待機状態でない",
+      "trigger": "見送り要求時にNav2未終端・経路確認中・WAIT_INITIAL_OPEN以外・車体がドア外でない。",
+      "example": "走行所有権や状態の食い違い。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/boarding_admission.py",
+          "line": 84,
+          "function": "skip_boarding",
+          "method": "request_motion_stop",
+          "argument": "'BOARDING_SKIP_NOT_IDLE_OUTSIDE'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.navigation_unresolved() or self.path_checking or self.operation_phase != 'WAIT_INITIAL_OPEN' or (self.doorway_region() != 'OUTSIDE')",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BOARDING_SKIP_TIMEOUT",
+      "applicability": "現在OFF（条件・設定）",
+      "category": "乗車前・見送り",
+      "title": "見送り待ちの期限超過",
+      "trigger": "boarding_skip_timeout_sec>0のとき、その時間を超えて待機。",
+      "example": "現在は0で無効。乗車見送りの時間上限は設けていない。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/boarding_admission.py",
+          "line": 144,
+          "function": "boarding_wait_tick",
+          "method": "request_motion_stop",
+          "argument": "'BOARDING_SKIP_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.boarding_skip_timeout_sec > 0 and time.monotonic() - self.boarding_skip_started >= self.boarding_skip_timeout_sec",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BOARD_BODY_STOP_TIMEOUT",
+      "applicability": "現設定の自動停止候補",
+      "category": "入室・乗車停止",
+      "title": "乗車・静止確認の期限超過",
+      "trigger": "入室Nav2成功後180秒以内に新鮮な入力・車体全体INSIDE・odom静止がそろわない。",
+      "example": "目標が手前、AMCLずれ、odom途絶、車体が動く。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py",
+          "line": 301,
+          "function": "lift_tick",
+          "method": "request_motion_stop",
+          "argument": "'BOARD_BODY_STOP_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "now - self.lift_board_wait_at > self.lift_wait_timeout_sec",
+              "branch": "then"
+            },
+            {
+              "test": "self.operation_phase == 'WAIT_BOARD_STOP'",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CONTROLLER_SNAPSHOT_FAILED *",
+      "applicability": "現設定の自動停止候補",
+      "category": "設定切替",
+      "title": "通常制御設定の取得・検査失敗",
+      "trigger": "元のMPPI重み取得に例外、応答不足、MPPI以外、vx_min>=0、必要critics欠落、無効な重み。",
+      "example": "後退できない設定、plugin・criticの不一致。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/controller_weights.py",
+          "line": 68,
+          "function": "capture_controller_weights",
+          "method": "request_motion_stop",
+          "argument": "'CONTROLLER_SNAPSHOT_FAILED ' + str(exc)",
+          "syntactic_if_ancestors": []
+        },
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/controller_weights.py",
+          "line": 105,
+          "function": "_controller_snapshot_callback",
+          "method": "request_motion_stop",
+          "argument": "'CONTROLLER_SNAPSHOT_FAILED ' + str(exc)",
+          "syntactic_if_ancestors": []
+        }
+      ]
+    },
+    {
+      "code": "CONTROLLER_SNAPSHOT_TIMEOUT",
+      "applicability": "現設定の自動停止候補",
+      "category": "設定切替",
+      "title": "通常制御設定の取得待ち超過",
+      "trigger": "MPPIの元設定の照会を発行した後、5秒を超えて未完了。",
+      "example": "controller_serverのパラメーター応答停止。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/controller_weights.py",
+          "line": 56,
+          "function": "capture_controller_weights",
+          "method": "request_motion_stop",
+          "argument": "'CONTROLLER_SNAPSHOT_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not self.stop_active",
+              "branch": "then"
+            },
+            {
+              "test": "time.monotonic() - self.controller_snapshot_started > self.nav_profile_timeout_sec",
+              "branch": "then"
+            },
+            {
+              "test": "self.controller_snapshot_future is not None",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DOOR_NOT_CONFIRMED_OPEN",
+      "applicability": "現設定の自動停止候補",
+      "category": "共通監視",
+      "title": "必要な開扉確認を喪失",
+      "trigger": "経路確認中や開扉の記憶を持たない走行中に、新鮮な開扉確定がない。現設定では入室・退出の走行ゴール開始後の再判定は原則免除される。",
+      "example": "経路計算中の遮蔽、扉判定が古い。扉再判定だけで走行中に必ず止まる設定ではない。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 310,
+          "function": "watchdog_tick",
+          "method": "request_motion_stop",
+          "argument": "'DOOR_NOT_CONFIRMED_OPEN'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.use_door_open_check and (not (getattr(self, 'bank_enabled', False) and self.operation_phase in ('BANK_APPROACH', 'BANK_YIELDING'))) and (not (self.operation_phase == 'ENTERING' and self.entry_enabled and (self.doorway_region() == 'INSIDE'))) and (not (self.entry_door_open_committed and self.operation_phase == 'ENTERING')) and (not (self.exit_door_open_committed and self.operation_phase == 'EXITING')) and (not self.get_door_state()[1])",
+              "branch": "then"
+            },
+            {
+              "test": "getattr(self, 'bank_enabled', False) and self.operation_phase == 'BANK_APPROACH' and getattr(self, 'bank_dynamic_doorway_occupied', lambda: False)()",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "getattr(self, 'bank_enabled', False) and self.operation_phase in ('BANK_APPROACH', 'BANK_YIELDING') and (not self.door_source_valid or self.last_door_state_time is None or now - self.last_door_state_time > self.door_state_stale_sec)",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "getattr(self, 'bank_enabled', False) and self.operation_phase in ('BANK_APPROACH', 'BANK_YIELDING') and (max((self.world_to_elevator_local(x, y)[1] for x, y in self.robot_footprint_corners(self.robot_x, self.robot_y, self.robot_yaw))) >= -0.3)",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "interval is not None and interval > self.watchdog_max_gap_sec",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "invalid",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "not self.stop_route.verified",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "moving and (not self.stop_active)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DOOR_OPEN_DURING_LIFT_MOTION",
+      "applicability": "現在OFF（条件・設定）",
+      "category": "閉扉・昇降",
+      "title": "昇降中の開扉判定",
+      "trigger": "WAIT_LIFT_STOPでOPEN、かつlift_exit_door_after_stop=falseの場合だけ。",
+      "example": "現設定trueではこの理由で停止しない。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 98,
+          "function": "tick",
+          "method": "fail",
+          "argument": "'DOOR_OPEN_DURING_LIFT_MOTION'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.phase == 'WAIT_LIFT_STOP' and opened and (not self.exit_door_after_stop)",
+              "branch": "then"
+            },
+            {
+              "test": "self.phase == 'WAIT_LIFT_START' and opened and (not self.exit_door_after_stop)",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "self.phase == 'WAIT_CLOSE' and closed",
+              "branch": "else_or_elif"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ENTRY_ADMISSION_TIMEOUT",
+      "applicability": "現設定の自動停止候補",
+      "category": "Nav2・経路",
+      "title": "入室許可の再確認期限超過",
+      "trigger": "入室ゴール保留後、静止・IMUなどを再確認する10秒の期限を超えた。",
+      "example": "経路はあるが車体停止・新鮮な開始条件がそろわない。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py",
+          "line": 4285,
+          "function": "main_loop",
+          "method": "request_motion_stop",
+          "argument": "'ENTRY_ADMISSION_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "time.monotonic() > deadline",
+              "branch": "then"
+            },
+            {
+              "test": "pending is not None",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ENTRY_RETREAT_EXCEPTION *",
+      "applicability": "現設定の自動停止候補",
+      "category": "入室・乗車停止",
+      "title": "入室失敗後の退避処理の例外",
+      "trigger": "Nav2が入室をABORTした後、ドア外への退避判定・要求中に例外。",
+      "example": "退避計算・データ処理の異常。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 508,
+          "function": "consume_navigation_result",
+          "method": "request_motion_stop",
+          "argument": "'ENTRY_RETREAT_EXCEPTION ' + str(exc)",
+          "syntactic_if_ancestors": [
+            {
+              "test": "status == GoalStatus.STATUS_ABORTED and self.operation_phase == 'ENTERING' and getattr(self, 'on_entry_navigation_failure', None)",
+              "branch": "then"
+            },
+            {
+              "test": "status != GoalStatus.STATUS_SUCCEEDED and (not own_bank_cancel)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ENTRY_RETREAT_NOT_OUTSIDE",
+      "applicability": "現設定の自動停止候補",
+      "category": "入室・乗車停止",
+      "title": "退避成功でもドア外でない",
+      "trigger": "entry_retreatのNav2成功後、車体全体のOUTSIDEが確認できない。",
+      "example": "目標許容誤差、位置ずれ、実際に車体が残っている。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py",
+          "line": 4098,
+          "function": "nav_result_callback",
+          "method": "request_motion_stop",
+          "argument": "'ENTRY_RETREAT_NOT_OUTSIDE'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.doorway_region() != 'OUTSIDE'",
+              "branch": "then"
+            },
+            {
+              "test": "mode == 'entry_retreat'",
+              "branch": "then"
+            },
+            {
+              "test": "status == GoalStatus.STATUS_SUCCEEDED",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EXIT_BODY_STOP_TIMEOUT",
+      "applicability": "現設定の自動停止候補",
+      "category": "退出・停止確認",
+      "title": "退出・静止確認の期限超過",
+      "trigger": "退出Nav2成功から180秒以内に入力有効・全車体OUTSIDE・odom静止がそろわない。",
+      "example": "敷居に残る、自己位置ずれ、odom欠測。先に乗車後の通算180秒が尽きる場合もある。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py",
+          "line": 337,
+          "function": "lift_tick",
+          "method": "request_motion_stop",
+          "argument": "'EXIT_BODY_STOP_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "now - self.lift_exit_wait_at > self.lift_wait_timeout_sec",
+              "branch": "then"
+            },
+            {
+              "test": "not self.lift_cycle.can_exit(now, ros_now)",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "self.operation_phase == 'WAIT_EXIT_STOP'",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EXIT_MAP_SWITCH_FAILED *",
+      "applicability": "現設定の自動停止候補",
+      "category": "地図切替",
+      "title": "退出後の地図切替失敗",
+      "trigger": "開始時の車体退出・停止・Nav2終端未確認、座標変換失敗、切替中に静止を失う、サービス失敗/内容不一致/例外、または切替開始から30秒。",
+      "example": "LoadMap応答欠測、初期姿勢サービス欠測、AMCL/TF不一致、costmap消去や通常設定復帰待ちが解消しない。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/exit_map_switch.py",
+          "line": 192,
+          "function": "fail_exit_map_switch",
+          "method": "request_motion_stop",
+          "argument": "'EXIT_MAP_SWITCH_FAILED ' + reason",
+          "syntactic_if_ancestors": []
+        }
+      ]
+    },
+    {
+      "code": "EXPERIMENT_TIMEOUT",
+      "applicability": "現在OFF（条件・設定）",
+      "category": "研究設定",
+      "title": "実験用の時間上限",
+      "trigger": "研究記録が活動し、experiment_timeout_sec>0の時間を超過。",
+      "example": "現在0、研究記録も未設定。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/research_ros.py",
+          "line": 127,
+          "function": "_research_tick_locked",
+          "method": "request_motion_stop",
+          "argument": "'EXPERIMENT_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.experiment_timeout_sec and time.monotonic() - c['start'] >= self.experiment_timeout_sec and (c['pending'] is None or c['pending'][0] == 'SUCCESS')",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "INPUT_INVALID *",
+      "applicability": "現設定の自動停止候補",
+      "category": "共通監視",
+      "title": "LiDAR・自己位置が無効",
+      "trigger": "経路確認中またはNav2処理中にscan/poseの受信・ヘッダ鮮度が無効。scanは1秒、poseは2秒、未来時刻許容0.1秒。",
+      "example": "scan途絶、AMCL停止、時刻ずれ。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 287,
+          "function": "watchdog_tick",
+          "method": "request_motion_stop",
+          "argument": "'INPUT_INVALID ' + ' '.join(invalid)",
+          "syntactic_if_ancestors": [
+            {
+              "test": "invalid",
+              "branch": "then"
+            },
+            {
+              "test": "not self.stop_route.verified",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "moving and (not self.stop_active)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LIFT_CLOCK_REVERSED",
+      "applicability": "現設定の自動停止候補",
+      "category": "閉扉・昇降",
+      "title": "ROS時刻が乗車開始より前",
+      "trigger": "乗車後の監視でROS時刻がarm時刻より巻き戻った。",
+      "example": "時計のリセット・時刻同期の変化。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 79,
+          "function": "tick",
+          "method": "fail",
+          "argument": "'LIFT_CLOCK_REVERSED'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "ros_now < self.armed_ros",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LIFT_DIRECTION_SEQUENCE_INVALID",
+      "applicability": "現設定の自動停止候補",
+      "category": "閉扉・昇降",
+      "title": "上下方向の推定順序が不整合",
+      "trigger": "上昇監視中に下降側の状態を受信する等、現在方向と一致しない。",
+      "example": "波形誤分類、加減速の取り違え。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 197,
+          "function": "receive",
+          "method": "fail",
+          "argument": "'LIFT_DIRECTION_SEQUENCE_INVALID'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "state == 'STOPPED_ESTIMATED'",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "state in (f'{self.direction}_ACCELERATING_ESTIMATED', f'{self.direction}_CRUISING_ESTIMATED')",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "state == f'{self.direction}_BRAKING_ESTIMATED'",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "self.phase == 'WAIT_LIFT_STOP'",
+              "branch": "then"
+            },
+            {
+              "test": "self.phase == 'WAIT_LIFT_START'",
+              "branch": "else_or_elif"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LIFT_EVALUATION_UNAVAILABLE",
+      "applicability": "現在OFF（追加軌道監視）",
+      "category": "追加軌道監視",
+      "title": "乗降中の軌道監視準備喪失",
+      "trigger": "入室後・昇降待ち・退出停止等でsweep_admission_ready=false。",
+      "example": "sweep_monitor_enabled=trueのみ。現在false。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py",
+          "line": 295,
+          "function": "lift_tick",
+          "method": "request_motion_stop",
+          "argument": "'LIFT_EVALUATION_UNAVAILABLE'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.operation_phase in ('WAIT_BOARD_STOP', 'WAIT_CLOSE', 'WAIT_LIFT_START', 'WAIT_LIFT_STOP', 'WAIT_DESTINATION', 'WAIT_REOPEN', 'WAIT_EXIT_STOP') and getattr(self, 'sweep_monitor_enabled', False) and (not self.sweep_admission_ready())",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LIFT_EXIT_AUTHORIZATION_LOST",
+      "applicability": "現設定の自動停止候補",
+      "category": "退出・停止確認",
+      "title": "退出許可の条件を喪失",
+      "trigger": "EXITING/WAIT_EXIT_STOPでcan_exit=false。IMU停止・鮮度・承認・行程期限・停止後開扉の記憶を確認。",
+      "example": "IMU不調、再閉扉による行程変更、180秒上限など。直前に別理由で停止することもある。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py",
+          "line": 335,
+          "function": "lift_tick",
+          "method": "request_motion_stop",
+          "argument": "'LIFT_EXIT_AUTHORIZATION_LOST'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not self.lift_cycle.can_exit(now, ros_now)",
+              "branch": "then"
+            },
+            {
+              "test": "self.operation_phase == 'WAIT_EXIT_STOP'",
+              "branch": "then"
+            }
+          ]
+        },
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py",
+          "line": 353,
+          "function": "lift_tick",
+          "method": "request_motion_stop",
+          "argument": "'LIFT_EXIT_AUTHORIZATION_LOST'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not self.lift_cycle.can_exit(now, ros_now)",
+              "branch": "then"
+            },
+            {
+              "test": "self.operation_phase == 'EXITING'",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LIFT_IMU_CLOCK_REVERSED",
+      "applicability": "現設定の自動停止候補",
+      "category": "IMU入力検査",
+      "title": "IMUサンプル時刻が逆転",
+      "trigger": "新しいsequenceなのにstampが前回以下。",
+      "example": "時刻逆転、異常なパケット順序。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "code": "LIFT_IMU_INDETERMINATE",
+      "applicability": "現設定の自動停止候補",
+      "category": "IMU入力検査",
+      "title": "IMUが昇降を判断できない",
+      "trigger": "calibratedでない、またはSTOPPED/UP・DOWNの加速・等速・減速以外の状態。",
+      "example": "CALIBRATING、IMU_TIMEOUT、INVALID_IMU、UNKNOWN。検出器の90秒上限もUNKNOWNになる。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 154
+        }
+      ]
+    },
+    {
+      "code": "LIFT_IMU_INVALID_TIME",
+      "applicability": "現設定の自動停止候補",
+      "category": "IMU入力検査",
+      "title": "IMUサンプル時刻の値不正",
+      "trigger": "stamp/ageが数値でない・非有限・stamp<=0・age<0。",
+      "example": "無効な時刻、未初期化データ。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 134
+        }
+      ]
+    },
+    {
+      "code": "LIFT_IMU_MISSING",
+      "applicability": "現設定の自動停止候補",
+      "category": "閉扉・昇降",
+      "title": "乗車後の新しいIMU未受信",
+      "trigger": "arm後1.5秒超、新しい有効なIMU監視パケットを受信できない。",
+      "example": "乗車前の古いパケットしかない、受信切断。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 86,
+          "function": "tick",
+          "method": "fail",
+          "argument": "'LIFT_IMU_MISSING'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.last_received is None and now - self.armed_at > self.freshness",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LIFT_IMU_PROTOCOL",
+      "applicability": "現設定の自動停止候補",
+      "category": "IMU入力検査",
+      "title": "IMU推定メッセージ形式不正",
+      "trigger": "schemaが整数1でない、monitor_id/frame_idの形式不正、generation/sequence/sample_sequenceの型不正。",
+      "example": "別ノード・異なる形式・壊れたパケット。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 125
+        },
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 132
+        }
+      ]
+    },
+    {
+      "code": "LIFT_IMU_SAMPLE_GAP",
+      "applicability": "現設定の自動停止候補",
+      "category": "IMU入力検査",
+      "title": "IMU推定の連続性喪失",
+      "trigger": "新しいパケットの受信間隔またはsample stamp差が1.5秒超。",
+      "example": "推定や生サンプルの長い欠落。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 148
+        }
+      ]
+    },
+    {
+      "code": "LIFT_IMU_SOURCE_CHANGED",
+      "applicability": "現設定の自動停止候補",
+      "category": "IMU入力検査",
+      "title": "乗車中にIMU推定の出所が変化",
+      "trigger": "monitor_id、generation、frame_idのいずれかが途中変更。",
+      "example": "IMU監視の再起動・再校正・センサframe変更。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 141
+        }
+      ]
+    },
+    {
+      "code": "LIFT_IMU_STALE",
+      "applicability": "現設定の自動停止候補",
+      "category": "閉扉・昇降",
+      "title": "IMU推定状態が古い",
+      "trigger": "一度受信後、推定の受信間隔またはサンプルの古さが1.5秒超。",
+      "example": "監視配信停止・生IMU停止・処理遅延。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 83,
+          "function": "tick",
+          "method": "fail",
+          "argument": "'LIFT_IMU_STALE'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.last_received is not None and (now - self.last_received > self.freshness or ros_now - self.last_stamp > self.freshness)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LIFT_IMU_STALE_STAMP",
+      "applicability": "現設定の自動停止候補",
+      "category": "IMU入力検査",
+      "title": "IMUサンプルが古い・未来",
+      "trigger": "stampが受信時ROS時刻より0.1秒超未来、またはサンプル古さ/付帯ageが1.5秒超。",
+      "example": "時計ずれ、キュー滞留。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "code": "LIFT_IMU_UNAVAILABLE_DURING_BOARDING",
+      "applicability": "現設定の自動停止候補",
+      "category": "入室・乗車停止",
+      "title": "入室中のIMU準備喪失",
+      "trigger": "ENTERINGまたはWAIT_BOARD_STOPでIMU監視のfresh/calibrated/有効状態を失う。",
+      "example": "入室中のIMU途絶・再校正・監視ノード再起動。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py",
+          "line": 290,
+          "function": "lift_tick",
+          "method": "request_motion_stop",
+          "argument": "'LIFT_IMU_UNAVAILABLE_DURING_BOARDING'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.operation_phase in ('ENTERING', 'WAIT_BOARD_STOP') and (not self.lift_imu_readiness.ready(now, ros_now))",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LIFT_MOTION_WITHOUT_NEW_BASELINE",
+      "applicability": "現設定の自動停止候補",
+      "category": "閉扉・昇降",
+      "title": "閉扉後の停止基準なしで動いた",
+      "trigger": "閉扉確定後の新しいSTOPPEDを受ける前に移動状態、または発進段階で期待しない移動状態を受信。",
+      "example": "閉扉確定が遅れ、加速・等速から受信した。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 174,
+          "function": "receive",
+          "method": "fail",
+          "argument": "'LIFT_MOTION_WITHOUT_NEW_BASELINE'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "state != 'STOPPED_ESTIMATED'",
+              "branch": "then"
+            },
+            {
+              "test": "state.endswith('_ACCELERATING_ESTIMATED') and self.ready_baseline",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "state == 'STOPPED_ESTIMATED'",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "self.phase == 'WAIT_LIFT_START'",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LIFT_MOVED_AFTER_STOP",
+      "applicability": "現設定の自動停止候補",
+      "category": "閉扉・昇降",
+      "title": "停止後に再移動推定",
+      "trigger": "WAIT_DESTINATION/READY_EXITでSTOPPED以外を受信。現設定の閉扉中再昇降継続はfalse。",
+      "example": "11/29の13:47試行。途中停止・再移動、または停止推定の誤り。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 220,
+          "function": "receive",
+          "method": "fail",
+          "argument": "'LIFT_MOVED_AFTER_STOP'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.allow_closed_continuation and self.phase == 'WAIT_DESTINATION' and (not self.confirmed) and (not self.was_open) and (not self.exit_door_observed_after_stop) and (previous_state == 'STOPPED_ESTIMATED') and state.endswith('_ACCELERATING_ESTIMATED') and (closed is True) and (continuation_safe is True) and (self.stop_confirmed_at is not None) and finite(door_observed_at) and (self.stop_confirmed_at < door_observed_at <= now) and (now - door_observed_at <= self.freshness) and self.fresh(now, ros_now)",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "self.phase in ('WAIT_DESTINATION', 'READY_EXIT') and state != 'STOPPED_ESTIMATED'",
+              "branch": "then"
+            },
+            {
+              "test": "self.phase == 'WAIT_LIFT_STOP'",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "self.phase == 'WAIT_LIFT_START'",
+              "branch": "else_or_elif"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LIFT_OWNER_FINISHED_BEFORE_BODY_EXIT",
+      "applicability": "現設定の自動停止候補",
+      "category": "退出・停止確認",
+      "title": "車体退出前に制御が終了扱い",
+      "trigger": "LiftCycleが活動中なのに上位制御operation_finished=true。",
+      "example": "処理状態の不整合。終了＝車体退出成功と誤認しないための防御。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py",
+          "line": 310,
+          "function": "lift_tick",
+          "method": "fail",
+          "argument": "'LIFT_OWNER_FINISHED_BEFORE_BODY_EXIT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.operation_finished",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LIFT_PREBOARD_DATA_UNAVAILABLE",
+      "applicability": "通常は先に一時待機",
+      "category": "乗車前・見送り",
+      "title": "乗車前のIMU等が準備不足",
+      "trigger": "WAIT_INITIAL_OPEN/WAIT_SKIPでIMU・評価・scan/poseの準備不足。現設定ではpreboard_wait_tickによる一時待機が先に働く。",
+      "example": "一時待機を使わない構成、または前段の判定後に条件が変化する場合。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py",
+          "line": 287,
+          "function": "lift_tick",
+          "method": "request_motion_stop",
+          "argument": "'LIFT_PREBOARD_DATA_UNAVAILABLE'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not self.lift_imu_readiness.ready(now, ros_now) or not evaluation_fresh or (not self.inputs_valid())",
+              "branch": "then"
+            },
+            {
+              "test": "self.operation_phase in ('WAIT_INITIAL_OPEN', 'WAIT_SKIP_CLOSE', 'WAIT_SKIP_OPEN') and self.entry_enabled and (not self.operation_finished)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LIFT_STOP_WITHOUT_QUALIFIED_MOTION",
+      "applicability": "現設定の自動停止候補",
+      "category": "閉扉・昇降",
+      "title": "有効な昇降の証拠なしに停止推定",
+      "trigger": "減速を確認していない、または発進から2秒未満でSTOPPEDを受信。",
+      "example": "振動を発進と誤認、短いパルス、減速の欠落。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 187,
+          "function": "receive",
+          "method": "fail",
+          "argument": "'LIFT_STOP_WITHOUT_QUALIFIED_MOTION'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not self.braking or stamp - self.motion_at < self.min_motion",
+              "branch": "then"
+            },
+            {
+              "test": "state == 'STOPPED_ESTIMATED'",
+              "branch": "then"
+            },
+            {
+              "test": "state in (f'{self.direction}_ACCELERATING_ESTIMATED', f'{self.direction}_CRUISING_ESTIMATED')",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "state == f'{self.direction}_BRAKING_ESTIMATED'",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "self.phase == 'WAIT_LIFT_STOP'",
+              "branch": "then"
+            },
+            {
+              "test": "self.phase == 'WAIT_LIFT_START'",
+              "branch": "else_or_elif"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LIFT_WAIT_TIMEOUT",
+      "applicability": "現設定の自動停止候補",
+      "category": "閉扉・昇降",
+      "title": "乗車後の通算期限超過",
+      "trigger": "乗車・車体停止確認でarmしてから180秒。閉扉・発進・停止・開扉待ち・退出完了前まで共有し、途中で延長しない。",
+      "example": "閉扉見逃し、発進未検出、開扉待ち、退出遅延。再閉扉でも期限はリセットしない。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py",
+          "line": 76,
+          "function": "tick",
+          "method": "fail",
+          "argument": "'LIFT_WAIT_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "now - self.armed_at >= self.wait_timeout",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MANUAL_STOP",
+      "applicability": "操作による停止",
+      "category": "操作",
+      "title": "停止ボタン・手動stop",
+      "trigger": "操作者が停止要求を出す。",
+      "example": "意図した停止。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py",
+          "line": 1156,
+          "function": "emergency_stop",
+          "method": "request_motion_stop",
+          "argument": "'MANUAL_STOP'",
+          "syntactic_if_ancestors": []
+        }
+      ]
+    },
+    {
+      "code": "NAV_ACCEPT_TIMEOUT",
+      "applicability": "現設定の自動停止候補",
+      "category": "Nav2・経路",
+      "title": "Nav2受付応答の期限超過",
+      "trigger": "NavigateToPose送信後3秒を超えても受付応答なし。",
+      "example": "Nav2高負荷、通信・応答処理の遅延。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 312,
+          "function": "watchdog_tick",
+          "method": "request_motion_stop",
+          "argument": "'NAV_ACCEPT_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.nav_pending and now - self.nav_request_at > self.nav_accept_timeout_sec",
+              "branch": "then"
+            },
+            {
+              "test": "self.use_door_open_check and (not (getattr(self, 'bank_enabled', False) and self.operation_phase in ('BANK_APPROACH', 'BANK_YIELDING'))) and (not (self.operation_phase == 'ENTERING' and self.entry_enabled and (self.doorway_region() == 'INSIDE'))) and (not (self.entry_door_open_committed and self.operation_phase == 'ENTERING')) and (not (self.exit_door_open_committed and self.operation_phase == 'EXITING')) and (not self.get_door_state()[1])",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "getattr(self, 'bank_enabled', False) and self.operation_phase == 'BANK_APPROACH' and getattr(self, 'bank_dynamic_doorway_occupied', lambda: False)()",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "getattr(self, 'bank_enabled', False) and self.operation_phase in ('BANK_APPROACH', 'BANK_YIELDING') and (not self.door_source_valid or self.last_door_state_time is None or now - self.last_door_state_time > self.door_state_stale_sec)",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "getattr(self, 'bank_enabled', False) and self.operation_phase in ('BANK_APPROACH', 'BANK_YIELDING') and (max((self.world_to_elevator_local(x, y)[1] for x, y in self.robot_footprint_corners(self.robot_x, self.robot_y, self.robot_yaw))) >= -0.3)",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "interval is not None and interval > self.watchdog_max_gap_sec",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "invalid",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "not self.stop_route.verified",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "moving and (not self.stop_active)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "NAV_PROFILE_UPDATE_FAILED",
+      "applicability": "現設定の自動停止候補",
+      "category": "設定切替",
+      "title": "入退室・通常設定の更新失敗",
+      "trigger": "global/local costmapやMPPI設定更新で拒否・例外・想定と違う応答。",
+      "example": "パラメーター名・型・更新拒否。通常設定への復帰時も対象。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py",
+          "line": 1371,
+          "function": "costmap_profile_callback",
+          "method": "request_motion_stop",
+          "argument": "'NAV_PROFILE_UPDATE_FAILED'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.costmap_profile_success",
+              "branch": "else_or_elif"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "NAV_PROFILE_UPDATE_TIMEOUT",
+      "applicability": "現設定の自動停止候補",
+      "category": "設定切替",
+      "title": "入退室・通常設定の更新待ち超過",
+      "trigger": "パラメーター更新要求が進行中のまま5秒を超え、次の確認呼出しがあった。",
+      "example": "global/local costmapまたはcontroller設定更新の応答不良。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py",
+          "line": 1275,
+          "function": "request_costmap_profile",
+          "method": "request_motion_stop",
+          "argument": "'NAV_PROFILE_UPDATE_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not self.stop_active",
+              "branch": "then"
+            },
+            {
+              "test": "started is not None and time.monotonic() - started > getattr(self, 'nav_profile_timeout_sec', 5.0)",
+              "branch": "then"
+            },
+            {
+              "test": "self.costmap_profile_request is not None",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "NAV_REJECTED",
+      "applicability": "現設定の自動停止候補",
+      "category": "Nav2・経路",
+      "title": "走行ゴールを拒否",
+      "trigger": "Nav2がNavigateToPoseをaccepted=falseで返した。",
+      "example": "Nav2の非稼働・受付拒否。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 454,
+          "function": "accept_navigation",
+          "method": "request_motion_stop",
+          "argument": "'NAV_REJECTED'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not handle.accepted",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "NAV_RESPONSE_EXCEPTION *",
+      "applicability": "現設定の自動停止候補",
+      "category": "Nav2・経路",
+      "title": "走行受付処理の例外",
+      "trigger": "受付応答や結果待ち登録の処理で例外。",
+      "example": "Action応答不良・通信異常。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 468,
+          "function": "accept_navigation",
+          "method": "request_motion_stop",
+          "argument": "'NAV_RESPONSE_EXCEPTION ' + str(exc)",
+          "syntactic_if_ancestors": []
+        }
+      ]
+    },
+    {
+      "code": "NAV_RESULT_EXCEPTION *",
+      "applicability": "現設定の自動停止候補",
+      "category": "Nav2・経路",
+      "title": "走行結果の異常",
+      "trigger": "結果取得で例外、または成功・中止・キャンセル以外の状態を終端結果として受信。",
+      "example": "結果応答の不正、通信例外。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 480,
+          "function": "consume_navigation_result",
+          "method": "request_motion_stop",
+          "argument": "'NAV_RESULT_EXCEPTION ' + str(exc)",
+          "syntactic_if_ancestors": []
+        }
+      ]
+    },
+    {
+      "code": "NAV_RESULT_TIMEOUT",
+      "applicability": "現設定の自動停止候補",
+      "category": "Nav2・経路",
+      "title": "走行結果の期限超過",
+      "trigger": "Nav2受付後60秒を超えて終端結果なし。入室・退出の各ゴールで監視。",
+      "example": "狭い入口で停滞、障害物、復旧動作の長期化。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 314,
+          "function": "watchdog_tick",
+          "method": "request_motion_stop",
+          "argument": "'NAV_RESULT_TIMEOUT'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.nav_active_at is not None and now - self.nav_active_at > self.goal_timeout_sec",
+              "branch": "then"
+            },
+            {
+              "test": "self.nav_pending and now - self.nav_request_at > self.nav_accept_timeout_sec",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "self.use_door_open_check and (not (getattr(self, 'bank_enabled', False) and self.operation_phase in ('BANK_APPROACH', 'BANK_YIELDING'))) and (not (self.operation_phase == 'ENTERING' and self.entry_enabled and (self.doorway_region() == 'INSIDE'))) and (not (self.entry_door_open_committed and self.operation_phase == 'ENTERING')) and (not (self.exit_door_open_committed and self.operation_phase == 'EXITING')) and (not self.get_door_state()[1])",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "getattr(self, 'bank_enabled', False) and self.operation_phase == 'BANK_APPROACH' and getattr(self, 'bank_dynamic_doorway_occupied', lambda: False)()",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "getattr(self, 'bank_enabled', False) and self.operation_phase in ('BANK_APPROACH', 'BANK_YIELDING') and (not self.door_source_valid or self.last_door_state_time is None or now - self.last_door_state_time > self.door_state_stale_sec)",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "getattr(self, 'bank_enabled', False) and self.operation_phase in ('BANK_APPROACH', 'BANK_YIELDING') and (max((self.world_to_elevator_local(x, y)[1] for x, y in self.robot_footprint_corners(self.robot_x, self.robot_y, self.robot_yaw))) >= -0.3)",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "interval is not None and interval > self.watchdog_max_gap_sec",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "invalid",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "not self.stop_route.verified",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "moving and (not self.stop_active)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "NAV_SEND_EXCEPTION *",
+      "applicability": "現設定の自動停止候補",
+      "category": "Nav2・経路",
+      "title": "走行ゴール送信の例外",
+      "trigger": "NavigateToPose送信処理で例外。届いていないと断定せず停止・取消する。",
+      "example": "Action通信やクライアントの異常。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 439,
+          "function": "submit_navigation",
+          "method": "request_motion_stop",
+          "argument": "'NAV_SEND_EXCEPTION ' + str(exc)",
+          "syntactic_if_ancestors": []
+        }
+      ]
+    },
+    {
+      "code": "NAV_TERMINAL_FAILURE *",
+      "applicability": "現設定の自動停止候補",
+      "category": "Nav2・経路",
+      "title": "Nav2が失敗・キャンセル",
+      "trigger": "自分が譲り待ちのため要求した取消を除き、ABORTED/CANCELEDで終端。入室失敗時は安全な退避処理へ進める場合がある。",
+      "example": "経路不成立、追従不能、外部からの取消。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 510,
+          "function": "consume_navigation_result",
+          "method": "request_motion_stop",
+          "argument": "'NAV_TERMINAL_FAILURE ' + str(status)",
+          "syntactic_if_ancestors": [
+            {
+              "test": "status != GoalStatus.STATUS_SUCCEEDED and (not own_bank_cancel)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "OPERATOR_TAKEOVER",
+      "applicability": "操作による停止",
+      "category": "操作",
+      "title": "自動制御から手動へ引継ぎ",
+      "trigger": "一時待機から明示の手動引継ぎを行う際、自動制御を終了状態へする。",
+      "example": "意図した引継ぎ。許可条件成立後だけ専用停止ロックを解放。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 373,
+          "function": "handoff_to_operator",
+          "method": "request_motion_stop",
+          "argument": "'OPERATOR_TAKEOVER'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not self.stop_active",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "OWNER_STOPPED",
+      "applicability": "既存停止への連動",
+      "category": "連動状態",
+      "title": "上位停止を昇降状態へ反映",
+      "trigger": "既にstop_activeのとき活動中のLiftCycleをFAULTへ。",
+      "example": "独立した最初の停止原因ではない。最初の原因はsafety.reasonを見る。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py",
+          "line": 275,
+          "function": "lift_tick",
+          "method": "fail",
+          "argument": "'OWNER_STOPPED'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.lift_cycle.active and self.lift_cycle.phase != 'FAULT'",
+              "branch": "then"
+            },
+            {
+              "test": "self.stop_active",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PLANNER_RESPONSE_EXCEPTION *",
+      "applicability": "現設定の自動停止候補",
+      "category": "Nav2・経路",
+      "title": "経路受付処理の例外",
+      "trigger": "ComputePathToPose受付応答の取得に失敗。",
+      "example": "planner応答の例外。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py",
+          "line": 3760,
+          "function": "path_goal_response_callback",
+          "method": "request_motion_stop",
+          "argument": "'PLANNER_RESPONSE_EXCEPTION ' + str(exc)",
+          "syntactic_if_ancestors": []
+        }
+      ]
+    },
+    {
+      "code": "PLANNER_RESULT_EXCEPTION *",
+      "applicability": "現設定の自動停止候補",
+      "category": "Nav2・経路",
+      "title": "経路結果処理の例外",
+      "trigger": "ComputePathToPoseの結果取得に失敗。",
+      "example": "planner結果の例外。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py",
+          "line": 3825,
+          "function": "path_result_callback",
+          "method": "request_motion_stop",
+          "argument": "'PLANNER_RESULT_EXCEPTION ' + str(exc)",
+          "syntactic_if_ancestors": []
+        }
+      ]
+    },
+    {
+      "code": "PLANNER_SEND_EXCEPTION *",
+      "applicability": "現設定の自動停止候補",
+      "category": "Nav2・経路",
+      "title": "経路要求送信の例外",
+      "trigger": "ComputePathToPoseの送信時に例外。",
+      "example": "planner Action通信異常。単なる経路なしは乗車見送りと区別。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py",
+          "line": 3732,
+          "function": "check_path_then_send_goal",
+          "method": "request_motion_stop",
+          "argument": "'PLANNER_SEND_EXCEPTION ' + str(exc)",
+          "syntactic_if_ancestors": []
+        }
+      ]
+    },
+    {
+      "code": "PREBOARD_DATA_LOST_DURING_NAVIGATION",
+      "applicability": "現設定の自動停止候補",
+      "category": "乗車前・見送り",
+      "title": "データ待ちへ移れない走行状態",
+      "trigger": "乗車前の入力不足を一時待機へ移す際、未終端の走行ゴールがある。",
+      "example": "走行中なのに自動復帰可能な待機へ移行しようとした。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py",
+          "line": 233,
+          "function": "preboard_wait_tick",
+          "method": "request_motion_stop",
+          "argument": "'PREBOARD_DATA_LOST_DURING_NAVIGATION'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.navigation_unresolved()",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PREBOARD_WAIT_BODY_NOT_OUTSIDE",
+      "applicability": "現設定の自動停止候補",
+      "category": "乗車前・見送り",
+      "title": "待機位置がドア外ではない",
+      "trigger": "乗車前の入力待ちへ移行・維持する際、有効な姿勢で車体領域がOUTSIDEでない。",
+      "example": "ドアをまたぐ・かご内、またはそのように推定された。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py",
+          "line": 236,
+          "function": "preboard_wait_tick",
+          "method": "request_motion_stop",
+          "argument": "'PREBOARD_WAIT_BODY_NOT_OUTSIDE'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "self.input_health()['pose']['valid'] and self.doorway_region() != 'OUTSIDE'",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SHUTDOWN",
+      "applicability": "操作による停止",
+      "category": "操作",
+      "title": "活動中の制御終了",
+      "trigger": "乗降・走行などを所有している制御へ終了要求。何も所有しない待機ノードの終了は新しい停止ロックを発行しない。",
+      "example": "Ctrl+C、GUIの制御終了。異常停止と区別。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py",
+          "line": 4395,
+          "function": "restore_costmap_profile_on_shutdown",
+          "method": "request_motion_stop",
+          "argument": "'SHUTDOWN'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not passive",
+              "branch": "then"
+            }
+          ]
+        },
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py",
+          "line": 4390,
+          "function": "restore_costmap_profile_on_shutdown",
+          "method": "fail",
+          "argument": "'SHUTDOWN'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "node.lift_cycle.phase != 'FAULT'",
+              "branch": "then"
+            },
+            {
+              "test": "getattr(node, 'lift_cycle_enabled', False) and node.lift_cycle.active",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "STOP_ROUTE_UNVERIFIED *",
+      "applicability": "現設定の自動停止候補",
+      "category": "共通監視",
+      "title": "停止経路を未確認",
+      "trigger": "経路確認中・ゴール送信中・走行中にtwist_muxの停止入力・永続ロック・設定照会を確認できなくなった。照会1秒超、最終成功3秒超等。",
+      "example": "mux停止、サービス欠測、優先度・timeoutの不一致。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 285,
+          "function": "watchdog_tick",
+          "method": "request_motion_stop",
+          "argument": "'STOP_ROUTE_UNVERIFIED ' + self.stop_route.reason",
+          "syntactic_if_ancestors": [
+            {
+              "test": "not self.stop_route.verified",
+              "branch": "then"
+            },
+            {
+              "test": "moving and (not self.stop_active)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SWEEP_EVALUATION_TIMEOUT",
+      "applicability": "現在OFF（追加軌道監視）",
+      "category": "追加軌道監視",
+      "title": "軌道評価の配信途絶",
+      "trigger": "走行開始猶予1.5秒後、評価なし/0.6秒超古い。",
+      "example": "現在false。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/sweep_protocol.py",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "code": "SWEEP_EVALUATION_UNAVAILABLE",
+      "applicability": "現在OFF（追加軌道監視）",
+      "category": "追加軌道監視",
+      "title": "軌道評価が判断不能",
+      "trigger": "判断不能が0.5秒以上継続。",
+      "example": "現在false。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/sweep_protocol.py",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "code": "SWEEP_FAR_BLOCKED_PERSISTENT",
+      "applicability": "現在OFF（追加軌道監視）",
+      "category": "追加軌道監視",
+      "title": "遠方障害が解消しない",
+      "trigger": "再計画猶予中の遠方BLOCKEDが3秒継続。",
+      "example": "現在false。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/sweep_protocol.py",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "code": "SWEEP_GOAL_BLOCKED",
+      "applicability": "現在OFF（追加軌道監視）",
+      "category": "追加軌道監視",
+      "title": "目標で車体が収まらない",
+      "trigger": "有効な観測でGOAL_BODY系のBLOCKED評価。",
+      "example": "現在false。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/sweep_protocol.py",
+          "line": 102
+        }
+      ]
+    },
+    {
+      "code": "SWEEP_MONITOR_RESTARTED",
+      "applicability": "現在OFF（追加軌道監視）",
+      "category": "追加軌道監視",
+      "title": "軌道監視ノードの再起動",
+      "trigger": "走行中に評価器boot_idが変化。",
+      "example": "sweep_monitor_enabled=trueのみ。現在false。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/sweep_protocol.py",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "code": "SWEEP_NEAR_PATH_BLOCKED",
+      "applicability": "現在OFF（追加軌道監視）",
+      "category": "追加軌道監視",
+      "title": "近い経路に障害",
+      "trigger": "走行軌道の近傍0.65m以内で影響を検出。",
+      "example": "現在false。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/sweep_protocol.py",
+          "line": 133
+        }
+      ]
+    },
+    {
+      "code": "WATCHDOG_DELAY",
+      "applicability": "現設定の自動停止候補",
+      "category": "共通監視",
+      "title": "監視周期の遅延",
+      "trigger": "走行等の処理中にwatchdogの実行間隔が0.5秒を超えた。設定周期は0.1秒。",
+      "example": "高負荷、重いコールバック、OSの遅延。",
+      "sites": [
+        {
+          "file": "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py",
+          "line": 289,
+          "function": "watchdog_tick",
+          "method": "request_motion_stop",
+          "argument": "'WATCHDOG_DELAY'",
+          "syntactic_if_ancestors": [
+            {
+              "test": "interval is not None and interval > self.watchdog_max_gap_sec",
+              "branch": "then"
+            },
+            {
+              "test": "invalid",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "not self.stop_route.verified",
+              "branch": "else_or_elif"
+            },
+            {
+              "test": "moving and (not self.stop_active)",
+              "branch": "then"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

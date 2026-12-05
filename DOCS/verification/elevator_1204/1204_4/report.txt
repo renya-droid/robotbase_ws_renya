@@ -1,0 +1,67 @@
+2026-12-05調査: 12月4日最後の1204_4で入室しなかった理由
+時刻はJST。対象21:18:15.282～21:25:59.334、464.053秒。
+
+結論
+
+今回はEV2のドア外接近点へ到着した。接近中の譲り停止はなく、Nav2はSUCCEEDED。
+停止原因は、到着後の入室開始前にBANK_OPEN_RECONFIRM_TIMEOUTが発動したこと。
+接近点到着から90.408秒後に停止保持となり、入室用の目標は一度も送られていない。
+
+終了直前には開扉確定が得られており、「開扉確定が全くない」ケースではない。
+開扉判定が断続的に変化して起動条件の安定確認を完了できず、最後の開扉確定中に
+90秒の打切りが先に発動した。タイムアウト判定は入室開始判定より先に実行される。
+
+時系列（イベント内stamp_ros）
+
+21:22:18.665 WP10へ移動開始。goal=(2.82, 7.88, 2.79rad)。
+21:22:36.532 WP10 reached by Nav2。
+21:22:36.565 waypoint到着要求をエレベーター制御が受理。
+21:23:23.412 EV2を選択、source=door_callback。
+21:23:23.709 bank_approach目標(2.225052, 10.033521)を要求。
+21:23:44.293 Nav2終端: result_status=4(SUCCEEDED)、error_code=0。
+21:23:44.296 EV2前へ到達、READY_TO_BOARD / WAIT_START。
+21:25:10.707～11.206 EV2のconfirmed_open=1。ただし11.306でBLOCKEDへ戻る。
+21:25:13.306 再びconfirmed_open=1。この後も停止をまたいでOPENが継続。
+21:25:13.703 周期状態では全起動チェックtrue、ただしstable=false。
+21:25:14.701 BANK_OPEN_RECONFIRM_TIMEOUT、STOP_LATCHEDへ遷移。
+21:25:14.704 NG_SAFETY_STOPを配信。その後の追従側stop要求は停止の原因ではなく後続。
+21:25:55.725 SHUTDOWN要求。
+
+開扉確認と安定確認
+
+到着～停止のEV2判定904件: CLOSED=858、OPEN=41、BLOCKED=5。
+confirmed_open=1は20件、inputs_valid=0は0件。
+1回目の確定は約0.6秒後に解除された。2回目は21:25:13.306から続いていたが、
+90秒の上限に達して停止した。停止後にもconfirmed_open=1の通知が続いた。
+
+lift_startup_snapshotは、開扉に加えIMU、Nav2終端、他者の走行なし、停止経路、
+出発地図、入力、車体OUTSIDE、静止等が揃った状態を安定確認する。
+lift_startup_settle_secのソース既定値は1.0秒。今回の設定に上書きはない。
+主制御周期は0.5秒。開扉の1秒確定とは別に全条件の安定確認がある。
+
+到着後の周期状態でfalseだったチェックはdoor_openが89件、body_stoppedが1件。
+IMU等の他のチェックは、その待機区間の周期記録ではtrueだった。
+21:25:13.703時点では全項目trueだが、安定時間の確認中でready=falseだった。
+
+main_loopはbank_tickを先に実行し、その後maybe_start_on_closed_doorを実行する。
+bank_tickがREADY_TO_BOARDの90秒超過を先に停止保持へ変えると、同じ周期の
+maybe_start_on_closed_doorはstop_activeを見て何も開始しない。
+今回の問題箇所は、入室待ちの90秒上限と、開扉成立時の安定確認・判定順の組合せ。
+上限を変えれば必ず入室完了する、というところまではこの記録では検証していない。
+
+前回修正の反映
+
+・ドア外の接近は最後まで成功し、bank_yield_requestedは0件。
+・WP10は後方へ50cm移した(2.818894, 7.876396)で実際に要求されている。
+・実行manifestはrun_6gra_aa9、current_2cars。
+・bank_ros、motion_watchdog、lift_cycle_rosの現在SHA256はmanifest記録と一致。
+・入室用mode=entryのNav2要求、候補評価、乗車、昇降は記録されていない。
+  唯一の/elevator_navigation_goalはドア外へのbank_approachである。
+
+範囲・成果物
+
+原本MCAPをオフライン読出し。原本SHA256はsummary.jsonに保存。
+analyze.pyで抽出・集計・ソース照合・waypointログ抽出を再現できる。
+records.json / findings.json / navigation_logs.txt / analysis.logを参照。
+ROS/DDS初期化、bag配信、制御指令、設定・制御ソース変更はしていない。
+「CLOSED」は認識結果であり、現地で扉が閉じていたことの真値とは区別する。

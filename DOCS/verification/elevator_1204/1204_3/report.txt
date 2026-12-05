@@ -1,0 +1,68 @@
+2026-12-04 最新1204_3のエレベーター動作確認
+時刻はJST。原本20:44:12.889～20:52:13頃、約480.71秒。
+
+結論
+
+EV3の開扉確定を通知コールバックで受理し、EV3前の接近目標をNav2へ送信できた。
+前回の「開扉通知を取りこぼして到着かごを選べない」箇所は通過した。
+その約1.1秒後に開口付近の障害物判定が成立し、接近を取り消して譲り待ちへ移った。
+以後、開扉を再確定できず待機が継続し、SHUTDOWNで終了した。入室は未開始。
+
+時系列（イベントのstamp_rosを基準、表記はミリ秒へ丸め）
+
+20:49:47.037 waypoint到着要求を制御が受理。
+20:49:47.492 WAIT_ARRIVAL、2基の開扉監視。
+20:50:45.418 EV3の到着側幾何・経路を紐付け。
+20:50:45.434 bank_arrival_selected、selected_id=3、source=door_callback。
+20:50:45.507 Nav2へbank_approach目標(1.325052, 6.383521)を要求。
+20:50:45.572 Nav2受付。
+20:50:46.598 「降車者・開口の障害物を検出：接近目標を取消し、ドア外で譲ります」。
+20:50:46.605 bank_yield_requested。ここではdoor=CLOSED、車体位置はOUTSIDE。
+20:50:46.607 cancel_requested。
+20:50:46.622 cancel_response、return_code=0、対象goal一致。
+20:50:46.682 nav_terminal_result、result_status=5(CANCELED)、error_code=0。
+20:50:46.689 取消終端を受理し、bank stage=YIELD_WAIT。
+20:51:59.995 最終の周期状態はBANK_YIELDING / YIELD_WAIT、selected_id=3。
+20:52:00.836 shutdown_requested、同.847にshutdown_complete。
+
+目標の区別
+
+/elevator_navigation_goalは1件だが、modeはbank_approach。
+これはかご内部への入室目標ではなく、EV3のドア外接近点への目標。
+本体のENTERING遷移、内部候補評価、入室用mode=entryの送信はない。
+nav_requestedイベント内の一時的phase=ENTERINGを入室開始と取り違えない。
+要求後は直ちにBANK_APPROACHへ戻っている。
+最後のlift_cycleはIDLE / NOT_BOARDED。
+
+譲り待ちが終わらなかった条件
+
+bankの再開条件は、開口付近の障害物なし、新鮮な開扉確定、他者の走行なし、
+車体静止等が一定時間揃うこと。今回、譲り開始から終了までは約74.23秒。
+この間のEV3の判定は743件中CLOSED=642、BLOCKED=100、OPEN=1。
+confirmed_open=1は0件、inputs_valid=0も0件。
+よって、少なくとも開扉再確定がないため再開条件を満たせなかった。
+90秒のBANK_YIELD_TIMEOUTに達する前にSHUTDOWNで終了している。
+
+停止の性質
+
+Nav2自体の経路失敗・異常終了ではなく、制御が取消を要求してNav2がCANCELEDを返した。
+最終周期状態のstop_latched=false、reason=null。今回の途中停止は譲り待ちであり、
+前回のBANK_ARRIVAL_TIMEOUTによる停止保持とは異なる。
+入力のscan/pose、停止mux確認は最終状態でも有効だった。
+
+障害物の正体
+
+コードは、開口付近の領域で静的地図の壁近傍を除いたLiDAR点が閾値以上なら
+bank_dynamic_doorway_occupied=trueとする。人物を識別しているわけではない。
+今回その条件が接近中に成立したことはイベントで確認できるが、人、物、閉じた扉、
+地図と観測のずれ等のどれを拾ったかは、今回の状態・通知集計では未分離。
+扉のCLOSED判定も、物理扉の真値を直接保証するものではない。
+
+反映確認・方法
+
+実行manifestはrun_7chsc2e7、profile=current_2cars。
+elevator_bank_ros.pyとelevator_bank.pyの現在SHA256はmanifestと一致。
+bank_arrival_selectedのsource=door_callbackも、新しい修正で追加したイベント。
+原本MCAPのSHA256はsummary.jsonに保存。
+analyze.pyでオフライン読出し・集計を再現できる。
+ROS/DDS初期化、bag配信、制御指令、制御コード・設定の変更はしていない。

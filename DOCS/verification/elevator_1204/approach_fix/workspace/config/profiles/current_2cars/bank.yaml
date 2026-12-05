@@ -1,0 +1,72 @@
+# IDは既存5基設定を維持: EV2=B（現在使用中）、EV3=C（下隣の廊下側）。
+# 物理号機番号ではありません。Cは画像推定値です。
+elevators:
+- id: 2
+  door_topic: /elevator_bank/door_ev2
+  approach:
+  - 2.225052
+  - 10.033521
+  - 2.831009
+  arrival_geometry_file: arrival.local.yaml
+  arrival_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1121way.yaml
+  parameters:
+    door_left_x: 0.717526245117
+    door_left_y: 9.917693328857
+    door_right_x: 1.066542434692
+    door_right_y: 11.005068969727
+    elevator_inside_sign: 1.0
+    elevator_local_x_min: -1.03
+    elevator_local_x_max: 1.04
+    elevator_local_y_min: 0.29
+    elevator_local_y_max: 1.77
+    use_elevator_polygon: true
+    elevator_polygon_x:
+    - 0.928071784973
+    - -0.494342041016
+    - -1.06005115509
+    - 0.262468147278
+    elevator_polygon_y:
+    - 11.53606338501
+    - 11.925830078125
+    - 10.009070587158
+    - 9.602015686035
+    use_door_front_forbidden: true
+    door_front_local_x_min: -0.55
+    door_front_local_x_max: 0.55
+    door_front_local_y_min: 0.0
+    door_front_local_y_max: 0.6
+- id: 3
+  door_topic: /elevator_bank/door_ev3
+  approach:
+  - 1.325052
+  - 6.383521
+  - 2.831009
+  arrival_geometry_file: arrival_C.yaml
+  arrival_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1121way.yaml
+  parameters:
+    door_left_x: -0.182474
+    door_left_y: 6.267693
+    door_right_x: 0.166542
+    door_right_y: 7.355069
+    elevator_inside_sign: 1.0
+    elevator_local_x_min: -1.03
+    elevator_local_x_max: 1.04
+    elevator_local_y_min: 0.29
+    elevator_local_y_max: 1.77
+    use_elevator_polygon: true
+    elevator_polygon_x:
+    - 0.028072
+    - -1.394342
+    - -1.960051
+    - -0.637532
+    elevator_polygon_y:
+    - 7.886063
+    - 8.27583
+    - 6.359071
+    - 5.952016
+    use_door_front_forbidden: true
+    door_front_local_x_min: -0.55
+    door_front_local_x_max: 0.55
+    door_front_local_y_min: 0.0
+    door_front_local_y_max: 0.6
+wait_timeout_sec: 90.0

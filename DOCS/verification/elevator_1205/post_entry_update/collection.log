@@ -1,0 +1,4 @@
+
+=========================== short test summary info ============================
+SKIPPED [1] DOCS/verification/elevator_1205/post_entry_update/workspace/src/elevator_space_navigation/test/test_research_comparison.py:22: 実機用配布には卒論リプレイ用analysis/thesis_comparisonを含めていません
+no tests collected in 1.72s

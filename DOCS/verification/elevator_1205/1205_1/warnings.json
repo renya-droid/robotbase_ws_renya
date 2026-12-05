@@ -1,0 +1,47 @@
+[
+  {
+    "node": "controller_server",
+    "message": "Failed to make progress",
+    "count": 2
+  },
+  {
+    "node": "controller_server",
+    "message": "[follow_path] [ActionServer] Aborting handle.",
+    "count": 2
+  },
+  {
+    "node": "controller_server",
+    "message": "No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded goal_checker . This warning will appear once.",
+    "count": 1
+  },
+  {
+    "node": "controller_server",
+    "message": "No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.",
+    "count": 1
+  },
+  {
+    "node": "ekf_node",
+    "message": "Failed to meet update rate! Took 0.19163036899999999485seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.",
+    "count": 1
+  },
+  {
+    "node": "ekf_node",
+    "message": "Failed to meet update rate! Took 0.30992344599999999133seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.",
+    "count": 1
+  },
+  {
+    "node": "ekf_node",
+    "message": "Failed to meet update rate! Took 0.21392219400000000995seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.",
+    "count": 1
+  },
+  {
+    "node": "ekf_node",
+    "message": "Failed to meet update rate! Took 0.32069749699999999804seconds. Try decreasing the rate, limiting sensor output frequency, or limiting the number of sensors.",
+    "count": 1
+  },
+  {
+    "node": "controller_server",
+    "message": "Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 6.4863 Hz.",
+    "count": 1
+  }
+]

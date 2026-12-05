@@ -1,0 +1,14 @@
+{
+  "controller_source": "/home/koko-chan-nuc/kuwa_ws2/build/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py",
+  "wait_timeout_sec": 0.0,
+  "mux": {
+    "velocity_topic": "/cmd_vel_stop",
+    "lock_topic": "/elevator_safety_stop",
+    "priority": 254,
+    "velocity_timeout_sec": 0.5,
+    "lock_timeout_sec": 0.0,
+    "manual_topic": "/cmd_vel_teleop",
+    "manual_priority": 255
+  },
+  "all_applied_hashes_match": true
+}

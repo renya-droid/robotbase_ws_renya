@@ -1,0 +1,22 @@
+[
+  {
+    "node": "controller_server",
+    "message": "No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded goal_checker . This warning will appear once.",
+    "count": 1
+  },
+  {
+    "node": "controller_server",
+    "message": "No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.",
+    "count": 1
+  },
+  {
+    "node": "planner_server",
+    "message": "No planners specified in action call. Server will use only plugin GridBased  in server. This warning will appear once.",
+    "count": 1
+  },
+  {
+    "node": "koko_waypoint_follower",
+    "message": "Elevator cycle failed: NG_SAFETY_STOP; no next waypoint will be sent",
+    "count": 1
+  }
+]

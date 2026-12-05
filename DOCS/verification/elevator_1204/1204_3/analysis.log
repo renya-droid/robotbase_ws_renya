@@ -1,0 +1,3 @@
+Navigation modes: {'bank_approach': 1}
+Yield wait seconds: 74.23155188560486
+Doors during yield: {2: {'count': 742, 'raw_counts': {'CLOSED': 726, 'BLOCKED': 16}, 'confirmed_open': 0, 'invalid_inputs': 0}, 3: {'count': 743, 'raw_counts': {'CLOSED': 642, 'OPEN': 1, 'BLOCKED': 100}, 'confirmed_open': 0, 'invalid_inputs': 0}}

@@ -1,0 +1,52 @@
+{
+  "bag": "1204_1",
+  "start": 1796376378.0,
+  "duration": 21.0,
+  "checks": 1046,
+  "healthy": 994,
+  "max_healthy_run_sec": 19.93325138092041,
+  "failures": {
+    "TF ('map', 'robot/odom') is missing or not updating": 3,
+    "Lookup would require extrapolation at time 1796376378.065067, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]": 1,
+    "Lookup would require extrapolation at time 1796376378.087378, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]": 1,
+    "Lookup would require extrapolation at time 1796376378.119334, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]": 1,
+    "Lookup would require extrapolation at time 1796376378.149513, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]": 1,
+    "Lookup would require extrapolation at time 1796376378.152468, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]": 1,
+    "Lookup would require extrapolation into the past": 43,
+    "scan robot/lidar_link has no fresh transformable sample: Lookup would require extrapolation into the past": 1
+  },
+  "examples": {
+    "TF ('map', 'robot/odom') is missing or not updating": {
+      "t": 1796376378.0192606,
+      "reason": "TF ('map', 'robot/odom') is missing or not updating"
+    },
+    "Lookup would require extrapolation at time 1796376378.065067, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]": {
+      "t": 1796376378.0650666,
+      "reason": "Lookup would require extrapolation at time 1796376378.065067, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]"
+    },
+    "Lookup would require extrapolation at time 1796376378.087378, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]": {
+      "t": 1796376378.087378,
+      "reason": "Lookup would require extrapolation at time 1796376378.087378, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]"
+    },
+    "Lookup would require extrapolation at time 1796376378.119334, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]": {
+      "t": 1796376378.1193342,
+      "reason": "Lookup would require extrapolation at time 1796376378.119334, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]"
+    },
+    "Lookup would require extrapolation at time 1796376378.149513, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]": {
+      "t": 1796376378.149513,
+      "reason": "Lookup would require extrapolation at time 1796376378.149513, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]"
+    },
+    "Lookup would require extrapolation at time 1796376378.152468, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]": {
+      "t": 1796376378.1524677,
+      "reason": "Lookup would require extrapolation at time 1796376378.152468, but only time 1796376379.039219 is in the buffer, when looking up transform from frame [robot/odom] to frame [map]"
+    },
+    "Lookup would require extrapolation into the past": {
+      "t": 1796376378.152638,
+      "reason": "Lookup would require extrapolation into the past.  Requested time 1796376378.152638 but the earliest data is at time 1796376379.039219, when looking up transform from frame [robot/odom] to frame [map]"
+    },
+    "scan robot/lidar_link has no fresh transformable sample: Lookup would require extrapolation into the past": {
+      "t": 1796376379.052551,
+      "reason": "scan robot/lidar_link has no fresh transformable sample: Lookup would require extrapolation into the past.  Requested time 1796376378.641565 but the earliest data is at time 1796376379.039219, when looking up transform from frame [robot/lidar_link] to frame [map]"
+    }
+  }
+}

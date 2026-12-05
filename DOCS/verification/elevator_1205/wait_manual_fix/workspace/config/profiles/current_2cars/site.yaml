@@ -1,0 +1,13 @@
+# Cの座標は既存5基案の画像推定値。実測確認済みとはしない。
+# 地図・出発waypoint・到着waypointはcurrentと同じ。bankでも全号機の経路一致を検査。
+robot_workspace: ~/robotbase_ws_renya
+ros_domain_id: 54
+destination_floor: ''
+measurements_reviewed: false
+mux_config: ~/robotbase_ws_renya/params/real/twist_mux.yaml
+departure_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1018.yaml
+departure_wait_waypoint_number: 10
+arrival_waypoint_file: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1121way.yaml
+elevator_mode: bank
+allow_unreviewed_trial: true
+require_human_destination: false

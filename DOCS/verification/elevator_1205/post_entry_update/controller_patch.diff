@@ -1,0 +1,687 @@
+--- a/src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py
++++ b/src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py
+@@ -55,9 +55,10 @@
+ from .observation import ScanEvidence
+ from .controller_weights import ControllerWeightProfile
+ from .exiting_yield_ros import ExitingYieldLink
+-
+-
+-class ElevatorEntryMapDiff(ExitingYieldLink, ControllerWeightProfile, BoardingAdmission, ArrivalMapHandoff, ElevatorBankLink, ResearchLink, WaypointCycleLink, LiftCycleLink, ObservationGuard, MotionWatchdog, InputHealthMixin, ExitMapSwitch, Node):
++from .post_entry_update import PostEntryUpdate
++
++
++class ElevatorEntryMapDiff(PostEntryUpdate, ExitingYieldLink, ControllerWeightProfile, BoardingAdmission, ArrivalMapHandoff, ElevatorBankLink, ResearchLink, WaypointCycleLink, LiftCycleLink, ObservationGuard, MotionWatchdog, InputHealthMixin, ExitMapSwitch, Node):
+ 
+     def __init__(self):
+         super().__init__('elevator_entry_map_diff')
+@@ -686,6 +687,7 @@
+         self.setup_research()
+         self.setup_boarding_admission()
+         self.setup_exiting_yield()
++        self.setup_post_entry_update()
+         if self.entry_enabled:
+             self.research_begin()
+         self.publish_geometry_markers()
+@@ -926,6 +928,11 @@
+             'finished': bool(self.operation_finished),
+             'door': self.door_raw_state,
+             'door_confirmed_open': bool(self.door_confirmed_open),
++            'post_entry_update': dict(
++                enabled=getattr(self, 'post_entry_update_enabled', False),
++                pending=getattr(self, 'post_entry_pending', False),
++                driving=getattr(self, 'post_entry_driving', False),
++                reason=getattr(self, 'post_entry_reason', 'DISABLED')),
+             'goal_x': self.current_goal_x,
+             'goal_y': self.current_goal_y,
+             'status': self.last_status_text,
+@@ -4071,6 +4078,9 @@
+         self.stop_route.poll()
+         if not self.stop_route.verified:
+             return False
++        if getattr(self, 'post_entry_driving', False):
++            # An adjustment abort must not start an automatic trip back outside.
++            return False
+         region = self.doorway_region()
+         if region == 'UNKNOWN':
+             return False
+@@ -4182,6 +4192,8 @@
+                         self.operation_phase = 'WAIT_BOARD_STOP'
+                         self.lift_board_wait_at = time.monotonic()
+                         self.reset_lift_body_quiet()
++                    if getattr(self, 'post_entry_arrived', None):
++                        self.post_entry_arrived(mode, x, y)
+                     self.door_close_wait_start_time = now
+                     self.door_reopen_wait_start_time = None
+                     self.door_reopen_confirmed_at = None
+@@ -4238,6 +4250,10 @@
+             return
+         if self.entry_enabled and not self.inputs_valid():
+             self.publish_status('入力待ち：' + json.dumps(self.input_health(), ensure_ascii=False))
++            return
++
++        if getattr(self, 'post_entry_update_pending', lambda: False)():
++            self.post_entry_update_tick()
+             return
+ 
+         if not self.elevator_geometry_valid:
+--- a/src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py
++++ b/src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py
+@@ -82,6 +82,8 @@
+         return time.monotonic(), self.get_clock().now().nanoseconds / 1e9
+ 
+     def reset_lift_cycle(self):
++        if getattr(self, 'reset_post_entry_update', None):
++            self.reset_post_entry_update()
+         self.lift_cycle = LiftCycle(self.lift_imu_freshness_sec, self.lift_wait_timeout_sec,
+                                     self.lift_min_motion_sec, self.lift_stop_hold_sec,
+                                     exit_door_after_stop=self.lift_exit_door_after_imu_stop,
+@@ -306,6 +308,8 @@
+             if now - self.lift_board_wait_at > self.lift_wait_timeout_sec:
+                 self.request_motion_stop('BOARD_BODY_STOP_TIMEOUT')
+             elif self.inputs_valid() and self.doorway_region() == 'INSIDE' and self.lift_body_stopped(now, ros_now):
++                if getattr(self, 'post_entry_update_pending', lambda: False)():
++                    return
+                 self.lift_cycle.arm(now, ros_now)
+                 self.operation_phase = self.lift_cycle.phase
+                 self.publish_status('乗車・車体停止を確認：新しいIMUで静止・発進を待ちます'
+--- a/src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py
++++ b/src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py
+@@ -308,6 +308,7 @@
+                   and not (getattr(self, 'bank_enabled', False)
+                            and self.operation_phase in ('BANK_APPROACH','BANK_YIELDING'))
+                   and not (self.operation_phase=='ENTERING' and self.entry_enabled
++                           and not getattr(self, 'post_entry_driving', False)
+                            and self.doorway_region()=='INSIDE')
+                   and not (self.entry_door_open_committed
+                            and self.operation_phase == 'ENTERING')
+@@ -392,13 +393,16 @@
+     @motion_locked
+     def submit_navigation(self, x, y, mode):
+         self.stop_route.poll()
++        if mode == 'entry_adjust' and not getattr(self, 'post_entry_admission', lambda *_: False)(x, y):
++            self.safety_event('nav_admission_refused', reason='POST_ENTRY_NOT_AUTHORIZED', x=x, y=y, mode=mode)
++            return False
+         if getattr(self, 'preboard_data_waiting', False):
+             self.safety_event('nav_admission_refused', reason='PREBOARD_DATA_WAIT', x=x, y=y, mode=mode)
+             return False
+         if self.operation_phase in ('WAIT_SKIP_CLOSE', 'WAIT_SKIP_OPEN'):
+             self.safety_event('nav_admission_refused', reason='BOARDING_SKIPPED', x=x, y=y, mode=mode)
+             return False
+-        if (getattr(self, 'dynamic_controller_profile', False) and mode in ('entry', 'force_exit', 'entry_retreat')
++        if (getattr(self, 'dynamic_controller_profile', False) and mode in ('entry', 'force_exit', 'entry_retreat', 'entry_adjust')
+                 and (self.costmap_profile_state != 'entry' or self.costmap_profile_request is not None
+                      or not self.costmap_profile_success)):
+             self.safety_event('nav_admission_refused', reason='ELEVATOR_NAV_PROFILE_NOT_READY', x=x, y=y, mode=mode)
+--- a/config/profiles/current_2cars/entry.local.yaml
++++ b/config/profiles/current_2cars/entry.local.yaml
+@@ -136,6 +136,12 @@
+     door_command_topic: /elevator_test/unused_door_command
+     odom_topic: /odom
+     lift_cycle_enabled: true
++    # Re-evaluate newly visible cabin space once after entry and body stop.
++    post_entry_update_enabled: true
++    post_entry_update_window_sec: 3.0
++    post_entry_update_min_distance_m: 0.3
++    post_entry_update_max_distance_m: 0.6
++    post_entry_update_min_score_gain: 0.5
+     # 入室後の本体停止を基準に新しいIMUを待つ（閉扉観測は不要）。
+     lift_start_after_body_stop: true
+     # 退出側はIMU停止確認後に受信した開扉判定を使用する。
+--- a/src/elevator_space_navigation/elevator_space_navigation/post_entry_update.py
++++ b/src/elevator_space_navigation/elevator_space_navigation/post_entry_update.py
+@@ -0,0 +1,269 @@
++"""One optional cabin reposition after entry, before arming the lift journey."""
++import math
++
++from action_msgs.msg import GoalStatus
++from nav2_msgs.action import ComputePathToPose
++
++from .motion_watchdog import motion_locked
++from .observation import ScanEvidence
++
++
++class PostEntryUpdate:
++    def setup_post_entry_update(self):
++        defaults = dict(post_entry_update_enabled=False, post_entry_update_window_sec=3.,
++                        post_entry_update_min_distance_m=.3, post_entry_update_max_distance_m=.6,
++                        post_entry_update_min_score_gain=.5)
++        for key, default in defaults.items():
++            self.declare_parameter(key, default)
++            setattr(self, key, self.get_parameter(key).value)
++        if type(self.post_entry_update_enabled) is not bool:
++            raise ValueError('post_entry_update_enabled must be boolean')
++        for key in list(defaults)[1:]:
++            value = getattr(self, key)
++            if type(value) not in (float, int) or not math.isfinite(value) or value <= 0:
++                raise ValueError(key + ' must be finite and positive')
++        if self.post_entry_update_min_distance_m >= self.post_entry_update_max_distance_m:
++            raise ValueError('post-entry minimum distance must be below maximum')
++        if self.post_entry_update_enabled and not self.lift_cycle_enabled:
++            raise ValueError('post-entry update requires lift/IMU monitoring')
++        self.reset_post_entry_update()
++
++    def reset_post_entry_update(self):
++        self.post_entry_pending = False
++        self.post_entry_driving = False
++        self.post_entry_candidate = None
++        self.post_entry_generation = getattr(self, 'post_entry_generation', 0) + 1
++        self.post_entry_reason = 'NOT_ENTERED'
++
++    def post_entry_arrived(self, mode, x, y):
++        if not getattr(self, 'post_entry_update_enabled', False):
++            return
++        if mode == 'entry_adjust':
++            self.post_entry_driving = False
++            self.post_entry_reason = 'UPDATED'
++            self.safety_event('post_entry_update_completed', x=x, y=y)
++        elif mode == 'entry':
++            self.post_entry_pending = not bool(getattr(self, 'entry_fixed_local_pose', []))
++            self.post_entry_previous_goal = (x, y)
++            self.post_entry_arrival_at, self.post_entry_arrival_ros = self.lift_times()
++            self.post_entry_candidate = None
++            self.post_entry_generation += 1
++            self.post_entry_reason = 'WAIT_NEW_OBSERVATION' if self.post_entry_pending else 'FIXED_POSE'
++
++    def post_entry_update_pending(self):
++        return getattr(self, 'post_entry_pending', False)
++
++    def finish_post_entry_update(self, reason):
++        self.post_entry_pending = False
++        self.post_entry_candidate = None
++        self.post_entry_generation += 1
++        self.path_checking = False
++        self.post_entry_reason = reason
++        self.safety_event('post_entry_update_skipped', reason=reason)
++
++    def post_entry_ready(self):
++        now, ros = self.lift_times()
++        health = self.input_health()
++        door_stamps = [getattr(self, 'last_door_'+key+'_stamp', None) for key in ('scan','pose')]
++        return (not self.stop_active and not self.shutdown_requested
++                and self.entry_enabled and not self.operation_finished
++                and self.operation_phase == 'WAIT_BOARD_STOP'
++                and not self.navigation_unresolved() and not self.lift_cycle.active
++                and not self.lift_foreign_active_ids and self.stop_route.verified
++                and self.inputs_valid() and self.elevator_geometry_valid
++                and self.doorway_region() == 'INSIDE' and self.get_door_state()[1]
++                and all(type(s) in (float,int) and math.isfinite(s)
++                        and self.post_entry_arrival_ros < s <= ros+.1
++                        for s in door_stamps)
++                and self.lift_body_stopped(now, ros) and self.lift_imu_readiness.ready(now, ros)
++                and self.lift_imu_readiness.stamp > self.post_entry_arrival_ros
++                and all(health[k].get('stamp_sec', 0) > self.post_entry_arrival_ros
++                        for k in ('scan', 'pose'))
++                and self.nav_client.server_is_ready() and self.sweep_admission_ready()
++                and self.costmap_profile_state == 'entry' and self.costmap_profile_success
++                and self.costmap_profile_request is None
++                and (not getattr(self, 'verify_active_map', False) or self.exit_departure_map_ready()))
++
++    def post_entry_observation(self):
++        obstacles, shadows = self.get_dynamic_obstacles()
++        scan = self.candidate_scan_msg
++        stamp = scan.header.stamp.sec + scan.header.stamp.nanosec * 1e-9
++        if stamp <= self.post_entry_arrival_ros:
++            raise ValueError('PRE_ENTRY_SCAN')
++        origin = ((self.scan_origin_x, self.scan_origin_y, self.scan_origin_yaw)
++                  if self.observation_guard_enabled else (self.robot_x, self.robot_y, self.robot_yaw))
++        evidence = ScanEvidence(scan, origin, min_valid=1, min_fraction=0.)
++        return obstacles, shadows, evidence, stamp
++
++    def post_entry_pose_safe(self, x, y, yaw, observation):
++        obstacles, shadows, evidence, _ = observation
++        if (not all(math.isfinite(v) for v in (x, y, yaw))
++                or not self.is_robot_footprint_safe(x, y, yaw, obstacles, shadows)):
++            return False
++        points = list(self.sample_robot_footprint(x, y, yaw))
++        if not all(self.is_inside_elevator(px, py) for px, py in points):
++            return False
++        # The body already occupies its current footprint; beams there may be
++        # self-occluded. Newly occupied space needs explicit current ray evidence.
++        new = [(px, py) for px, py in points if
++               self.distance_from_obstacle_to_footprint(
++                   self.robot_x, self.robot_y, self.robot_yaw, px, py) > .01]
++        return not new or all(evidence.coverage(new, margin=.05) == 1)
++
++    def post_entry_score(self, x, y, obstacles):
++        local_x, local_y = self.world_to_elevator_local(x, y)
++        return min(self.distance_to_nearest_obstacle(x, y, obstacles), 1.) * 10. - abs(local_x)*3. + local_y*2.
++
++    def post_entry_admission(self, x, y):
++        candidate = getattr(self, 'post_entry_candidate', None)
++        now, _ = self.lift_times()
++        return (self.post_entry_update_pending() and candidate is not None
++                and (x, y) == candidate[:2] and self.post_entry_ready()
++                and self.post_entry_update_min_distance_m <= math.hypot(
++                    x-self.robot_x, y-self.robot_y) <= self.post_entry_update_max_distance_m
++                and now - self.post_entry_arrival_at <= self.post_entry_update_window_sec)
++
++    def select_post_entry_goal(self, observation):
++        best = self.find_best_goal(*observation[:2])
++        if best is None:
++            return None
++        yaw = self.goal_footprint_yaw()
++        old_x, old_y = self.post_entry_previous_goal
++        # Compare against the previous GOAL using the new observation,
++        # rather than trying to correct Nav2's normal arrival tolerance.
++        baseline = (self.post_entry_score(old_x, old_y, observation[0])
++                    if self.post_entry_pose_safe(old_x, old_y, yaw, observation) else None)
++        choices = [c for c in self.candidate_diagnostics['cells']
++                   if c['type'] == 'free' and c['score'] is not None
++                   and self.post_entry_update_min_distance_m <= math.hypot(
++                       c['x']-self.robot_x, c['y']-self.robot_y) <= self.post_entry_update_max_distance_m
++                   and math.hypot(c['x']-old_x, c['y']-old_y) >= self.post_entry_update_min_distance_m
++                   and (baseline is None or c['score'] >= baseline + self.post_entry_update_min_score_gain)]
++        goal = next(((c['x'], c['y']) for c in sorted(choices, key=lambda c: c['score'], reverse=True)
++                     if self.post_entry_pose_safe(c['x'], c['y'], yaw, observation)), None)
++        return goal
++
++    @motion_locked
++    def post_entry_update_tick(self):
++        if not self.post_entry_update_pending():
++            return False
++        now, _ = self.lift_times()
++        if self.stop_active or self.shutdown_requested:
++            self.finish_post_entry_update('OWNER_STOPPED')
++            return True
++        if now - self.post_entry_arrival_at > self.post_entry_update_window_sec:
++            self.finish_post_entry_update('NO_UPDATE_WITHIN_OBSERVATION_WINDOW')
++            return True
++        if not self.post_entry_ready():
++            return True
++        if self.path_checking:
++            return True
++        try:
++            observation = self.post_entry_observation()
++            goal = self.select_post_entry_goal(observation)
++            if goal is None:
++                self.finish_post_entry_update('CURRENT_POSITION_RETAINED')
++                return True
++        except ValueError:
++            self.post_entry_candidate = None
++            return True
++        previous = self.post_entry_candidate
++        self.post_entry_candidate = (*goal, observation[3], now)
++        # Confirm the same region in two distinct scans separated by >= .5 s.
++        if (previous is None or math.hypot(goal[0]-previous[0], goal[1]-previous[1]) > .1):
++            return True
++        self.post_entry_candidate = (*goal, observation[3], previous[3])
++        if observation[3] <= previous[2] or now-previous[3] < .5:
++            return True
++        if not self.path_client.server_is_ready():
++            self.finish_post_entry_update('PLANNER_UNAVAILABLE')
++            return True
++        self.path_checking = True
++        generation, epoch = self.post_entry_generation, self.motion_epoch
++        request = ComputePathToPose.Goal()
++        request.goal = self.create_goal_pose(*goal)
++        request.use_start = False
++        try:
++            future = self.path_client.send_goal_async(request)
++            future.add_done_callback(lambda f: self.post_entry_path_accepted(f, generation, epoch))
++        except Exception:
++            self.finish_post_entry_update('PLANNER_UNAVAILABLE')
++        return True
++
++    def post_entry_callback_current(self, generation, epoch):
++        return (generation == self.post_entry_generation and epoch == self.motion_epoch
++                and self.post_entry_candidate is not None
++                and self.post_entry_admission(*self.post_entry_candidate[:2]))
++
++    @motion_locked
++    def post_entry_path_accepted(self, future, generation, epoch):
++        try:
++            handle = future.result()
++            if not handle.accepted:
++                if generation == self.post_entry_generation:
++                    self.finish_post_entry_update('PATH_REJECTED')
++                return
++            if not self.post_entry_callback_current(generation, epoch):
++                handle.cancel_goal_async()
++                if generation == self.post_entry_generation:
++                    self.finish_post_entry_update('PATH_ADMISSION_CHANGED')
++                return
++            handle.get_result_async().add_done_callback(
++                lambda f: self.post_entry_path_result(f, generation, epoch))
++        except Exception:
++            if generation == self.post_entry_generation:
++                self.finish_post_entry_update('PATH_EXCEPTION')
++
++    @motion_locked
++    def post_entry_path_result(self, future, generation, epoch):
++        if generation != self.post_entry_generation:
++            return
++        if not self.post_entry_callback_current(generation, epoch):
++            self.finish_post_entry_update('PATH_ADMISSION_CHANGED')
++            return
++        try:
++            result = future.result()
++            path = result.result.path
++            if result.status != GoalStatus.STATUS_SUCCEEDED or not path.poses:
++                raise ValueError('PATH_UNAVAILABLE')
++            x, y = self.post_entry_candidate[:2]
++            self.validate_post_entry_path(path, x, y, self.post_entry_observation())
++            # submit_navigation rechecks the fresh IMU/body/door/owner gates.
++            if not self.send_nav_goal(x, y, 'entry_adjust'):
++                raise ValueError('ADMISSION_CHANGED')
++        except Exception:
++            self.finish_post_entry_update('PATH_OR_ADMISSION_UNAVAILABLE')
++            return
++        self.post_entry_pending = False
++        self.post_entry_driving = True
++        self.path_checking = False
++        self.current_goal_x, self.current_goal_y = x, y
++        self.post_entry_reason = 'UPDATING'
++        self.safety_event('post_entry_update_requested', x=x, y=y)
++        self.publish_status('入室後に確認した空き場所へ位置を調整します')
++
++    def validate_post_entry_path(self, path, x, y, observation):
++        if path.header.frame_id != 'map':
++            raise ValueError('PATH_FRAME')
++        last = (self.robot_x, self.robot_y, self.robot_yaw)
++        length = 0.
++        for pose in path.poses:
++            p, q = pose.pose.position, pose.pose.orientation
++            if not all(math.isfinite(v) for v in (p.x,p.y,q.x,q.y,q.z,q.w)) or abs(
++                    q.x*q.x+q.y*q.y+q.z*q.z+q.w*q.w-1.) > 1e-3:
++                raise ValueError('PATH_POSE')
++            yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
++            distance = math.hypot(p.x-last[0], p.y-last[1])
++            turn = math.atan2(math.sin(yaw-last[2]), math.cos(yaw-last[2]))
++            length += distance
++            if length > self.post_entry_update_max_distance_m * 1.5:
++                raise ValueError('PATH_TOO_LONG')
++            steps = max(1, math.ceil(distance/.05), math.ceil(abs(turn)/.1))
++            for i in range(steps+1):
++                t = i/steps
++                if not self.post_entry_pose_safe(last[0]+(p.x-last[0])*t,
++                        last[1]+(p.y-last[1])*t, last[2]+turn*t, observation):
++                    raise ValueError('PATH_NOT_OBSERVED_FREE_INSIDE')
++            last = p.x,p.y,yaw
++        if math.hypot(last[0]-x,last[1]-y) > .05:
++            raise ValueError('PATH_ENDPOINT')
+--- a/src/elevator_space_navigation/test/test_post_entry_update.py
++++ b/src/elevator_space_navigation/test/test_post_entry_update.py
+@@ -0,0 +1,283 @@
++"""Exercise post-entry selection and async admission without ROS/DDS."""
++from concurrent.futures import Future
++import math
++from types import SimpleNamespace as NS
++
++from action_msgs.msg import GoalStatus
++from geometry_msgs.msg import PoseStamped
++from nav_msgs.msg import Path
++from sensor_msgs.msg import LaserScan
++import pytest
++
++from elevator_space_navigation.elevator_entry_map_diff import ElevatorEntryMapDiff
++from elevator_space_navigation.lift_cycle_ros import LiftCycleLink
++from elevator_space_navigation.post_entry_update import PostEntryUpdate
++from elevator_space_navigation.observation import ScanEvidence
++from test_motion_watchdog import Harness, Goal, Nav
++from test_lift_body_stop_start import boarding_owner, odom
++
++
++class Owner(PostEntryUpdate, Harness):
++    send_nav_goal = ElevatorEntryMapDiff.send_nav_goal
++    sample_robot_footprint = ElevatorEntryMapDiff.sample_robot_footprint
++    sampled_axis_values = staticmethod(ElevatorEntryMapDiff.sampled_axis_values)
++    distance_from_obstacle_to_footprint = ElevatorEntryMapDiff.distance_from_obstacle_to_footprint
++
++    def __init__(self, monkeypatch):
++        super().__init__(monkeypatch)
++        self.lift_cycle_enabled = True
++        self.setup_post_entry_update()
++        self.post_entry_update_enabled = True
++        self.shutdown_requested = False
++        self.robot_x, self.robot_y, self.robot_yaw = 0., 1., 0.
++        self.operation_phase = 'WAIT_BOARD_STOP'
++        self.elevator_geometry_valid = True
++        self.lift_cycle = NS(active=False)
++        self.lift_foreign_active_ids = set()
++        self.lift_imu_readiness = NS(ready=lambda *a: True, stamp=self.now)
++        self.lift_times = lambda: (self.now,self.now)
++        self.lift_body_stopped = lambda *a: True
++        self.reset_lift_body_quiet = lambda: None
++        self.sweep_admission_ready = lambda: True
++        self.costmap_profile_state = 'entry'
++        self.costmap_profile_success = True
++        self.costmap_profile_request = None
++        self.path_client = Nav()
++        self.use_elevator_polygon = True
++        self.observation_guard_enabled = False
++        self.entry_fixed_local_pose = []
++        self.footprint_sample_step = .08
++        self.is_inside_elevator = lambda x,y: abs(x)<2 and 0<y<3
++        self.is_robot_footprint_safe = lambda *a: True
++        self.goal_footprint_yaw = lambda: 0.
++        self.distance_to_nearest_obstacle = lambda *a: 1.
++        self.announce = lambda *a: None
++        self.find_best_goal = self.evaluate
++        self.post_entry_arrived('entry', 0.,1.)
++        self.advance(.6)
++
++    def advance(self, dt):
++        self.now += dt
++        self.fresh()
++        self.last_door_scan_stamp = self.last_door_pose_stamp = self.now
++        self.lift_imu_readiness.stamp = self.now
++        scan = LaserScan()
++        scan.header.stamp = self.get_clock().now().to_msg()
++        scan.angle_min = -math.pi
++        scan.angle_increment = math.pi/720
++        scan.range_min,scan.range_max = .01,10.
++        scan.ranges = [5.]*1441
++        self.latest_scan = scan
++
++    def get_dynamic_obstacles(self):
++        self.candidate_scan_msg = self.latest_scan
++        return [],[]
++
++    def evaluate(self, *args):
++        self.candidate_diagnostics = dict(cells=[
++            dict(type='free',score=14.,x=.4,y=1.),
++            dict(type='unknown',score=20.,x=.5,y=1.),
++            dict(type='free',score=30.,x=2.,y=1.),
++        ])
++        return .4,1.,14.
++
++
++def path_to(x=.4, y=1.):
++    path = Path()
++    path.header.frame_id = 'map'
++    for px,py in [(0.,1.),(x,y)]:
++        p=PoseStamped(); p.pose.position.x,p.pose.position.y=px,py
++        p.pose.orientation.w=1.
++        path.poses.append(p)
++    return path
++
++
++def planning(h):
++    assert h.post_entry_update_tick()
++    assert not h.path_client.sent
++    h.advance(.6)
++    h.post_entry_update_tick()
++    assert len(h.path_client.sent)==1 and not h.nav_client.sent
++    handle = Goal()
++    h.path_client.future.set_result(handle)
++    return handle
++
++
++def result(handle,path=None,status=GoalStatus.STATUS_SUCCEEDED):
++    handle.result.set_result(NS(status=status,result=NS(path=path or path_to())))
++
++
++def test_newly_observed_space_updates_once_after_distinct_scans_and_path(monkeypatch):
++    h=Owner(monkeypatch); handle=planning(h); result(handle)
++    assert len(h.nav_client.sent)==1
++    assert h.nav_client.sent[0].pose.pose.position.x==.4
++    assert h.post_entry_driving and not h.post_entry_pending
++    assert not h.entry_door_open_committed  # Adjustment retains live door checks.
++    assert any(e['event']=='post_entry_update_requested' for e in h.events())
++    nav=Goal(); h.nav_client.future.set_result(nav)
++    nav.result.set_result(NS(status=GoalStatus.STATUS_SUCCEEDED))
++    assert h.operation_phase=='WAIT_BOARD_STOP'
++    assert not h.post_entry_driving and not h.post_entry_pending
++    assert h.post_entry_reason=='UPDATED'
++    h.advance(.6)
++    assert not h.post_entry_update_tick()
++    assert len(h.nav_client.sent)==1
++
++
++def test_same_scan_cannot_confirm_new_space(monkeypatch):
++    h=Owner(monkeypatch); h.post_entry_update_tick()
++    old=h.latest_scan
++    h.advance(.7); h.latest_scan=old
++    h.post_entry_update_tick()
++    assert not h.path_client.sent and not h.nav_client.sent
++
++
++@pytest.mark.parametrize('failure',['imu','door','old_door_stamp','body','outside','foreign','inputs','profile','stop','shutdown'])
++def test_admission_loss_while_planning_never_sends_a_drive(monkeypatch,failure):
++    h=Owner(monkeypatch); handle=planning(h)
++    if failure=='imu':h.lift_imu_readiness.ready=lambda *a:False
++    if failure=='door':h.get_door_state=lambda:('BLOCKED',False,False,{})
++    if failure=='old_door_stamp':h.last_door_scan_stamp=h.post_entry_arrival_ros-.1
++    if failure=='body':h.lift_body_stopped=lambda *a:False
++    if failure=='outside':h.doorway_region=lambda:'OUTSIDE'
++    if failure=='foreign':h.lift_foreign_active_ids={'other'}
++    if failure=='inputs':h.inputs_valid=lambda:False
++    if failure=='profile':h.costmap_profile_state='normal'
++    if failure=='stop':h.stop_active=True
++    if failure=='shutdown':h.shutdown_requested=True
++    result(handle)
++    assert not h.nav_client.sent
++
++
++def test_timeout_cannot_be_undone_by_late_planner_result(monkeypatch):
++    h=Owner(monkeypatch); handle=planning(h)
++    h.advance(4.)
++    h.post_entry_update_tick()
++    result(handle)
++    assert not h.post_entry_pending and not h.nav_client.sent
++    assert not h.stop_active
++
++
++def test_reset_discards_old_planning_generation(monkeypatch):
++    h=Owner(monkeypatch); handle=planning(h)
++    h.reset_post_entry_update();h.post_entry_arrived('entry',0.,1.)
++    result(handle)
++    assert not h.nav_client.sent and h.post_entry_pending
++
++
++def test_stop_epoch_discards_planner_result(monkeypatch):
++    h=Owner(monkeypatch); handle=planning(h);h.motion_epoch+=1
++    result(handle)
++    assert not h.nav_client.sent
++
++
++def test_stale_goal_acceptance_cancels_planner_without_motion(monkeypatch):
++    h=Owner(monkeypatch);h.post_entry_update_tick();h.advance(.6);h.post_entry_update_tick()
++    h.advance(4.);h.post_entry_update_tick();handle=Goal()
++    h.path_client.future.set_result(handle)
++    assert handle.cancel_calls==1 and not h.nav_client.sent
++
++
++@pytest.mark.parametrize('kind',['empty','aborted','frame','endpoint','outside','unknown','wall','quaternion','nan'])
++def test_unusable_path_retains_original_position(monkeypatch,kind):
++    h=Owner(monkeypatch);handle=planning(h);path=path_to()
++    if kind=='empty':path.poses.clear()
++    if kind=='frame':path.header.frame_id='odom'
++    if kind=='endpoint':path.poses[-1].pose.position.x=.2
++    if kind=='outside':h.is_inside_elevator=lambda x,y:x<.5
++    if kind=='unknown':
++        scan=h.latest_scan;scan.ranges=[float('nan')]*len(scan.ranges)
++    if kind=='wall':h.is_robot_footprint_safe=lambda *a:False
++    if kind=='quaternion':path.poses[-1].pose.orientation.w=0.
++    if kind=='nan':path.poses[-1].pose.position.x=float('nan')
++    result(handle,path,GoalStatus.STATUS_ABORTED if kind=='aborted' else GoalStatus.STATUS_SUCCEEDED)
++    assert not h.nav_client.sent and not h.stop_active
++    assert not h.post_entry_pending
++
++
++def test_unknown_and_too_distant_candidates_cannot_replace_goal(monkeypatch):
++    h=Owner(monkeypatch)
++    def no_safe(*a):
++        h.evaluate();h.candidate_diagnostics['cells'][0]['type']='unknown'
++        return 2.,1.,30.
++    h.find_best_goal=no_safe
++    h.post_entry_update_tick()
++    assert not h.path_client.sent and not h.post_entry_pending
++
++
++def test_current_position_kept_when_score_does_not_improve(monkeypatch):
++    h=Owner(monkeypatch)
++    def no_better(*a):
++        h.evaluate();h.candidate_diagnostics['cells'][0]['score']=10.
++        return .4,1.,10.
++    h.find_best_goal=no_better
++    h.post_entry_update_tick()
++    assert not h.post_entry_pending and not h.path_client.sent
++
++
++def test_original_goal_is_not_resent_to_correct_nav2_arrival_tolerance(monkeypatch):
++    h=Owner(monkeypatch)
++    h.post_entry_previous_goal=(.4,1.)
++    h.post_entry_update_tick()
++    assert not h.post_entry_pending and not h.path_client.sent
++
++
++def test_unsafe_previous_goal_can_be_replaced_by_lower_scoring_safe_space(monkeypatch):
++    h=Owner(monkeypatch)
++    safe=h.is_robot_footprint_safe
++    h.is_robot_footprint_safe=lambda x,y,*a:x>.1 and safe(x,y,*a)
++    def lower(*a):
++        h.evaluate();h.candidate_diagnostics['cells'][0]['score']=5.
++        return .4,1.,5.
++    h.find_best_goal=lower
++    h.post_entry_update_tick()
++    assert h.post_entry_candidate[:2]==(.4,1.)
++
++
++def test_fixed_boarding_pose_is_not_overwritten(monkeypatch):
++    h=Owner(monkeypatch);h.entry_fixed_local_pose=[0.,1.,0.]
++    h.post_entry_arrived('entry',0.,1.)
++    assert not h.post_entry_pending and h.post_entry_reason=='FIXED_POSE'
++
++
++def test_pre_entry_scan_does_not_count_as_new_observation(monkeypatch):
++    h=Owner(monkeypatch);h.latest_scan.header.stamp.sec=0
++    h.post_entry_update_tick()
++    assert not h.path_client.sent and h.post_entry_pending
++
++
++def test_optional_adjustment_holds_lift_arming_until_finished():
++    h=boarding_owner();h.post_entry_update_pending=lambda:True
++    for _ in range(8):h.now+=.1;odom(h)
++    assert h.operation_phase=='WAIT_BOARD_STOP' and not h.lift_cycle.active
++    h.post_entry_update_pending=lambda:False
++    h.now+=.1;odom(h)
++    assert h.operation_phase=='WAIT_LIFT_START'
++
++
++def test_unknown_adjustment_cannot_bypass_normal_navigation_gate(monkeypatch):
++    h=Harness(monkeypatch)
++    assert not h.submit_navigation(0.,1.,'entry_adjust')
++    assert not h.nav_client.sent
++
++
++def test_imu_loss_still_stops_adjustment_while_driving(monkeypatch):
++    h=boarding_owner();h.operation_phase='ENTERING'
++    h.lift_imu_readiness.ready=lambda *a:False
++    h.lift_tick()
++    assert h.stop_active
++
++
++def test_door_loss_during_adjustment_cancels_and_stops(monkeypatch):
++    h=Owner(monkeypatch);handle=planning(h);result(handle)
++    nav=Goal();h.nav_client.future.set_result(nav)
++    h.get_door_state=lambda:('BLOCKED',False,False,{})
++    h.watchdog_tick()
++    assert h.stop_active and nav.cancel_calls==1
++
++
++def test_adjustment_abort_does_not_retreat_outside(monkeypatch):
++    h=Owner(monkeypatch);h.on_entry_navigation_failure=lambda status:ElevatorEntryMapDiff.on_entry_navigation_failure(h,status)
++    handle=planning(h);result(handle);nav=Goal();h.nav_client.future.set_result(nav)
++    nav.result.set_result(NS(status=GoalStatus.STATUS_ABORTED))
++    assert h.stop_active and len(h.nav_client.sent)==1

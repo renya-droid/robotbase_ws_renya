@@ -1,0 +1,5 @@
+{
+  "controller_import": "/home/koko-chan-nuc/kuwa_ws2/build/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py",
+  "waypoint_import": "/home/koko-chan-nuc/robotbase_ws_renya/build/robotbase_waypoint/robotbase_waypoint/elevator_task.py",
+  "applied_hashes_match": true
+}

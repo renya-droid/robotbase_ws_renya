@@ -109,6 +109,24 @@ def test_atc_routes_pass_arrival_route_to_follower(workspace, monkeypatch, choic
     assert f'ARG:start_index:={start}' in result.stdout
 
 
+@pytest.mark.parametrize('departure', ['1018.yaml', '1018_ele.yaml'])
+def test_1018_elevator_routes_pass_1121_arrival_route(workspace, departure):
+    root = workspace.parents[2]
+    routes = root / 'maps_waypoints/waypoints'
+    arrival_route = routes / '1121way.yaml'
+    arrival_map = root / 'maps_waypoints/maps/1121.yaml'
+    (routes / departure).write_text('waypoints: []\n')
+    arrival_route.write_text('waypoints: []\n')
+    arrival_map.parent.mkdir()
+    arrival_map.write_text('image: 1121.pgm\n')
+    result = subprocess.run(['bash', str(workspace), 'real'], input='1\n1\n1\n\nn\n',
+                            text=True, capture_output=True)
+    assert result.returncode == 0, result.stderr
+    assert f'ARG:waypoint_file:={routes / departure}' in result.stdout
+    assert f'ARG:elevator_arrival_map_file:={arrival_map}' in result.stdout
+    assert f'ARG:elevator_arrival_waypoint_file:={arrival_route}' in result.stdout
+
+
 @pytest.mark.parametrize('departure', ['atc1', 'atc4'])
 def test_atc_routes_reject_mismatched_elevator_profile(workspace, monkeypatch, departure):
     atc_routes(workspace, departure)

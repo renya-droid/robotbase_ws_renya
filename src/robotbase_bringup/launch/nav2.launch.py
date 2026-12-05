@@ -148,6 +148,7 @@ def generate_launch_description():
             'use_sim_time': use_sim_time,
             'autostart': True,
             'node_names': ['map_server', 'amcl'],
+            'bond_timeout': 20.0,
         }],
         condition=amcl_mode,
     )

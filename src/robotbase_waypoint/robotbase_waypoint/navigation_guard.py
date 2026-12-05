@@ -1,5 +1,6 @@
 """Evidence used for bounded TF recovery and map handoff barriers."""
 
+from collections import deque
 import hashlib
 import math
 from time import monotonic
@@ -45,6 +46,7 @@ class NavigationGuard:
         self.tf_edges = {}
         self.static_tf_edges = set()
         self.scans = {}
+        self.scan_history = {}
         self.tf_retry = None
         self.tf_retry_count = 0
         self.tf_retry_index = None
@@ -90,7 +92,12 @@ class NavigationGuard:
                 self.tf_edges[key] = (ns, monotonic())
 
     def _guard_scan(self, message):
-        self.scans[message.header.frame_id] = (message.header.stamp, monotonic())
+        frame = message.header.frame_id
+        sample = (message.header.stamp, monotonic())
+        self.scans[frame] = sample
+        if not hasattr(self, 'scan_history'):
+            self.scan_history = {}
+        self.scan_history.setdefault(frame, deque(maxlen=32)).append(sample)
 
     def _guard_static_tf(self, message):
         self.static_tf_edges.update((tf.header.frame_id, tf.child_frame_id)
@@ -118,8 +125,30 @@ class NavigationGuard:
                 if (monotonic() - received > self.tf_freshness_sec
                         or abs(now.nanoseconds - stamp_ns(stamp)) / 1e9 > self.tf_freshness_sec):
                     return False, f'scan {frame} is stale'
-                for target in (self.map_frame, self.odom_frame):
-                    self.tf_buffer.lookup_transform(target, frame, Time.from_msg(stamp))
+                # A scan can arrive just before the odom TF covering its stamp.
+                # Keep requiring transforms at a real, fresh scan timestamp,
+                # but allow the preceding scan while the newest awaits TF.
+                # Never use latest-TF time or widen the freshness threshold.
+                history = getattr(self, 'scan_history', {}).get(frame, ())
+                candidates = [(stamp, received), *reversed(history)]
+                error = None
+                for scan_stamp, scan_received in candidates:
+                    if (monotonic() - scan_received > self.tf_freshness_sec
+                            or abs(now.nanoseconds - stamp_ns(scan_stamp)) / 1e9
+                            > self.tf_freshness_sec):
+                        continue
+                    try:
+                        for target in (self.map_frame, self.odom_frame):
+                            self.tf_buffer.lookup_transform(
+                                target, frame, Time.from_msg(scan_stamp))
+                    except TransformException as pending:
+                        error = pending
+                    else:
+                        break
+                else:
+                    if error is not None:
+                        return False, f'scan {frame} has no fresh transformable sample: {error}'
+                    return False, f'scan {frame} has no fresh transformable sample'
         except TransformException as error:
             return False, str(error)
         return True, ''

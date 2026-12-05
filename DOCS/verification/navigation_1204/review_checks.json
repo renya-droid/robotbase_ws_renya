@@ -1,0 +1,1196 @@
+{
+  "normal_windows": 80,
+  "normal_ready": 80,
+  "normal_min_sec": 3.0097875595092773,
+  "normal_max_sec": 3.124746322631836,
+  "input_outage_checks": [
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": "map_tf",
+      "ready": false,
+      "elapsed_sec": 20.017309427261353,
+      "shutdown": "Initial localization timed out: TF ('map', 'robot/odom') is missing or not updating",
+      "stop_released": false,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+        "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+        "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+        "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+        "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+        "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+        "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+        "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+        "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+        "Initial localization timed out: TF ('map', 'robot/odom') is missing or not updating"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": "odom_tf",
+      "ready": false,
+      "elapsed_sec": 20.017309427261353,
+      "shutdown": "Initial localization timed out: TF ('robot/odom', 'robot/base_footprint') is missing or not updating",
+      "stop_released": false,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF ('robot/odom', 'robot/base_footprint') is missing or not updating",
+        "Initial localization waiting: TF ('robot/odom', 'robot/base_footprint') is missing or not updating",
+        "Initial localization waiting: TF ('robot/odom', 'robot/base_footprint') is missing or not updating",
+        "Initial localization waiting: TF ('robot/odom', 'robot/base_footprint') is missing or not updating",
+        "Initial localization waiting: TF ('robot/odom', 'robot/base_footprint') is missing or not updating",
+        "Initial localization waiting: TF ('robot/odom', 'robot/base_footprint') is missing or not updating",
+        "Initial localization waiting: TF ('robot/odom', 'robot/base_footprint') is missing or not updating",
+        "Initial localization waiting: TF ('robot/odom', 'robot/base_footprint') is missing or not updating",
+        "Initial localization waiting: TF ('robot/odom', 'robot/base_footprint') is missing or not updating",
+        "Initial localization timed out: TF ('robot/odom', 'robot/base_footprint') is missing or not updating"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": "scan",
+      "ready": false,
+      "elapsed_sec": 20.017309427261353,
+      "shutdown": "Initial localization timed out: no localization scan received",
+      "stop_released": false,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: no localization scan received",
+        "Initial localization waiting: no localization scan received",
+        "Initial localization waiting: no localization scan received",
+        "Initial localization waiting: no localization scan received",
+        "Initial localization waiting: no localization scan received",
+        "Initial localization waiting: no localization scan received",
+        "Initial localization waiting: no localization scan received",
+        "Initial localization waiting: no localization scan received",
+        "Initial localization waiting: no localization scan received",
+        "Initial localization timed out: no localization scan received"
+      ]
+    }
+  ],
+  "normal_results": [
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.124746322631836,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0691897869110107,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0252528190612793,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0693905353546143,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0192151069641113,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0694844722747803,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.019378900527954,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0854098796844482,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0369954109191895,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0911519527435303,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.041898250579834,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0942564010620117,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.045694351196289,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.1032841205596924,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0529286861419678,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.1047468185424805,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.05283522605896,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.1026599407196045,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0607199668884277,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0137343406677246,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0525801181793213,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0153775215148926,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0677273273468018,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.019620418548584,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0725631713867188,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0241217613220215,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0760977268218994,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0283260345458984,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0829453468322754,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0692667961120605,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.085815191268921,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.03739595413208,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.08980131149292,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0438954830169678,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.086143970489502,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.045013666152954,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.086094856262207,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0357935428619385,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.1016359329223633,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0531840324401855,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.106045722961426,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0586743354797363,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.1106224060058594,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0630595684051514,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.1195080280303955,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.069409132003784,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.1194021701812744,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.079286575317383,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.025493860244751,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.070199489593506,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.019920825958252,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0822701454162598,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0323266983032227,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.085752487182617,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.036119222640991,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.088113784790039,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.04007887840271,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.092041254043579,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.04410719871521,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0965936183929443,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.053579330444336,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.1031389236450195,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.052778959274292,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.1057469844818115,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0568490028381348,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0097875595092773,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.052767515182495,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.013514280319214,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.065147638320923,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.016962766647339,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.071331739425659,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0212392807006836,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0742762088775635,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.026827096939087,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0774312019348145,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.030858278274536,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.119420051574707,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.0359106063842773,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.086224317550659,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 0.9/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    },
+    {
+      "bag": "1204_1",
+      "before": false,
+      "injected_map_tf_outage": false,
+      "ready": true,
+      "elapsed_sec": 3.035881757736206,
+      "shutdown": "",
+      "stop_released": true,
+      "logs": [
+        "Waiting for initial TF and localization scan history...",
+        "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+        "Initial TF and localization scan ready"
+      ]
+    }
+  ]
+}

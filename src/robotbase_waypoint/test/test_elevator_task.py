@@ -212,6 +212,19 @@ def test_bank_completion_starts_selected_route_once(monkeypatch):
     assert f.elevator_task is None
 
 
+@pytest.mark.parametrize('returned, allowed', [(0, False), (1, True)])
+def test_bank_can_reselect_only_after_confirmed_return(monkeypatch, returned, allowed):
+    f, _ = running(monkeypatch)
+    f.elevator_bank_arrivals = {2: (Path('/tmp/ev2.yaml'), [Waypoint(1, 1., 1., 0.)]),
+                                3: (Path('/tmp/ev3.yaml'), [Waypoint(1, 4., 5., 0.)])}
+    f._elevator_state(packet(phase='BANK_APPROACH', finished=False,
+                             bank={'selected_id': 2, 'observation_returns': 0}))
+    f._elevator_state(packet(state_sequence=2, phase='BANK_APPROACH', finished=False,
+                             bank={'selected_id': 3, 'observation_returns': returned}))
+    assert f.finished is not allowed
+    assert f.elevator_bank_selected == (3 if allowed else 2)
+
+
 def test_bank_wrong_route_or_inside_does_not_start(monkeypatch):
     for route_file, region in (('/tmp/ev1.yaml', 'OUTSIDE'), ('/tmp/ev2.yaml', 'INSIDE')):
         f, _ = running(monkeypatch)

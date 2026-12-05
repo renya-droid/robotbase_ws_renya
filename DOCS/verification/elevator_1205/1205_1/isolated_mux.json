@@ -1,0 +1,16 @@
+{
+  "no_lock_samples_at_startup": [
+    0.17
+  ],
+  "initial_stop_true": [
+    0.0,
+    0.17
+  ],
+  "stop_false_no_elevator_samples": [
+    0.17
+  ],
+  "elevator_lock_true_publisher_gone": [],
+  "teleop_with_elevator_lock": [
+    0.1
+  ]
+}

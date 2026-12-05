@@ -1,0 +1,26 @@
+# 1121.pgm and 1018.pgm share the same 653x1406 pixel grid (99.45% equal).
+# Coordinates below translate the 1018 doorway/polygon by the YAML origin
+# difference (-16.075 m, +1.025 m). Confirm the door and scan overlay on site.
+arrival_geometry:
+  door_left_x: -15.357473754883
+  door_left_y: 10.942693328857
+  door_right_x: -15.008457565308
+  door_right_y: 12.030068969727
+  elevator_inside_sign: 1.0
+  use_door_based_elevator: true
+  use_elevator_polygon: true
+  elevator_polygon_x: [-15.146928215027, -16.569342041016, -17.13505115509, -15.812531852722]
+  elevator_polygon_y: [12.56106338501, 12.950830078125, 11.034070587158, 10.627015686035]
+  elevator_x_min: -17.13505115509
+  elevator_x_max: -15.146928215027
+  elevator_y_min: 10.627015686035
+  elevator_y_max: 12.950830078125
+  elevator_local_x_min: -1.03
+  elevator_local_x_max: 1.04
+  elevator_local_y_min: 0.29
+  elevator_local_y_max: 1.77
+  door_front_local_x_min: -0.55
+  door_front_local_x_max: 0.55
+  door_front_local_y_min: 0.0
+  door_front_local_y_max: 0.6
+  map_yaml_path: /home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/maps/1121.yaml

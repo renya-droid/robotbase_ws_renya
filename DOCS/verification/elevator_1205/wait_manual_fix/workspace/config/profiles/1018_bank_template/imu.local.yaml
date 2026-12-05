@@ -1,0 +1,20 @@
+elevator_imu_monitor:
+  ros__parameters:
+    imu_topic: /imu
+    # IMU姿勢で加速度を世界座標の鉛直上向きへ投影する（ENU想定）。
+    use_orientation: true
+    # 姿勢が使えない場合のみ false にし、固定された鉛直軸を指定する。
+    vertical_axis: z
+    vertical_sign: 1.0
+    calibration_seconds: 3.0
+    calibration_min_samples: 30
+    calibration_max_stddev: 0.15  # m/s²
+    calibration_max_gyro: 0.10   # rad/s
+    filter_time_constant: 0.20   # 秒
+    acceleration_threshold: 0.25  # m/s²
+    release_threshold: 0.12       # m/s²
+    confirmation_seconds: 0.25
+    stop_confirmation_seconds: 1.0
+    imu_timeout_seconds: 1.0
+    max_trip_seconds: 90.0
+    publish_period_seconds: 0.5

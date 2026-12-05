@@ -1,0 +1,8 @@
+[INFO] [1796435886.820329654] [robotbase_keyop_v2]: Koko-chan keyboard teleoperation started
+[INFO] [1796435886.820527412] [robotbase_keyop_v2]: w/x: linear +/-   a/d: angular +/-
+[INFO] [1796435886.820537426] [robotbase_keyop_v2]: s: zero velocity and yield to Nav2
+[INFO] [1796435886.820540711] [robotbase_keyop_v2]: q/e: emergency stop / release
+[INFO] [1796435886.820543730] [robotbase_keyop_v2]: p: save 10-second pause waypoint
+[INFO] [1796435886.820546674] [robotbase_keyop_v2]: h: record Hokuyo exclusion until two waypoints ahead
+[INFO] [1796435886.820549888] [robotbase_keyop_v2]: r: reset pose   Ctrl-C: quit
+[INFO] [1796435889.456570375] [rclcpp]: signal_handler(SIGINT/SIGTERM)

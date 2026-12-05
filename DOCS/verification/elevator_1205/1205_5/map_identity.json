@@ -1,0 +1,36 @@
+[
+  {
+    "jst": "2026-12-05T17:21:19.630+09:00",
+    "matched": [
+      "1018.yaml"
+    ],
+    "identity": {
+      "width": 653,
+      "height": 1406,
+      "resolution": 0.05,
+      "origin": [
+        -14.325,
+        -34.925,
+        0.0
+      ],
+      "sha256": "2121ffc77dc652aa194ca3e9df5410d19bac436e28aaca964939c9c00d10ed85"
+    }
+  },
+  {
+    "jst": "2026-12-05T17:27:07.668+09:00",
+    "matched": [
+      "1121.yaml"
+    ],
+    "identity": {
+      "width": 653,
+      "height": 1406,
+      "resolution": 0.05,
+      "origin": [
+        -30.4,
+        -33.9,
+        0.0
+      ],
+      "sha256": "813aa24200d18a32d6381fb206ba7cbe21133740ca0a72a1f1cd41c4d1852a30"
+    }
+  }
+]

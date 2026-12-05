@@ -1,0 +1,307 @@
+--- before/elevator_space_navigation/elevator_bank_ros.py
++++ after/elevator_space_navigation/elevator_bank_ros.py
+@@ -126,6 +126,7 @@
+         self.bank_enabled = bool(path)
+         self.bank_stage = 'DISABLED'
+         self.bank_selected = None
++        self.bank_approach_open_confirmed = False
+         self.bank_arrival_waypoint_file = ''
+         self.bank_started = None
+         self.bank_yield_started = self.bank_clear_since = None
+@@ -205,15 +206,52 @@
+                 and self.bank_selector.available(index, time.monotonic())):
+             # A confirmed opening can be shorter than the main-loop period.
+             # Bind the cabin while this observation is current, without sending
+-            # a navigation goal from the door subscription. The main loop must
+-            # recheck the latest door state before approaching or boarding.
++            # a navigation goal from the door subscription. Approach stays
++            # outside the doorway; boarding still requires a new confirmed OPEN.
+             self.bank_tick(select_only=True)
+ 
+     def bank_snapshot(self):
+         return dict(enabled=getattr(self, 'bank_enabled', False),
+                     stage=getattr(self, 'bank_stage', 'DISABLED'),
+                     selected_id=getattr(self, 'bank_selected', None),
++                    approach_open_confirmed=getattr(self, 'bank_approach_open_confirmed', False),
+                     arrival_waypoint_file=getattr(self, 'bank_arrival_waypoint_file', ''))
++
++    def bank_approach_authorized(self, x, y):
++        """Use the observed arrival only for the configured goal outside the door."""
++        if (not getattr(self, 'bank_enabled', False)
++                or not getattr(self, 'bank_approach_open_confirmed', False)
++                or getattr(self, 'bank_stage', '') not in ('APPROACH', 'YIELD_CANCEL', 'YIELD_WAIT')):
++            return False
++        if not math.isfinite(x) or not math.isfinite(y):
++            return False
++        cabin = self.bank_selector.elevators.get(self.bank_selected)
++        if cabin is None or math.hypot(x-cabin['approach'][0], y-cabin['approach'][1]) > 1e-6:
++            return False
++        if (not self.door_source_valid or self.last_door_state_time is None
++                or not 0 <= time.monotonic()-self.last_door_state_time <= self.door_state_stale_sec):
++            return False
++        for pose in ((self.robot_x, self.robot_y, self.robot_yaw), tuple(cabin['approach'])):
++            if any(value is None or not math.isfinite(value) for value in pose):
++                return False
++            corners = self.robot_footprint_corners(*pose)
++            if max(self.world_to_elevator_local(px, py)[1] for px, py in corners) >= -.3:
++                return False
++        return True
++
++    def bank_point_blocks_approach(self, x, y):
++        """Check the swept approach corridor, excluding the door beyond its goal."""
++        cabin = self.bank_selector.elevators.get(self.bank_selected)
++        if cabin is None:
++            return True
++        gx, gy = cabin['approach'][:2]
++        dx, dy = gx-self.robot_x, gy-self.robot_y
++        length2 = dx*dx + dy*dy
++        t = 0. if length2 <= 1e-12 else max(0., min(1.,
++            ((x-self.robot_x)*dx + (y-self.robot_y)*dy)/length2))
++        radius = math.hypot(max(self.robot_front_length, self.robot_rear_length),
++                            max(self.robot_left_width, self.robot_right_width)) + .15
++        return math.hypot(x-self.robot_x-t*dx, y-self.robot_y-t*dy) <= radius
+ 
+     def bank_dynamic_doorway_occupied(self):
+         scan=self.latest_scan
+@@ -226,6 +264,9 @@
+             side,depth=self.world_to_elevator_local(x,y)
+             if not (-.85<=side<=.85 and -1.2<=depth<=1.0):continue
+             if self.is_near_wall_on_static_map(x,y,.15):continue
++            if (getattr(self, 'bank_approach_open_confirmed', False)
++                    and not self.bank_point_blocks_approach(x, y)):
++                continue
+             count+=1
+             if count>=self.exiting_person_min_points:return True
+         return False
+@@ -261,7 +302,9 @@
+                 self.bank_stage='YIELD_WAIT'
+             if elapsed>self.bank_wait_timeout:
+                 self.request_motion_stop('BANK_YIELD_TIMEOUT');return
+-            clear=(not self.bank_dynamic_doorway_occupied() and self.get_door_state()[1]
++            approach = self.bank_selector.elevators[self.bank_selected]['approach']
++            clear=(not self.bank_dynamic_doorway_occupied()
++                   and self.bank_approach_authorized(*approach[:2])
+                    and getattr(self,'lift_nav_status_seen',False) and not self.lift_foreign_active_ids
+                    and self.lift_body_stopped(time.monotonic(),self.get_clock().now().nanoseconds/1e9))
+             if not clear:self.bank_clear_since=None;return
+@@ -285,6 +328,7 @@
+             if index is None:
+                 return
+             self.bank_selected = index
++            self.bank_approach_open_confirmed = self.bank_selector.available(index, time.monotonic())
+             e = self.bank_selector.elevators[index]
+             arrival = getattr(self, 'bank_arrivals', {}).get(index)
+             if arrival:
+@@ -321,7 +365,7 @@
+             self.operation_phase = 'BANK_APPROACH'
+             self.safety_event('bank_arrival_selected', selected_id=index,
+                               source='door_callback' if select_only else 'main_loop')
+-            self.publish_status(f'EV{index}の開扉を確認：接近前の開扉・障害物を再確認します')
++            self.publish_status(f'EV{index}の開扉を確認：ドア外の接近点へ移動します')
+         if select_only:
+             return
+         if (self.bank_stage == 'READY_TO_BOARD' and not self.entry_enabled
+@@ -331,13 +375,13 @@
+         if self.bank_stage == 'APPROACH' and self.bank_dynamic_doorway_occupied():
+             self.bank_pause_approach();return
+         if self.bank_stage == 'APPROACH' and not self.navigation_unresolved():
+-            if not self.bank_selector.available(self.bank_selected, time.monotonic()):
++            e = self.bank_selector.elevators[self.bank_selected]
++            if not self.bank_approach_authorized(*e['approach'][:2]):
+                 self.operation_phase='BANK_WAIT_OPEN'
+-                self.publish_status('ドア外で待機：開口の遮りがなくなり、全開を確定するまで入室しません')
++                self.publish_status('ドア外で待機：新しい観測と安全な接近位置を確認しています')
+                 if time.monotonic()-self.bank_started>self.bank_wait_timeout:
+                     self.request_motion_stop('BANK_OPEN_RECONFIRM_TIMEOUT')
+                 return
+-            e = self.bank_selector.elevators[self.bank_selected]
+             self.manual_goal_yaw = e['approach'][2]
+             if self.submit_navigation(*e['approach'][:2], mode='bank_approach'):
+                 self.operation_phase = 'BANK_APPROACH'
+@@ -354,6 +398,7 @@
+             self.request_motion_stop('BANK_APPROACH_NOT_OUTSIDE')
+             return
+         self.bank_stage = 'READY_TO_BOARD'
++        self.bank_approach_open_confirmed = False
+         self.bank_ready_at = time.monotonic()
+         self.operation_phase = 'WAIT_START'
+         # An observed arrival is already OPEN. Do not wait for another close/open.
+--- before/elevator_space_navigation/motion_watchdog.py
++++ after/elevator_space_navigation/motion_watchdog.py
+@@ -403,9 +403,16 @@
+                      or not self.costmap_profile_success)):
+             self.safety_event('nav_admission_refused', reason='ELEVATOR_NAV_PROFILE_NOT_READY', x=x, y=y, mode=mode)
+             return False
++        bank_approach = (mode == 'bank_approach' and getattr(self, 'bank_enabled', False))
++        approach_authorized = (bank_approach and getattr(self, 'bank_stage', '') == 'APPROACH'
++                               and getattr(self, 'bank_approach_authorized', lambda *_: False)(x, y))
++        if bank_approach and not approach_authorized:
++            self.safety_event('nav_admission_refused', reason='BANK_APPROACH_NOT_AUTHORIZED', x=x, y=y, mode=mode)
++            return False
+         if (self.shutdown_requested or not self.stop_route.verified or self.stop_active or self.operation_finished or self.navigation_unresolved()
+                 or not self.inputs_valid()
+-                or (self.use_door_open_check and not self.get_door_state()[1])):
++                or (self.use_door_open_check and not self.get_door_state()[1]
++                    and not approach_authorized)):
+             self.safety_event('nav_admission_refused',reason='OWNER_STOP_ROUTE_INPUT_OR_DOOR_GATE',x=x,y=y,mode=mode)
+             return False
+         if not self.sweep_admission_ready():
+@@ -414,8 +421,8 @@
+         if not self.nav_client.server_is_ready():
+             self.safety_event('nav_admission_refused',reason='NAV_SERVER_UNAVAILABLE',x=x,y=y,mode=mode)
+             return False
+-        # Admission above still requires a fresh confirmed OPEN for every goal.
+-        # Remember the initial OPEN only for this goal when configured. Future goals recheck.
++        # Only an authorized bank approach can reuse the initial opening.
++        # Entry and exit goals still require a fresh confirmed OPEN.
+         self.entry_door_open_committed = (
+             self.entry_door_check_once and self.use_door_open_check and mode == 'entry')
+         self.exit_door_open_committed = (
+--- before/test/test_elevator_bank.py
++++ after/test/test_elevator_bank.py
+@@ -47,11 +47,12 @@
+     assert bank().choose(0.,0.,10.) is None
+ 
+ 
+-def test_closed_selected_door_waits_outside_instead_of_switching(monkeypatch):
++def test_uncommitted_selected_cabin_cannot_approach_or_switch(monkeypatch):
+     from test_motion_watchdog import Harness
+     from elevator_space_navigation.elevator_bank_ros import ElevatorBankLink
+     h=Harness(monkeypatch);h.bank_enabled=True;h.bank_stage='APPROACH'
+     h.bank_selected=4;h.bank_selector=bank();h.bank_started=h.now;h.bank_wait_timeout=90.;h.bank_dynamic_doorway_occupied=lambda:False
++    h.bank_approach_authorized=lambda *args:False  # No opening was committed for this cabin.
+     h.bank_selector.observe(4,'CLOSED,confirmed_open=0,inputs_valid=1',h.now)
+     h.bank_selector.observe(1,'OPEN,confirmed_open=1,inputs_valid=1',h.now)
+     ElevatorBankLink.bank_tick(h)
+@@ -225,6 +226,8 @@
+         dict(id=3, approach=[2., -1., 0.], parameters=params),
+     ])
+     h.bank_tick = lambda **kwargs: ElevatorBankLink.bank_tick(h, **kwargs)
++    h.bank_approach_authorized = ElevatorBankLink.bank_approach_authorized.__get__(h)
++    h.bank_point_blocks_approach = ElevatorBankLink.bank_point_blocks_approach.__get__(h)
+     h.observe_door = lambda index, text: ElevatorBankLink.bank_door_callback(
+         h, index, String(data=text))
+     h.configure_door_based_frame = lambda: ElevatorEntryMapDiff.configure_door_based_frame(h)
+@@ -243,29 +246,59 @@
+ 
+ 
+ @pytest.mark.parametrize('changed', ['CLOSED', 'BLOCKED', 'UNKNOWN'])
+-def test_changed_door_before_next_tick_cannot_use_latched_arrival_to_move(waiting_bank, changed):
++def test_confirmed_arrival_allows_only_outside_approach_after_door_changes(waiting_bank, changed):
+     h = waiting_bank
+     h.observe_door(2, 'OPEN,confirmed_open=1,inputs_valid=1')
+     h.now += .1
+     h.observe_door(2, f'{changed},confirmed_open=0,inputs_valid=1')
+     h.now += .4
+     h.bank_tick()
+-    assert h.bank_selected == 2 and h.operation_phase == 'BANK_WAIT_OPEN'
+-    assert not h.nav_client.sent and not h.entry_enabled
+-    # A later new confirmed opening can allow the ordinary approach path.
+-    h.observe_door(2, 'OPEN,confirmed_open=1,inputs_valid=1')
+-    assert not h.nav_client.sent
+-    h.bank_tick()
++    assert h.bank_selected == 2 and h.operation_phase == 'BANK_APPROACH'
+     assert len(h.nav_client.sent) == 1
+     assert not h.entry_enabled
+-
+-
+-def test_expired_open_cannot_start_approach_after_callback_selection(waiting_bank):
+-    h = waiting_bank
+-    h.observe_door(2, 'OPEN,confirmed_open=1,inputs_valid=1')
+-    h.now += .7
++    h.nav_pending = h.goal_sent = False
++    h.nav_terminal = True
++    assert not h.submit_navigation(0., 1., mode='entry')
++
++
++def test_stale_door_source_cannot_start_approach_after_callback_selection(waiting_bank):
++    h = waiting_bank
++    h.observe_door(2, 'OPEN,confirmed_open=1,inputs_valid=1')
++    h.now += 1.1  # The selected detector is now stale; the old opening cannot hide it.
+     h.bank_tick()
+     assert h.bank_selected == 2 and not h.nav_client.sent
++
++
++@pytest.mark.parametrize('changed', ['wrong_goal', 'inside_goal', 'straddling', 'no_open', 'stale', 'wrong_stage'])
++def test_committed_open_cannot_authorize_other_targets_or_unsafe_body(waiting_bank, changed):
++    h = waiting_bank
++    h.observe_door(2, 'OPEN,confirmed_open=1,inputs_valid=1')
++    x, y = 0., -1.
++    if changed == 'wrong_goal':
++        x = .5
++    elif changed == 'inside_goal':
++        y = 1.
++    elif changed == 'straddling':
++        h.robot_y = -.2
++    elif changed == 'no_open':
++        h.bank_approach_open_confirmed = False
++    elif changed == 'stale':
++        h.last_door_state_time = h.now-2.
++    else:
++        h.bank_stage = 'READY_TO_BOARD'
++    assert not h.submit_navigation(x, y, mode='bank_approach')
++    assert not h.nav_client.sent
++
++
++def test_approach_completion_discards_opening_and_requires_fresh_open_for_entry(waiting_bank):
++    from elevator_space_navigation.elevator_bank_ros import ElevatorBankLink
++    h = waiting_bank
++    h.observe_door(2, 'OPEN,confirmed_open=1,inputs_valid=1')
++    h.observe_door(2, 'CLOSED,confirmed_open=0,inputs_valid=1')
++    ElevatorBankLink.bank_approach_result(h, 0., -1.)
++    assert h.bank_stage == 'READY_TO_BOARD' and not h.bank_approach_open_confirmed
++    assert not h.submit_navigation(0., 1., mode='entry')
++    assert not h.nav_client.sent
+ 
+ 
+ @pytest.mark.parametrize('text', [
+--- before/test/test_bank_yield.py
++++ after/test/test_bank_yield.py
+@@ -12,6 +12,8 @@
+     h.bank_yield_started=None;h.bank_clear_since=None;h.bank_started=h.now;h.bank_wait_timeout=90.
+     h.entry_enabled=False;h.manual_goal_yaw=None;h.exiting_person_clear_time_sec=2.
+     h.bank_selector=NS(available=lambda *args:True,elevators={1:dict(approach=[0.,-2.,0.])})
++    h.bank_approach_open_confirmed=True
++    h.bank_approach_authorized=ElevatorBankLink.bank_approach_authorized.__get__(h)
+     h.occupied=True;h.quiet=True;h.lift_nav_status_seen=True;h.lift_foreign_active_ids=set()
+     h.bank_dynamic_doorway_occupied=lambda:h.occupied
+     h.bank_pause_approach=ElevatorBankLink.bank_pause_approach.__get__(h)
+@@ -19,7 +21,7 @@
+     return h
+ 
+ 
+-def test_clear_open_and_quiet_are_required_before_resume(monkeypatch):
++def test_clear_corridor_and_quiet_are_required_before_resume(monkeypatch):
+     h=node(monkeypatch);h.bank_pause_approach();ElevatorBankLink.bank_tick(h)
+     assert h.bank_stage=='YIELD_WAIT' and h.safety_lock_pub.messages[-1].data
+     h.occupied=False;h.quiet=False;h.now+=1.;h.fresh();ElevatorBankLink.bank_tick(h)
+@@ -74,3 +76,29 @@
+     ElevatorBankLink.bank_tick(h);h.now+=3.;h.fresh();ElevatorBankLink.bank_tick(h)
+     assert h.bank_stage=='YIELD_WAIT' and not h.nav_client.sent
+     assert all(m.data for m in h.safety_lock_pub.messages)
++
++
++def test_yield_can_resume_outside_after_door_closes_if_corridor_is_clear(monkeypatch):
++    from std_msgs.msg import String
++    h=node(monkeypatch);h.bank_pause_approach();h.occupied=False
++    h.door_state_callback(String(data='CLOSED,confirmed_open=0,inputs_valid=1'))
++    ElevatorBankLink.bank_tick(h)
++    h.now+=2.1;h.fresh()
++    h.door_state_callback(String(data='CLOSED,confirmed_open=0,inputs_valid=1'))
++    ElevatorBankLink.bank_tick(h)
++    assert h.bank_stage=='APPROACH' and len(h.nav_client.sent)==1
++    assert not h.entry_enabled
++
++
++def test_door_beyond_approach_goal_is_excluded_but_corridor_obstacle_is_kept(monkeypatch):
++    h=node(monkeypatch)
++    h.bank_point_blocks_approach=ElevatorBankLink.bank_point_blocks_approach.__get__(h)
++    h.is_near_wall_on_static_map=lambda *args:False
++    h.exiting_person_min_points=6
++    h.robot_y=-2.
++    h.bank_selector.elevators[1]['approach']=[0.,-1.4,0.]
++    h.latest_scan=NS(ranges=[2.]*6,range_min=.1,range_max=10.,
++                     angle_min=1.5707963267948966,angle_increment=.0001)
++    assert not ElevatorBankLink.bank_dynamic_doorway_occupied(h)
++    h.latest_scan.ranges=[.9]*6  # Returns in front of the robot near its endpoint.
++    assert ElevatorBankLink.bank_dynamic_doorway_occupied(h)

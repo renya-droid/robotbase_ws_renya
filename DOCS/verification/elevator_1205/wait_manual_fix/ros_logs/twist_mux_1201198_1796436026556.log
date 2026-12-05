@@ -1,0 +1,8 @@
+[INFO] [1796436026.567563243] [twist_mux]: Topic handler 'topics.direct' subscribed to topic 'cmd_vel_direct': timeout = 0.500000s , priority = 90.
+[INFO] [1796436026.568992867] [twist_mux]: Topic handler 'topics.elevator_stop' subscribed to topic '/cmd_vel_stop': timeout = 0.500000s , priority = 254.
+[INFO] [1796436026.569195438] [twist_mux]: Topic handler 'topics.idle' subscribed to topic 'cmd_vel_idle': timeout = 0.500000s , priority = 1.
+[INFO] [1796436026.569324088] [twist_mux]: Topic handler 'topics.navigation' subscribed to topic 'cmd_vel_smoothed': timeout = 0.500000s , priority = 10.
+[INFO] [1796436026.569462705] [twist_mux]: Topic handler 'topics.teleop' subscribed to topic '/cmd_vel_teleop': timeout = 0.500000s , priority = 255.
+[INFO] [1796436026.569598411] [twist_mux]: Topic handler 'locks.elevator_stop' subscribed to topic '/elevator_safety_stop': timeout = None , priority = 254.
+[INFO] [1796436026.569975058] [twist_mux]: Topic handler 'locks.stop' subscribed to topic '/stop': timeout = None , priority = 255.
+[INFO] [1796436033.033139593] [rclcpp]: signal_handler(SIGINT/SIGTERM)

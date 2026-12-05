@@ -1,0 +1,18 @@
+elevator_imu_monitor:
+  ros__parameters:
+    imu_topic: /imu
+    use_orientation: true
+    vertical_axis: z
+    vertical_sign: 1.0
+    calibration_seconds: 3.0
+    calibration_min_samples: 30
+    calibration_max_stddev: 0.15
+    calibration_max_gyro: 0.1
+    filter_time_constant: 0.2
+    acceleration_threshold: 0.25
+    release_threshold: 0.12
+    confirmation_seconds: 0.25
+    stop_confirmation_seconds: 1.0
+    imu_timeout_seconds: 1.0
+    max_trip_seconds: 90.0
+    publish_period_seconds: 0.5

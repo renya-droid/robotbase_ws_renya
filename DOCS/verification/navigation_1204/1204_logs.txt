@@ -1,0 +1,12 @@
+2026-12-04T18:19:40.622+09:00 koko_waypoint_follower 20 Loaded 10 waypoints from '/home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1018_ele.yaml', start=1, loop=False, frame=robot/base_footprint, stop_on_failure=True, navigation_only=False, navigation_mode=to_pose
+2026-12-04T18:19:40.873+09:00 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+2026-12-04T18:19:41.626+09:00 koko_waypoint_follower 20 [WP:1] 1/10 goal=(14.85, -4.60, 2.80 rad), section_end=WP:1, poses=1
+2026-12-04T18:19:41.658+09:00 controller_server 30 No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded goal_checker . This warning will appear once.
+2026-12-04T18:19:41.658+09:00 controller_server 30 No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+2026-12-04T18:19:41.701+09:00 koko_waypoint_follower 30 Waypoint progress held: TF is not fresh/transformable
+2026-12-04T18:19:42.601+09:00 koko_waypoint_follower 20 [WP:1] distance=1.71 m
+2026-12-04T18:19:43.701+09:00 koko_waypoint_follower 20 [WP:1] distance=1.71 m
+2026-12-04T18:21:18.482+09:00 koko_waypoint_follower 20 Loaded 10 waypoints from '/home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1018_ele.yaml', start=1, loop=False, frame=robot/base_footprint, stop_on_failure=True, navigation_only=False, navigation_mode=to_pose
+2026-12-04T18:21:18.732+09:00 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+2026-12-04T18:21:19.736+09:00 koko_waypoint_follower 20 [WP:1] 1/10 goal=(14.85, -4.60, 2.80 rad), section_end=WP:1, poses=1
+2026-12-04T18:21:19.788+09:00 koko_waypoint_follower 40 [WP:1] Nav2 success cannot be verified with unhealthy TF: Lookup would require extrapolation into the past.  Requested time 1796376079.788205 but the earliest data is at time 1796376080.138192, when looking up transform from frame [robot/odom] to frame [map]

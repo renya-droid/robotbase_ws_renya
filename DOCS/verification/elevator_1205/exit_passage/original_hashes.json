@@ -1,0 +1,8 @@
+{
+  "src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py": "43b9851e17d2259528e70fdfd67933357c0f100003f7fd320eb8f1724876a3ad",
+  "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py": "98f8e2cf10f29dd9a207072333f9a2afb5541f1e97fdf8497654db4b3637276d",
+  "src/elevator_space_navigation/elevator_space_navigation/exit_passage.py": null,
+  "src/elevator_space_navigation/test/test_exit_passage.py": null,
+  "src/elevator_space_navigation/audio/exit_clear_way.wav": null,
+  "config/profiles/current_2cars/entry.local.yaml": "bba6d9aa8381363ba56668f01298702b35f1d9c902356aebbb60f058fc1c73e8"
+}

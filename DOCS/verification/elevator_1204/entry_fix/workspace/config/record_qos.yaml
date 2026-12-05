@@ -1,0 +1,42 @@
+# Recover the latest map, geometry, candidate colors and matching area statistics
+# even when recording starts after their transient-local publication.
+/tf_static:
+  history: keep_last
+  depth: 100
+  reliability: reliable
+  durability: transient_local
+/map:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/elevator_geometry_markers:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/elevator_score_markers:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/elevator_evidence_markers:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/elevator_candidate_diagnostics:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/elevator_exit_preview:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local
+/elevator_motion_context:
+  history: keep_last
+  depth: 1
+  reliability: reliable
+  durability: transient_local

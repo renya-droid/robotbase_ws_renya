@@ -176,7 +176,10 @@ class ElevatorTaskLink:
         # Arrival/next-car waiting is unbounded while correlated state stays live.
         # Keep the 4 s state deadline and the active journey's time budget.
         preboard = (state.get('phase') in ('WAIT_START', 'WAIT_INITIAL_OPEN',
-                                          'WAIT_SKIP_CLOSE', 'WAIT_SKIP_OPEN')
+                                          'WAIT_SKIP_CLOSE', 'WAIT_SKIP_OPEN',
+                                          'WAIT_ARRIVAL', 'BANK_WAIT_OPEN',
+                                          'BANK_APPROACH', 'BANK_YIELDING', 'YIELD_WAIT_CLEAR',
+                                          'BANK_RETURN_WAIT', 'BANK_RETURN_STOP')
                     and state.get('finished') is False and state.get('nav_unresolved') is False)
         if preboard and task.get('preboard_wait_since') is None:
             task['preboard_wait_since'] = now
@@ -184,6 +187,11 @@ class ElevatorTaskLink:
             task['preboard_wait_total'] = task.get('preboard_wait_total', 0.) + now-task.pop('preboard_wait_since')
         bank = state.get('bank', {})
         if getattr(self, 'elevator_bank_arrivals', {}):
+            returned = bank.get('observation_returns', 0) if isinstance(bank, dict) else 0
+            if (type(returned) is int and returned > task.get('bank_observation_returns', 0)
+                    and state.get('finished') is False and state.get('map_switched') is not True):
+                self.elevator_bank_selected = None
+                task['bank_observation_returns'] = returned
             selected = bank.get('selected_id') if isinstance(bank, dict) else None
             if selected is not None:
                 if selected not in self.elevator_bank_arrivals or (self.elevator_bank_selected is not None and selected != self.elevator_bank_selected):

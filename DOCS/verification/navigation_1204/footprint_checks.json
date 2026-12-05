@@ -1,0 +1,83 @@
+{
+  "footprint": [
+    [
+      0.3,
+      0.34
+    ],
+    [
+      0.3,
+      -0.34
+    ],
+    [
+      -0.3,
+      -0.34
+    ],
+    [
+      -0.3,
+      0.34
+    ]
+  ],
+  "sample_spacing_m": 0.01,
+  "waypoints": [
+    {
+      "number": 1,
+      "occupied_samples": 0,
+      "unknown_samples": 0,
+      "total_samples": 4209
+    },
+    {
+      "number": 2,
+      "occupied_samples": 0,
+      "unknown_samples": 0,
+      "total_samples": 4209
+    },
+    {
+      "number": 3,
+      "occupied_samples": 0,
+      "unknown_samples": 0,
+      "total_samples": 4209
+    },
+    {
+      "number": 4,
+      "occupied_samples": 0,
+      "unknown_samples": 0,
+      "total_samples": 4209
+    },
+    {
+      "number": 5,
+      "occupied_samples": 0,
+      "unknown_samples": 0,
+      "total_samples": 4209
+    },
+    {
+      "number": 6,
+      "occupied_samples": 0,
+      "unknown_samples": 0,
+      "total_samples": 4209
+    },
+    {
+      "number": 7,
+      "occupied_samples": 0,
+      "unknown_samples": 0,
+      "total_samples": 4209
+    },
+    {
+      "number": 8,
+      "occupied_samples": 0,
+      "unknown_samples": 0,
+      "total_samples": 4209
+    },
+    {
+      "number": 9,
+      "occupied_samples": 0,
+      "unknown_samples": 0,
+      "total_samples": 4209
+    },
+    {
+      "number": 10,
+      "occupied_samples": 0,
+      "unknown_samples": 0,
+      "total_samples": 4209
+    }
+  ]
+}

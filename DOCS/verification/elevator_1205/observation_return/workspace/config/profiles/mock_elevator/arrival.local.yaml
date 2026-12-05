@@ -1,0 +1,32 @@
+# 1119ele画像の画素から推定した模擬かご。地図原点と縮尺は別途確認が必要。
+arrival_geometry:
+  door_left_x: 4.35
+  door_left_y: 7.1
+  door_right_x: 5.95
+  door_right_y: 7.1
+  elevator_inside_sign: 1.0
+  use_door_based_elevator: true
+  use_elevator_polygon: true
+  elevator_polygon_x:
+  - 3.4
+  - 5.85
+  - 5.85
+  - 3.4
+  elevator_polygon_y:
+  - 7.25
+  - 7.25
+  - 9.7
+  - 9.7
+  elevator_x_min: 3.4
+  elevator_x_max: 5.85
+  elevator_y_min: 7.25
+  elevator_y_max: 9.7
+  elevator_local_x_min: -0.75
+  elevator_local_x_max: 0.75
+  elevator_local_y_min: 0.15
+  elevator_local_y_max: 2.4
+  door_front_local_x_min: -0.55
+  door_front_local_x_max: 0.55
+  door_front_local_y_min: 0.0
+  door_front_local_y_max: 0.6
+  map_yaml_path: /home/koko-chan-nuc/kuwa_ws2/config/maps/1119ele.yaml

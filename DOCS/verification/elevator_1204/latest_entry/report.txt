@@ -1,0 +1,90 @@
+2026-12-04 最新1204_2: エレベーターに入室しない原因
+すべてJST。対象原本18:47:49.712～18:56:53.442、約543.73秒。
+
+結論
+
+同じbag内に、異なる原因で入室しなかった2回の試行がある。
+
+1回目はWP10到着時にエレベーター制御がまだ起動していなかった。
+2回目はWP10から開始要求を受理したが、到着かごを選べる開扉確定がほぼなく、
+WAIT_ARRIVALで90秒待ってBANK_ARRIVAL_TIMEOUTにより安全停止保持へ移った。
+入室目標は0件で、経路候補評価にも入っていない。
+
+前回修正したウェイポイント起動時TF待ちとは別の段階である。
+両試行とも初期TF確認を通過し、WP10のNavigateToPoseはSUCCEEDEDになった。
+1018_eleのWP10へ到達できないことが、このbagの入室失敗の直接原因ではない。
+
+試行1: 制御開始が間に合わない
+
+18:48:54.427 1018_ele.yaml、開始番号1。
+18:48:58.732 Initial TF and localization scan ready。
+18:51:33.654 WP10 reached by Nav2。
+18:51:33.657 waiting for elevator cycle。
+18:51:41.709 Start the elevator node with the waypoint profile first;
+             no next waypoint will be sent。
+18:52:48頃  エレベーター制御・扉判定ノードを起動。
+
+制御ノードが起動するより約1分以上前に、追従側の開始サービス待ちが切れた。
+先に対応するエレベーター制御を起動しておく必要がある。
+
+試行2: 開扉認識と号機選択
+
+18:52:34.999 1018_ele.yaml、開始番号5。
+18:52:39.665 Initial TF and localization scan ready。
+18:53:58.226 WP10 reached by Nav2。
+18:53:58.274 エレベーター制御がwaypoint到着要求を受理。
+18:53:58.725 WAIT_ARRIVAL。EV2・EV3を監視開始。
+18:55:28.728 BANK_ARRIVAL_TIMEOUT。開始から約90.002秒でSTOP_LATCHED。
+18:55:29.247 追従側もNG_SAFETY_STOPを受理して停止。
+
+実行設定はcurrent_2cars、main_loop_period_sec=0.5、bank待ち上限90秒。
+記録されたrun_wwgpconc/manifest.jsonの入室・bank・doorソースSHA256は、
+調査時点のソース4ファイルと一致した。
+
+WAIT_ARRIVAL中のドア判定（各900件）:
+         CLOSED  BLOCKED  OPEN  confirmed_open=1  inputs_valid=0
+EV2        865       32     3                 0               0
+EV3        693      169    38                 1               0
+
+scan/poseの入力が欠けていたためにUNKNOWNになったケースではない。
+EV2は開扉確定を一度も得なかった。
+EV3もOPENが細かく途切れ、1秒連続OPENの確定に至ったのは1通知だけだった。
+物理的に本当に扉が閉じていたのか、開いていたのにLiDAR判定が誤ったのかは、
+ドア判定メッセージだけでは断定できない。
+
+EV3の短い開扉確定:
+18:54:34.069 OPEN, confirmed_open=1, observed=35, open=21, closed=5, blocked=9。
+18:54:34.167 BLOCKED, confirmed_open=0, observed=36, open=21, closed=5, blocked=10。
+確定通知が有効だった受信区間は約0.098秒。
+開口を通る観測線が1本増えただけで開判定率が21/35=60%から21/36≈58%へ落ちた。
+開扉閾値は既定60%。短いOPENの連続が切れると、再び1秒確定を待つ。
+
+ArrivalSelector.observeは、最新の確定状態で前の状態を上書きする。
+bank_tickは0.5秒周期のmain_loopから呼ばれ、そこでchooseする。
+そのため、0.1秒程度の確定通知は次のBLOCKEDで上書きされてからchooseされ得る。
+
+記録メッセージを実ArrivalSelectorへ順に投入したオフライン検証:
+・WAIT_ARRIVALの遷移時刻から0.5秒間隔の名目周期でchoose: 選択0件。
+・各メッセージ受信直後にchoose: 18:54:34.069にEV3を選べる。
+実際にもselected_idは最後までnull、BANK_APPROACHへの遷移は0件。
+実コールバックの正確な実行時刻は記録されていないため、名目周期の再構成を
+実行履歴そのものとは扱わない。コード上の取りこぼし条件とbagの結果が整合する。
+
+何を直す対象にするか
+
+・1回目: 走行開始前にエレベーター制御の開始サービスを用意する。
+・2回目: 開扉イベントを0.5秒の定期読出しだけに依存させない号機選択処理。
+・実際に開いていた号機がEV2なら、EV2で開扉確定0件だった理由が先に必要。
+・EV3なら、扉座標・観測範囲・遮蔽物等による開閉判定の不安定さも確認対象。
+  閾値を下げる、閉扉やBLOCKEDを開と扱う、古いOPENを保持して入室する等の
+  変更を、この記録だけを根拠に行うものではない。
+・短い開扉イベントを拾えるようにするだけで、実際の入室完了は保証しない。
+  接近後にも新鮮な開扉と車体・入力条件の再確認が必要である。
+
+今回の作業
+
+原本MCAPをオフラインで読出し、ログ・状態・扉通知・実行manifestを照合した。
+ROS/DDS初期化、bag配信、制御指令、設定変更、制御ソース変更はしていない。
+原本SHA256はsummary.jsonに保存。
+analyze.pyで抽出・集計・ArrivalSelector比較を再現できる。
+summary.json / records.json / findings.json / navigation_logs.txt / analysis.logを参照。

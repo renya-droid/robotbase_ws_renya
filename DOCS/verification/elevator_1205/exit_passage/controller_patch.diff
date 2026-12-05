@@ -1,0 +1,450 @@
+--- a/src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py
++++ b/src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py
+@@ -56,9 +56,10 @@
+ from .controller_weights import ControllerWeightProfile
+ from .exiting_yield_ros import ExitingYieldLink
+ from .post_entry_update import PostEntryUpdate
+-
+-
+-class ElevatorEntryMapDiff(PostEntryUpdate, ExitingYieldLink, ControllerWeightProfile, BoardingAdmission, ArrivalMapHandoff, ElevatorBankLink, ResearchLink, WaypointCycleLink, LiftCycleLink, ObservationGuard, MotionWatchdog, InputHealthMixin, ExitMapSwitch, Node):
++from .exit_passage import ExitPassage
++
++
++class ElevatorEntryMapDiff(ExitPassage, PostEntryUpdate, ExitingYieldLink, ControllerWeightProfile, BoardingAdmission, ArrivalMapHandoff, ElevatorBankLink, ResearchLink, WaypointCycleLink, LiftCycleLink, ObservationGuard, MotionWatchdog, InputHealthMixin, ExitMapSwitch, Node):
+ 
+     def __init__(self):
+         super().__init__('elevator_entry_map_diff')
+@@ -688,6 +689,7 @@
+         self.setup_boarding_admission()
+         self.setup_exiting_yield()
+         self.setup_post_entry_update()
++        self.setup_exit_passage()
+         if self.entry_enabled:
+             self.research_begin()
+         self.publish_geometry_markers()
+@@ -898,7 +900,12 @@
+                 door_state=self.door_raw_state if door_observation_valid else 'UNKNOWN',
+                 exit_door_not_visible_enabled=getattr(
+                     self, 'voice_exit_door_not_visible_enabled', False))
+-            if event == 'observing':
++            if (getattr(self, 'exit_passage_prompt', False) and door_observation_valid
++                    and self.door_raw_state in ('OPEN', 'BLOCKED')
++                    and self.operation_phase in ('WAIT_DESTINATION', 'WAIT_REOPEN')
++                    and not (self.stop_active or self.operation_finished or self.shutdown_requested)):
++                voice.repeat('exit_clear_way', interval=12.)
++            elif event == 'observing':
+                 self.repeat_observing_while_open()
+             elif event in ('door_detecting', 'door_not_visible'):
+                 voice.repeat(event, interval=12.0)
+@@ -928,6 +935,8 @@
+             'finished': bool(self.operation_finished),
+             'door': self.door_raw_state,
+             'door_confirmed_open': bool(self.door_confirmed_open),
++            'exit_passage': dict(state=getattr(self, 'exit_passage_state', 'IDLE'),
++                                 counts=getattr(self, 'exit_passage_counts', {})),
+             'post_entry_update': dict(
+                 enabled=getattr(self, 'post_entry_update_enabled', False),
+                 pending=getattr(self, 'post_entry_pending', False),
+@@ -1108,6 +1117,8 @@
+ 
+         if getattr(self, 'lift_cycle_enabled', False):
+             self.reset_lift_cycle()
++        if getattr(self, 'reset_exit_passage', None):
++            self.reset_exit_passage()
+ 
+         voice = getattr(self, 'voice', None)
+         if voice is not None:
+@@ -1213,6 +1224,8 @@
+                 or not self.inputs_valid() or not self.get_door_state()[1]):
+             self.publish_status('退室不可：停止保持・Nav2状態・入力鮮度・開扉を確認してください')
+             return
++        if getattr(self, 'exit_passage_enabled', False) and not self.exit_passage_ready():
++            return
+ 
+         if self.use_door_based_elevator:
+             exit_x, exit_y = self.elevator_local_to_world(
+@@ -1272,6 +1285,9 @@
+         if self.stop_active:
+             return
+ 
++        if getattr(self, 'exit_passage_enabled', False) and self.exit_passage_state != 'CLEAR':
++            self.operation_phase = 'WAIT_REOPEN'
++            return
+         self.publish_experiment_result(
+             f'NG_NAV_SERVICE,{exit_x:.2f},{exit_y:.2f},0.0'
+         )
+@@ -1548,7 +1564,7 @@
+         self.latest_hokuyo_scan = msg
+         self.latest_hokuyo_receipt = time.monotonic()
+ 
+-    def get_hokuyo_obstacles(self):
++    def get_hokuyo_obstacles(self, *, cabin_only=True):
+         """Add fresh foot-level returns as obstacles using the sensor origin."""
+         self.last_hokuyo_obstacle_points = []
+         if not getattr(self, 'hokuyo_scan_topic', ''):
+@@ -1585,10 +1601,11 @@
+             angle = origin[2] + msg.angle_min + i*msg.angle_increment
+             x = origin[0] + r*math.cos(angle)
+             y = origin[1] + r*math.sin(angle)
+-            if (self.is_inside_elevator(x, y)
+-                    and not self.is_near_wall_on_static_map(x, y, .15)):
++            if not cabin_only or (self.is_inside_elevator(x, y)
++                                  and not self.is_near_wall_on_static_map(x, y, .15)):
+                 points.append((float(x), float(y)))
+-        self.last_hokuyo_obstacle_points = points
++        if cabin_only:
++            self.last_hokuyo_obstacle_points = points
+         return points
+ 
+     # =====================================================
+@@ -2056,6 +2073,8 @@
+     def wait_for_door_reopen_and_exit(self):
+ 
+         raw_state, confirmed_open, _, summary = self.get_door_state()
++        check_passage = getattr(self, 'exit_passage_enabled', False)
++        passage_ready = self.exit_passage_ready() if check_passage else True
+         now = self.get_clock().now().nanoseconds / 1e9
+ 
+         if self.door_reopen_wait_start_time is None:
+@@ -2086,6 +2105,8 @@
+                     '退室用の開扉保持コマンドを送信しました'
+                 )
+ 
++            if check_passage and self.exit_passage_state in ('BLOCKED', 'OBSERVATION_PENDING'):
++                return
+             if not self.prepare_navigation_after_elevator_move(now):
+                 return
+ 
+@@ -2109,6 +2130,8 @@
+                 )
+                 return
+ 
++            if not passage_ready:
++                return
+             self.exit_path_retry_due = None
+             self.publish_status(
+                 'ドア再開を確認：エレベータから退室します'
+@@ -2118,6 +2141,8 @@
+ 
+         self.door_reopen_confirmed_at = None
+ 
++        if check_passage and self.exit_passage_state == 'BLOCKED':
++            return
+         if raw_state == 'OPEN':
+             self.publish_status(
+                 f'再開扉を安全確認中 ({summary["open"]}点)'
+@@ -4038,6 +4063,10 @@
+                 self.lift_pending_entry = (x, y, time.monotonic() + 10.)
+             self.operation_phase = 'WAIT_INITIAL_OPEN'
+             self.publish_status('入室条件の再確認待ち：静止・新鮮なIMUを確認後に経路を再計画します')
++        elif (mode == 'force_exit' and getattr(self, 'exit_passage_enabled', False)
++              and not self.stop_active and self.exit_passage_state != 'CLEAR'):
++            self.current_goal_x = self.current_goal_y = None
++            self.operation_phase = 'WAIT_REOPEN'
+         elif not self.stop_active:
+             self.current_goal_x = None
+             self.current_goal_y = None
+@@ -4311,6 +4340,10 @@
+         if getattr(self, 'lift_cycle_enabled', False) and self.operation_phase in (
+                 'WAIT_BOARD_STOP', 'WAIT_CLOSE', 'WAIT_LIFT_START', 'WAIT_LIFT_STOP',
+                 'WAIT_DESTINATION', 'WAIT_EXIT_STOP'):
++            if self.operation_phase == 'WAIT_DESTINATION' and getattr(self, 'exit_passage_enabled', False):
++                self.exit_passage_ready(only_blocked_status=True)
++                if self.exit_passage_state == 'BLOCKED':
++                    return
+             self.publish_status('昇降連携待機：' + self.operation_phase + ' / ' + self.lift_cycle.reason)
+             return
+ 
+--- a/src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py
++++ b/src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py
+@@ -434,6 +434,9 @@
+         if mode == 'force_exit' and not self.lift_exit_allowed():
+             self.publish_status('退室不可：今回のIMU停止確認・退出承認・停止確認後の開扉確認が必要です')
+             return False
++        if (mode == 'force_exit' and getattr(self, 'exit_passage_enabled', False)
++                and not self.exit_passage_ready()):
++            return False
+         if mode=='force_exit' and getattr(self,'arrival_map_ready',False) and not self.arrival_pose_ready():
+             self.publish_status('退出目標未送信：到着側の自己位置・開扉・車体停止を再確認中です')
+             return False
+--- a/src/elevator_space_navigation/elevator_space_navigation/exit_passage.py
++++ b/src/elevator_space_navigation/elevator_space_navigation/exit_passage.py
+@@ -0,0 +1,158 @@
++"""Inspect the boarding cabin, doorway and landing before starting an exit."""
++import math
++
++from .observation import ScanEvidence
++
++
++EXIT_PROMPT = '先に降ります。道を開けてください。'
++SIDE_LABELS = {'inside': 'かご内', 'outside': '廊下側', 'doorway': '敷居付近'}
++
++
++def exit_blockers(points, *, start, goal, door_width, half_width, end_margin, inner_plane):
++    """Count returns along the approach to the aperture and onward to the landing."""
++    start_x, start_y = start
++    goal_x, goal_y = goal
++    blockers = dict.fromkeys(SIDE_LABELS, 0)
++    for x, y in points:
++        if not goal_y-end_margin <= y <= start_y:
++            continue
++        if y >= inner_plane:
++            span = start_y-inner_plane
++            center = start_x*(y-inner_plane)/span if span > 0 else 0.
++        elif y <= 0:
++            center = goal_x*min(1., y/goal_y)
++        else:
++            center = 0.
++        width = min(half_width, door_width*.5-.04) if -.15 <= y <= inner_plane+.15 else half_width
++        if abs(x-center) > width:
++            continue
++        side = 'inside' if y > inner_plane+.15 else 'outside' if y < -.15 else 'doorway'
++        blockers[side] += 1
++    return blockers
++
++
++class ExitPassage:
++    def setup_exit_passage(self):
++        self.declare_parameter('exit_passage_enabled', False)
++        self.declare_parameter('exit_passage_inner_planes_m', [0.])
++        self.exit_passage_enabled = self.get_parameter('exit_passage_enabled').value
++        self.exit_passage_inner_planes_m = self.get_parameter('exit_passage_inner_planes_m').value
++        if type(self.exit_passage_enabled) is not bool or not all(
++                type(x) in (int, float) and math.isfinite(x) and 0 <= x <= .5
++                for x in self.exit_passage_inner_planes_m):
++            raise ValueError('Invalid exit passage settings')
++        if self.exit_passage_enabled and (not self.lift_cycle_enabled or not self.use_door_based_elevator):
++            raise ValueError('Exit passage monitoring requires lift/IMU and door geometry')
++        self.reset_exit_passage()
++
++    def reset_exit_passage(self):
++        self.exit_passage_state = 'IDLE'
++        self.exit_passage_counts = dict.fromkeys(SIDE_LABELS, 0)
++        self.exit_passage_clear_since = None
++        self.exit_passage_clear_first_scan = None
++        self.exit_passage_prompt = False
++
++    def exit_passage_observation(self):
++        if not self.inputs_valid() or not self.elevator_geometry_valid or self.latest_scan is None:
++            raise ValueError('EXIT_PASSAGE_INPUTS_UNAVAILABLE')
++        if self.observation_guard_enabled:
++            observation = self.get_observation()
++            evidence = observation.get('evidence')
++        else:
++            evidence = ScanEvidence(self.latest_scan, (self.robot_x, self.robot_y, self.robot_yaw),
++                                    min_valid=30, min_fraction=0.)
++        if evidence is None or evidence.reason != 'OK':
++            raise ValueError('EXIT_PASSAGE_SCAN_UNAVAILABLE')
++        scan_stamp = evidence.scan.header.stamp
++        samples = list(evidence.points()) + self.get_hokuyo_obstacles(cabin_only=False)
++        origin = self.world_to_elevator_local(self.robot_x, self.robot_y)
++        cabin = getattr(self, 'bank_selected', None)
++        planes = self.exit_passage_inner_planes_m
++        index = cabin if isinstance(cabin, int) and 0 <= cabin < len(planes) else 0
++        inner_plane = planes[index] if planes else 0.
++        # The bank offsets describe the departure geometry. After a before-exit
++        # map handoff, the active arrival geometry defines the aperture.
++        if getattr(self, 'arrival_map_ready', False):
++            inner_plane = 0.
++        if getattr(self, 'arrival_map_ready', False) and getattr(self, 'arrival_exit_local_pose', []):
++            goal = tuple(self.arrival_exit_local_pose[:2])
++        else:
++            goal = (self.manual_exit_local_x, self.manual_exit_local_y)
++        if origin[1] <= inner_plane or goal[1] >= 0. or self.door_width <= .08:
++            raise ValueError('EXIT_PASSAGE_GEOMETRY_UNAVAILABLE')
++        points = (self.world_to_elevator_local(float(x), float(y)) for x, y in samples
++                  if self.distance_from_obstacle_to_footprint(
++                      self.robot_x,self.robot_y,self.robot_yaw,x,y) > .01)
++        # Preserve the aisle between the base and its goal, including the
++        # parking footprint beyond the goal. Outside returns are kept.
++        result = exit_blockers(points, start=origin, goal=goal, door_width=self.door_width,
++                               half_width=max(self.robot_left_width,self.robot_right_width)+.06,
++                               end_margin=max(self.robot_front_length,self.robot_rear_length),
++                               inner_plane=inner_plane)
++        return result, scan_stamp.sec+scan_stamp.nanosec/1e9
++
++    def exit_passage_ready(self, *, only_blocked_status=False):
++        if not getattr(self, 'exit_passage_enabled', False):
++            return True
++        now, ros = self.lift_times()
++        raw, confirmed_open, _, door_counts = self.get_door_state()
++        was_prompting = self.exit_passage_prompt
++        self.exit_passage_prompt = False
++        reasons = ()
++        state = 'OBSERVATION_PENDING'
++        try:
++            if (self.stop_active or self.shutdown_requested or self.operation_finished
++                    or self.doorway_region() != 'INSIDE'
++                    or not self.lift_body_stopped(now, ros)
++                    or self.lift_cycle.phase not in ('WAIT_DESTINATION', 'READY_EXIT')
++                    or self.lift_cycle.packet_state != 'STOPPED_ESTIMATED'
++                    or not self.lift_cycle.fresh(now,ros)):
++                raise ValueError('EXIT_PASSAGE_NOT_STATIONARY_AT_ARRIVAL')
++            self.exit_passage_counts, stamp = self.exit_passage_observation()
++            # Require a fresh observation after lift stop. An earlier cabin
++            # obstruction or old corridor observation does not carry over.
++            if stamp <= self.lift_cycle.stop_confirmed_ros:
++                raise ValueError('EXIT_PASSAGE_SCAN_BEFORE_LIFT_STOP')
++            reasons = tuple(side for side, count in self.exit_passage_counts.items() if count)
++            state = 'BLOCKED' if reasons else 'CLEAR' if confirmed_open else 'DOOR_WAIT'
++        except ValueError:
++            self.exit_passage_counts = dict.fromkeys(SIDE_LABELS, 0)
++            stamp = 0.
++
++        if state == 'CLEAR':
++            if self.exit_passage_clear_since is None:
++                self.exit_passage_clear_since = now
++                self.exit_passage_clear_first_scan = stamp
++            ready = (now-self.exit_passage_clear_since >= .5
++                     and stamp > self.exit_passage_clear_first_scan)
++            state = 'CLEAR' if ready else 'CLEAR_CONFIRMING'
++        else:
++            self.exit_passage_clear_since = None
++            self.exit_passage_clear_first_scan = None
++            ready = False
++
++        # Door-face returns alone may be the moving panel. Prompt for a
++        # separate obstruction only when current evidence shows an opening.
++        if state == 'BLOCKED' and (confirmed_open or
++                (raw in ('OPEN','BLOCKED') and door_counts.get('open',0) >= 5)):
++            self.exit_passage_prompt = 'inside' in reasons or 'outside' in reasons
++        previous = self.exit_passage_state
++        self.exit_passage_state = state
++        voice = getattr(self, 'voice', None)
++        if voice is not None:
++            if self.exit_passage_prompt:
++                voice.repeat('exit_clear_way', interval=12.)
++            elif was_prompting:
++                voice.stop_repeat()
++        if state != previous:
++            self.safety_event('exit_passage_state', passage_state=state,
++                              obstacle_counts=self.exit_passage_counts)
++        if state == 'BLOCKED':
++            location = '・'.join(SIDE_LABELS[side] for side in reasons)
++            prompt = '。'+EXIT_PROMPT if self.exit_passage_prompt else ''
++            self.publish_status(f'降車待ち：{location}の通路に反射を検出{prompt}')
++        elif not only_blocked_status and state == 'OBSERVATION_PENDING':
++            self.publish_status('降車待ち：新しいLiDAR・車体停止を確認しています')
++        elif not only_blocked_status and state == 'CLEAR_CONFIRMING':
++            self.publish_status('降車待ち：通路が空いたことを確認しています')
++        return ready
+--- a/src/elevator_space_navigation/test/test_exit_passage.py
++++ b/src/elevator_space_navigation/test/test_exit_passage.py
+@@ -0,0 +1,105 @@
++"""Departure is held for a blocked passage and resumes only with new evidence."""
++from types import SimpleNamespace as NS
++from unittest.mock import Mock
++
++import pytest
++
++from elevator_space_navigation.elevator_entry_map_diff import ElevatorEntryMapDiff
++from elevator_space_navigation.exit_passage import ExitPassage, exit_blockers
++
++
++def test_corridor_classifies_both_sides_and_door_panel_separately():
++    points = [(0., .65), (.1, .23), (0., -.5), (.55, -.4), (0., -1.8)]
++    assert exit_blockers(points, start=(.03, 1.2), goal=(0., -1.2), door_width=1.14,
++                         half_width=.4, end_margin=.3, inner_plane=.24) == {
++        'inside': 1, 'doorway': 1, 'outside': 1,
++    }
++
++
++class ExitOwner(ExitPassage):
++    def __init__(self):
++        self.reset_exit_passage()
++        self.exit_passage_enabled = True
++        self.stop_active = self.shutdown_requested = self.operation_finished = False
++        self.doorway_region = lambda: 'INSIDE'
++        self.lift_cycle = NS(phase='READY_EXIT', packet_state='STOPPED_ESTIMATED',
++                             fresh=lambda *_:True, stop_confirmed_ros=10.)
++        self.lift_body_stopped = lambda *_:True
++        self.now = 12.
++        self.scan_stamp = 11.9
++        self.lift_times = lambda: (self.now, self.now)
++        self.get_clock = lambda: NS(now=lambda: NS(nanoseconds=round(self.now*1e9)))
++        self.get_door_state = lambda: self.door
++        self.door = ('OPEN', True, False, {'open':70})
++        self.obstacles = {'inside':0,'outside':0,'doorway':0}
++        self.exit_passage_observation = lambda: (self.obstacles,self.scan_stamp)
++        self.voice = Mock()
++        self.safety_event = Mock()
++        self.publish_status = Mock()
++        self.force_exit_elevator = Mock()
++        self.door_reopen_wait_start_time = None
++        self.door_reopen_confirmed_at = 10.
++        self.door_reopen_settle_sec = 3.
++        self.door_reopen_wait_timeout_sec = 0.
++        self.exit_path_retry_due = None
++        self.hold_door_open_during_exit = False
++        self.prepare_navigation_after_elevator_move = lambda *_:True
++
++    def tick(self, seconds=.5):
++        self.now += seconds
++        self.scan_stamp = self.now - .1
++        ElevatorEntryMapDiff.wait_for_door_reopen_and_exit(self)
++
++
++@pytest.mark.parametrize('side,label',[('inside','かご内'),('outside','廊下側')])
++def test_voice_and_wait_for_blocker_even_with_door_confirmed_open(side,label):
++    h = ExitOwner()
++    h.obstacles[side] = 4
++    h.tick(2.)
++    h.force_exit_elevator.assert_not_called()
++    h.voice.repeat.assert_called_with('exit_clear_way', interval=12.)
++    assert label in h.publish_status.call_args.args[0]
++    h.obstacles[side] = 0
++    h.tick()
++    h.force_exit_elevator.assert_not_called()
++    h.voice.stop_repeat.assert_called_once()
++    h.tick()
++    h.force_exit_elevator.assert_called_once()
++
++
++def test_partial_open_with_landing_blocker_prompts_but_never_dispatches():
++    h = ExitOwner()
++    h.door = ('BLOCKED', False, False, {'open':22})
++    h.obstacles['outside'] = 12
++    h.tick(4.)
++    h.voice.repeat.assert_called_with('exit_clear_way', interval=12.)
++    h.force_exit_elevator.assert_not_called()
++    h.obstacles['outside'] = 0
++    h.tick(5.)
++    h.force_exit_elevator.assert_not_called()
++
++
++def test_doorway_reflections_alone_do_not_trigger_request_to_make_way():
++    h = ExitOwner()
++    h.door = ('BLOCKED', False, False, {'open':56})
++    h.obstacles['doorway'] = 38
++    h.tick(4.)
++    h.voice.repeat.assert_not_called()
++    h.force_exit_elevator.assert_not_called()
++
++
++@pytest.mark.parametrize('state',['MOTION_STARTED','SAME_SCAN','MISSING_SCAN','PRE_STOP_SCAN'])
++def test_insufficient_evidence_cannot_send_exit(state):
++    h = ExitOwner()
++    assert not h.exit_passage_ready()
++    h.now += .7
++    if state == 'MOTION_STARTED':
++        h.lift_cycle.packet_state = 'UP_ACCELERATING_ESTIMATED'
++    elif state == 'MISSING_SCAN':
++        def missing():
++            raise ValueError('HOKUYO_MISSING')
++        h.exit_passage_observation = missing
++    elif state == 'PRE_STOP_SCAN':
++        h.scan_stamp = 9.
++    assert not h.exit_passage_ready()
++    h.voice.repeat.assert_not_called()
+--- a/config/profiles/current_2cars/entry.local.yaml
++++ b/config/profiles/current_2cars/entry.local.yaml
+@@ -136,6 +136,9 @@
+     door_command_topic: /elevator_test/unused_door_command
+     odom_topic: /odom
+     lift_cycle_enabled: true
++    exit_passage_enabled: true
++    # Array indices are car IDs. EV3's inner face is estimated from bag 1205_2.
++    exit_passage_inner_planes_m: [0.0, 0.0, 0.0, 0.24]
+     # Re-evaluate newly visible cabin space once after entry and body stop.
+     post_entry_update_enabled: true
+     post_entry_update_window_sec: 3.0

@@ -152,6 +152,12 @@ private:
   void timer_callback()
   {
     const auto current_time = now();
+    // Teleop has mux priority 255. Keep q authoritative even if another
+    // movement key is pressed while the keyboard stop is still active.
+    if (stopped_) {
+      linear_velocity_ = 0.0;
+      angular_velocity_ = 0.0;
+    }
     const bool has_manual_velocity =
       std::abs(linear_velocity_) > 0.01 || std::abs(angular_velocity_) > 0.01;
     bool within_grace_period = false;

@@ -8,10 +8,13 @@ from geometry_msgs.msg import TransformStamped
 from nav2_msgs.action import ComputePathToPose, NavigateToPose
 import pytest
 from rclpy.time import Time
+from sensor_msgs.msg import LaserScan
 from robotbase_waypoint import navigation_guard as guard
+from robotbase_waypoint import waypoint_follow as follow
 from robotbase_waypoint.waypoint_follow import GoalRecord, WaypointFollower
 from robotbase_waypoint.waypoint_io import Waypoint
 from tf2_msgs.msg import TFMessage
+from tf2_ros import Buffer, TransformException
 
 
 @pytest.fixture
@@ -181,3 +184,178 @@ def test_duplicate_and_backwards_tf_do_not_count_as_new_updates(node):
     tf.header.stamp = Time(seconds=9).to_msg()
     node._guard_tf(TFMessage(transforms=[tf]))
     assert node.tf_edges[('map', 'robot/odom')] == (10000000000, 100.)
+
+
+def prepare_startup(node, monkeypatch, health):
+    node.action_client = SimpleNamespace(wait_for_server=lambda **kwargs: True)
+    node.action_name = 'navigate_to_pose'
+    node._tf_health = health
+    monkeypatch.setattr(follow, 'monotonic', lambda: node.now)
+    monkeypatch.setattr(follow.rclpy, 'ok', lambda: True)
+
+    def spin(_node, **kwargs):
+        # Callback processing advances TF history, just as the real executor
+        # fills a newly created listener's initially empty buffer.
+        node.now += .1
+
+    monkeypatch.setattr(follow.rclpy, 'spin_once', spin)
+
+
+def test_start_waits_for_continuously_healthy_localization_before_first_goal(node, monkeypatch):
+    def health():
+        # Future-dated AMCL history initially cannot cover now. A later
+        # brief outage must restart the continuous readiness window.
+        good = node.now >= 101. and not 102. <= node.now < 102.5
+        return good, '' if good else 'extrapolation into the past'
+
+    prepare_startup(node, monkeypatch, health)
+    node._send_current_goal = lambda: node.sent.append(node.now)
+    node.start()
+    assert len(node.sent) == 1 and node.sent[0] >= 104.5
+    assert node.events.index('zero') < node.events.index(True)
+    assert node.events.count(False) == 1  # Stop released only after readiness.
+    assert not node.initial_localization_pending
+    assert not node.shutdown_request.requested
+
+
+def test_startup_without_localization_times_out_without_sending_goal(node, monkeypatch):
+    prepare_startup(node, monkeypatch, lambda: (False, 'map->odom missing'))
+    node.start()
+    assert node.shutdown_request.requested and not node.sent
+    assert 'Initial localization timed out: map->odom missing' == node.shutdown_request.reason
+    assert False not in node.events
+
+
+def test_shutdown_while_filling_initial_tf_history_never_sends_goal(node, monkeypatch):
+    prepare_startup(node, monkeypatch, lambda: (True, ''))
+
+    def stop_during_spin(_node, **kwargs):
+        node.request_shutdown('operator stopped')
+
+    monkeypatch.setattr(follow.rclpy, 'spin_once', stop_during_spin)
+    node.start()
+    assert not node.sent and False not in node.events
+
+
+def test_startup_stop_release_failure_never_sends_goal(node, monkeypatch):
+    prepare_startup(node, monkeypatch, lambda: (True, ''))
+    node._publish_stop = lambda value: value
+    node.start()
+    assert not node.sent
+    assert node.shutdown_request.reason == 'Initial localization stop release failed'
+
+
+def test_resume_and_goal_dispatch_cannot_bypass_initial_localization(node):
+    node.initial_localization_pending = True
+    node._publish_hokuyo_state = lambda: None
+    assert not WaypointFollower._send_current_goal(node)
+    response = node._set_paused(SimpleNamespace(data=False), SimpleNamespace())
+    assert not response.success and not node.sent
+    assert 'Initial localization' in response.message
+
+
+@pytest.fixture
+def tf_probe(monkeypatch):
+    """Use real tf2 interpolation with independently arriving TF and scans."""
+    probe = guard.NavigationGuard()
+    probe.now = 100.
+    probe.map_frame, probe.odom_frame, probe.base_frame = (
+        'map', 'robot/odom', 'robot/base_footprint')
+    probe.tf_edges, probe.static_tf_edges, probe.scans = {}, set(), {}
+    probe.tf_freshness_sec = .5
+    probe.tf_buffer = Buffer()
+    probe.get_clock = lambda: SimpleNamespace(now=lambda: Time(seconds=probe.now))
+    monkeypatch.setattr(guard, 'monotonic', lambda: probe.now)
+
+    def add(parent, child, stamp, static=False):
+        tf = TransformStamped()
+        tf.header.frame_id, tf.child_frame_id = parent, child
+        tf.header.stamp = Time(seconds=stamp).to_msg()
+        tf.transform.rotation.w = 1.
+        if static:
+            probe.tf_buffer.set_transform_static(tf, 'test')
+            probe._guard_static_tf(TFMessage(transforms=[tf]))
+        else:
+            probe.tf_buffer.set_transform(tf, 'test')
+            probe._guard_tf(TFMessage(transforms=[tf]))
+
+    def scan(stamp):
+        msg = LaserScan()
+        msg.header.frame_id = 'robot/lidar_link'
+        msg.header.stamp = Time(seconds=stamp).to_msg()
+        probe._guard_scan(msg)
+
+    probe.add_tf, probe.add_scan = add, scan
+    add('map', 'robot/odom', 99.)
+    add('map', 'robot/odom', 101.)
+    add('robot/odom', 'robot/base_footprint', 99.6)
+    add('robot/odom', 'robot/base_footprint', 99.98)
+    add('robot/base_footprint', 'robot/lidar_link', 0., static=True)
+    return probe
+
+
+def test_scan_arriving_before_its_odom_tf_uses_fresh_preceding_scan(tf_probe):
+    tf_probe.add_scan(99.9)
+    tf_probe.add_scan(99.99)  # Newest scan is 10 ms ahead of the odom TF.
+    with pytest.raises(TransformException):
+        tf_probe.tf_buffer.lookup_transform('map', 'robot/lidar_link', Time(seconds=99.99))
+    assert tf_probe._tf_health() == (True, '')
+
+
+def test_pending_scan_without_transformable_predecessor_remains_unhealthy(tf_probe):
+    tf_probe.add_scan(99.99)
+    healthy, reason = tf_probe._tf_health()
+    assert not healthy and 'no fresh transformable sample' in reason
+    tf_probe.add_tf('robot/odom', 'robot/base_footprint', 100.)
+    assert tf_probe._tf_health() == (True, '')
+
+
+def test_old_transformable_scan_cannot_hide_pending_newest_scan(tf_probe):
+    tf_probe.add_scan(99.4)  # Transformable, but outside the 0.5-second window.
+    tf_probe.add_scan(99.99)
+    assert not tf_probe._tf_health()[0]
+
+
+def test_scan_history_cannot_hide_stale_tf_or_stale_scan_stream(tf_probe):
+    tf_probe.add_scan(99.9)
+    assert tf_probe._tf_health()[0]
+    tf_probe.now = 100.6
+    assert not tf_probe._tf_health()[0]
+    tf_probe.add_tf('map', 'robot/odom', 101.6)
+    tf_probe.add_tf('robot/odom', 'robot/base_footprint', 100.6)
+    assert tf_probe._tf_health() == (False, 'scan robot/lidar_link is stale')
+
+
+def test_one_scan_must_transform_to_both_map_and_odom(tf_probe):
+    # The predecessor fits odom history but predates the map history; the
+    # newest fits map history but is ahead of odom. Neither certifies health.
+    tf_probe.tf_buffer.clear()
+    tf_probe.add_tf('map', 'robot/odom', 99.95)
+    tf_probe.add_tf('map', 'robot/odom', 101.)
+    tf_probe.add_tf('robot/odom', 'robot/base_footprint', 99.6)
+    tf_probe.add_tf('robot/odom', 'robot/base_footprint', 99.98)
+    tf_probe.add_scan(99.9)
+    tf_probe.add_scan(99.99)
+    assert not tf_probe._tf_health()[0]
+
+
+def test_timeout_records_last_failure_when_current_sample_is_healthy(node, monkeypatch):
+    def health():
+        # Repeated brief failures keep resetting readiness; make the sample
+        # at the deadline healthy to reproduce the bag's empty timeout text.
+        good = node.now >= 120. or int((node.now - 100.) * 10) % 3 != 0
+        return good, '' if good else 'scan waiting for odom TF'
+
+    prepare_startup(node, monkeypatch, health)
+    node.start()
+    assert not node.sent
+    assert 'last failure: scan waiting for odom TF' in node.shutdown_request.reason
+
+
+def test_elevator_route_can_start_without_controller_after_tf_is_ready(node, monkeypatch):
+    node.waypoints[node.index] = Waypoint(74, 73., 0., 0., elevator=True)
+    prepare_startup(node, monkeypatch, lambda: (True, ''))
+    node.elevator_client = SimpleNamespace(service_is_ready=lambda: False)
+    node.start()
+    assert node.sent == [node.index] and not node.shutdown_request.requested
+    assert not node.initial_localization_pending

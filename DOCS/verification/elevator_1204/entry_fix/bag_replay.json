@@ -1,0 +1,18 @@
+{
+  "before": {
+    "selected_id": null,
+    "selected_at": null,
+    "final_phase": "WAIT_INITIAL_OPEN",
+    "navigation_goals": 0,
+    "callback_navigation_goals": 0,
+    "entry_enabled": false
+  },
+  "after": {
+    "selected_id": 3,
+    "selected_at": 1796378074.069626,
+    "final_phase": "BANK_WAIT_OPEN",
+    "navigation_goals": 0,
+    "callback_navigation_goals": 0,
+    "entry_enabled": false
+  }
+}

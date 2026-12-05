@@ -1,0 +1,117 @@
+elevator_door_node:
+  ros__parameters:
+    use_sim_time: false
+    # Receipt deadlines use steady time; header age uses the ROS clock.
+    scan_timeout_sec: 1.0
+    pose_timeout_sec: 2.0
+    scan_stamp_timeout_sec: 1.0
+    pose_stamp_timeout_sec: 2.0
+    require_header_stamp: true
+    future_stamp_tolerance_sec: 0.1
+    scan_topic: /scan3
+    pose_topic: /amcl_pose
+    use_odom_pose: false
+    odom_topic: /odom
+    odom_to_map_x: 0.0
+    odom_to_map_y: 0.0
+    odom_to_map_yaw: 0.0
+    door_state_topic: /elevator_door_state
+    door_left_x: 0.717526245117
+    door_left_y: 9.917693328857
+    door_right_x: 1.066542434692
+    door_right_y: 11.005068969727
+    elevator_inside_sign: 1.0
+
+elevator_entry_map_diff:
+  ros__parameters:
+    # 停止保持は使わず、Nav2のキャンセル完了後は次の開始要求を待つ。
+    stop_latching_enabled: false
+    # 停止中もAMCLに新しいscanによる再観測を要求する（位置の再配信ではない）。
+    amcl_refresh_enabled: true
+    # 001:入室 / 002:退室 / 003:入室不可 / 004:経路観測。各音声は開始要求ごとに1回。
+    voice_enabled: true
+    voice_device: default
+    # 空欄はインストール済みパッケージの audio/ を使用。
+    voice_directory: ''
+    watchdog_period_sec: 0.1
+    watchdog_max_gap_sec: 0.5
+    nav_accept_timeout_sec: 3.0
+    cancel_timeout_sec: 3.0
+    safety_lock_topic: /elevator_safety_stop
+    use_sim_time: false
+    # Receipt deadlines use steady time; header age uses the ROS clock.
+    scan_timeout_sec: 1.0
+    pose_timeout_sec: 2.0
+    scan_stamp_timeout_sec: 1.0
+    pose_stamp_timeout_sec: 2.0
+    require_header_stamp: true
+    future_stamp_tolerance_sec: 0.1
+    map_yaml_path: /home/yakiniku/robotbase_ws_renya/maps_waypoints/maps/.runtime/1018.yaml
+    start_immediately: false
+    # 起動後に最初の閉扉を確認したら1回だけ自動開始し、開扉を待って入室する。
+    auto_start_on_closed: true
+    # 行先決定後にYAMLパス・退室後の自己位置を設定し、有効化する。
+    switch_map_after_exit: false
+    exit_map_yaml_path: ''
+    # 切替先地図での [x(m), y(m), yaw(rad)]。有効化時は指定必須。
+    # exit_map_initial_pose: [12.0, 3.0, 1.57]
+    exit_map_switch_timeout_sec: 30.0
+    exit_map_localization_wait_sec: 2.0
+    entry_start_topic: /elevator_entry_start
+    scan_topic: /scan3
+    pose_topic: /amcl_pose
+    use_odom_pose: false
+
+    # /clicked_point の実測ドア端（map座標）。
+    door_left_x: 0.717526245117
+    door_left_y: 9.917693328857
+    door_right_x: 1.066542434692
+    door_right_y: 11.005068969727
+    elevator_inside_sign: 1.0
+
+    use_door_based_elevator: true
+    elevator_x_min: -1.06005115509
+    elevator_x_max: 0.928071784973
+    elevator_y_min: 9.602015686035
+    elevator_y_max: 11.925830078125
+    elevator_local_x_min: -1.03
+    elevator_local_x_max: 1.04
+    elevator_local_y_min: 0.29
+    elevator_local_y_max: 1.77
+    use_elevator_polygon: true
+    # かご内4点を外周順に配置（RVizでクリックした順番の3点目と4点目を入れ替え）。
+    elevator_polygon_x: [0.928071784973, -0.494342041016, -1.06005115509, 0.262468147278]
+    elevator_polygon_y: [11.53606338501, 11.925830078125, 10.009070587158, 9.602015686035]
+    grid_step: 0.10
+    safe_distance: 0.30
+    robot_front_length: 0.30
+    robot_rear_length: 0.30
+    robot_left_width: 0.29
+    robot_right_width: 0.29
+    footprint_sample_step: 0.08
+    static_wall_clearance: 0.20
+
+    use_door_front_forbidden: true
+    door_front_local_x_min: -0.55
+    door_front_local_x_max: 0.55
+    door_front_local_y_min: 0.00
+    door_front_local_y_max: 0.60
+
+    use_exiting_person_wait: false
+    use_door_open_check: true
+    # 毎回の入室開始時には開扉確認する。入室Nav2実行中はドア変化で取消しない。
+    entry_door_check_once: true
+    use_full_door_cycle: true
+    hold_door_open_during_exit: false
+
+    dynamic_costmap_profile: true
+    inflation_radius: 0.40
+    entry_cost_scaling_factor: 8.0
+    normal_inflation_radius: 0.70
+    normal_global_cost_scaling_factor: 3.0
+    normal_local_cost_scaling_factor: 5.0
+
+    clear_costmaps_before_exit: false
+    reset_amcl_from_odom_before_exit: false
+    cmd_vel_topic: /cmd_vel_stop
+    door_command_topic: /door_cmd

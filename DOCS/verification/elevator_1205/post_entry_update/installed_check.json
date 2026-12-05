@@ -1,0 +1,12 @@
+{
+  "all_applied_hashes_match": true,
+  "installed_module": "/home/koko-chan-nuc/kuwa_ws2/src/elevator_space_navigation/elevator_space_navigation/post_entry_update.py",
+  "profile": "current_2cars",
+  "settings": {
+    "post_entry_update_enabled": true,
+    "post_entry_update_window_sec": 3.0,
+    "post_entry_update_min_distance_m": 0.3,
+    "post_entry_update_max_distance_m": 0.6,
+    "post_entry_update_min_score_gain": 0.5
+  }
+}

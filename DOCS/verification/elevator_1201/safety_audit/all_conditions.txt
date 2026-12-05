@@ -1,0 +1,475 @@
+2026-12-01 エレベーター安全停止条件：全理由一覧
+対象：/home/koko-chan-nuc/kuwa_ws2 の現在のソースとnakanoshima設定。
+
+名前付き停止理由 76系列、停止・FAULTへの呼出箇所 79。
+同じコードの複数出現・例外文言の違いは1系列として集計。
+
+現在OFF（条件・設定）：4
+現在OFF（退出前切替）：5
+現在OFF（複数基）：9
+現設定の自動停止候補：46
+現在OFF（追加軌道監視）：7
+通常は先に一時待機：1
+操作による停止：3
+既存停止への連動：1
+
+注意：現在の設定で使う自動停止候補は、実際に毎回起こるという意味ではない。
+乗車前の入力不足は一時待機が先に働く場合がある。最初の停止理由はsafety.reasonを見る。
+任意の例外文言、起動時設定拒否、Nav2/駆動/ハードウェア独自の停止は下記件数に含めない。
+
+01. ACTIVE_MAP_CHANGED_OR_MISMATCHED [現在OFF（条件・設定）]
+地図切替：活動中の地図が不一致
+発生条件：verify_active_map=trueかつswitch_map_after_exit=falseで、限定した活動段階に別の/mapが来る。
+想定例：現在の退出後切替trueではこの分岐は使わない。
+実装：src/elevator_space_navigation/elevator_space_navigation/exit_map_switch.py:132
+
+02. ARRIVAL_HOLD_AUTHORIZATION_LOST [現在OFF（退出前切替）]
+退出前切替：到着側待機の許可条件喪失
+発生条件：ARRIVAL_HOLD中にcan_exit=false。
+想定例：manual/map_only/preview等の退出前切替用。現在は使わない。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py:358
+
+03. ARRIVAL_INITIAL_POSE_OUTSIDE_CABIN [現在OFF（退出前切替）]
+退出前切替：初期姿勢が到着かご内に収まらない
+発生条件：退出前地図切替の初期姿勢で車体footprintがかご外へはみ出す。
+想定例：switch_map_before_exit=true時だけ。現在はfalse。
+実装：src/elevator_space_navigation/elevator_space_navigation/arrival_map.py:76
+
+04. ARRIVAL_MAP_CHANGED_AFTER_READY [現在OFF（退出前切替）]
+退出前切替：準備後に到着地図が変化
+発生条件：到着側準備完了後に/mapが期待内容と一致しなくなる。
+想定例：退出前切替用。現在は使わない。
+実装：src/elevator_space_navigation/elevator_space_navigation/arrival_map.py:96
+
+05. ARRIVAL_MAP_FAILED * [現在OFF（退出前切替）]
+退出前切替：到着切替処理の例外
+発生条件：退出前の地図・姿勢・costmapサービス等で例外。
+想定例：退出前切替用。現在は使わない。
+実装：src/elevator_space_navigation/elevator_space_navigation/arrival_map.py:200
+
+06. ARRIVAL_MAP_TIMEOUT_OR_STOP_EVIDENCE_LOST [現在OFF（退出前切替）]
+退出前切替：到着切替の時間・静止条件喪失
+発生条件：30秒超、退出許可喪失、車体静止未確認、別のactive goal。
+想定例：退出前切替用。現在は使わない。
+実装：src/elevator_space_navigation/elevator_space_navigation/arrival_map.py:198
+
+07. BANK_APPROACH_LEFT_OUTSIDE [現在OFF（複数基）]
+複数基：接近中にドア外の余裕を失う
+発生条件：接近・譲り待ち中、車体頂点がドア手前0.3m以上外に収まらない。
+想定例：複数基モードだけ。現在は無効。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:292
+
+08. BANK_APPROACH_NOT_OUTSIDE [現在OFF（複数基）]
+複数基：接近到達時にドア外でない
+発生条件：接近ゴール成功後に車体全体OUTSIDEを確認できない。
+想定例：複数基モードだけ。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py:342
+
+09. BANK_ARRIVAL_TIMEOUT [現在OFF（複数基）]
+複数基：到着エレベーター待ち超過
+発生条件：WAIT_ARRIVALでbank_wait_timeout超。
+想定例：複数基モードだけ。bank.yamlの期限。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py:272
+
+10. BANK_DOOR_OBSERVATION_LOST [現在OFF（複数基）]
+複数基：接近中のドア観測喪失
+発生条件：接近・譲り中にドア入力が無効・未受信・古い。
+想定例：複数基モードだけ。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:296
+
+11. BANK_GEOMETRY_OR_OUTSIDE_INVALID [現在OFF（複数基）]
+複数基：選択号機の形状・位置不整合
+発生条件：号機選択後に幾何が無効、または車体全体がそのドア外でない。
+想定例：複数基モードだけ。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py:308
+
+12. BANK_OPEN_RECONFIRM_TIMEOUT [現在OFF（複数基）]
+複数基：接近後の再開扉確認待ち超過
+発生条件：接近後に新鮮な開扉や開始条件がそろわずbank_wait_timeout超。
+想定例：複数基モードだけ。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py:317 / src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py:326
+
+13. BANK_YIELD_CANCEL_TIMEOUT [現在OFF（複数基）]
+複数基：譲るためのNav2取消が未完了
+発生条件：譲り開始から3秒超、未終端の接近ゴールが残る。
+想定例：複数基モードだけ。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py:251
+
+14. BANK_YIELD_INPUT_OR_STOP_ROUTE_LOST [現在OFF（複数基）]
+複数基：譲り待ちの入力・停止経路喪失
+発生条件：譲り待ち中のscan/pose無効またはmux未確認。
+想定例：複数基モードだけ。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py:246
+
+15. BANK_YIELD_TIMEOUT [現在OFF（複数基）]
+複数基：譲り待ち超過
+発生条件：譲り開始からbank_wait_timeout超。
+想定例：複数基モードだけ。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py:255
+
+16. BOARDING_SKIP_INPUT_OR_OUTSIDE_LOST [現設定の自動停止候補]
+乗車前・見送り：見送り待機中の安全条件喪失
+発生条件：見送り中に停止mux未確認、scan/pose無効、車体がOUTSIDEでない、未終端ゴールがある。
+想定例：待機中の位置ずれ・通信途絶。入力不足は先に一時待機へ分岐する場合もある。
+実装：src/elevator_space_navigation/elevator_space_navigation/boarding_admission.py:149
+
+17. BOARDING_SKIP_NOT_IDLE_OUTSIDE [現設定の自動停止候補]
+乗車前・見送り：見送り時に安全な待機状態でない
+発生条件：見送り要求時にNav2未終端・経路確認中・WAIT_INITIAL_OPEN以外・車体がドア外でない。
+想定例：走行所有権や状態の食い違い。
+実装：src/elevator_space_navigation/elevator_space_navigation/boarding_admission.py:84
+
+18. BOARDING_SKIP_TIMEOUT [現在OFF（条件・設定）]
+乗車前・見送り：見送り待ちの期限超過
+発生条件：boarding_skip_timeout_sec>0のとき、その時間を超えて待機。
+想定例：現在は0で無効。乗車見送りの時間上限は設けていない。
+実装：src/elevator_space_navigation/elevator_space_navigation/boarding_admission.py:144
+
+19. BOARD_BODY_STOP_TIMEOUT [現設定の自動停止候補]
+入室・乗車停止：乗車・静止確認の期限超過
+発生条件：入室Nav2成功後180秒以内に新鮮な入力・車体全体INSIDE・odom静止がそろわない。
+想定例：目標が手前、AMCLずれ、odom途絶、車体が動く。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py:301
+
+20. CONTROLLER_SNAPSHOT_FAILED * [現設定の自動停止候補]
+設定切替：通常制御設定の取得・検査失敗
+発生条件：元のMPPI重み取得に例外、応答不足、MPPI以外、vx_min>=0、必要critics欠落、無効な重み。
+想定例：後退できない設定、plugin・criticの不一致。
+実装：src/elevator_space_navigation/elevator_space_navigation/controller_weights.py:68 / src/elevator_space_navigation/elevator_space_navigation/controller_weights.py:105
+
+21. CONTROLLER_SNAPSHOT_TIMEOUT [現設定の自動停止候補]
+設定切替：通常制御設定の取得待ち超過
+発生条件：MPPIの元設定の照会を発行した後、5秒を超えて未完了。
+想定例：controller_serverのパラメーター応答停止。
+実装：src/elevator_space_navigation/elevator_space_navigation/controller_weights.py:56
+
+22. DOOR_NOT_CONFIRMED_OPEN [現設定の自動停止候補]
+共通監視：必要な開扉確認を喪失
+発生条件：経路確認中や開扉の記憶を持たない走行中に、新鮮な開扉確定がない。現設定では入室・退出の走行ゴール開始後の再判定は原則免除される。
+想定例：経路計算中の遮蔽、扉判定が古い。扉再判定だけで走行中に必ず止まる設定ではない。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:310
+
+23. DOOR_OPEN_DURING_LIFT_MOTION [現在OFF（条件・設定）]
+閉扉・昇降：昇降中の開扉判定
+発生条件：WAIT_LIFT_STOPでOPEN、かつlift_exit_door_after_stop=falseの場合だけ。
+想定例：現設定trueではこの理由で停止しない。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:98
+
+24. ENTRY_ADMISSION_TIMEOUT [現設定の自動停止候補]
+Nav2・経路：入室許可の再確認期限超過
+発生条件：入室ゴール保留後、静止・IMUなどを再確認する10秒の期限を超えた。
+想定例：経路はあるが車体停止・新鮮な開始条件がそろわない。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py:4285
+
+25. ENTRY_RETREAT_EXCEPTION * [現設定の自動停止候補]
+入室・乗車停止：入室失敗後の退避処理の例外
+発生条件：Nav2が入室をABORTした後、ドア外への退避判定・要求中に例外。
+想定例：退避計算・データ処理の異常。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:508
+
+26. ENTRY_RETREAT_NOT_OUTSIDE [現設定の自動停止候補]
+入室・乗車停止：退避成功でもドア外でない
+発生条件：entry_retreatのNav2成功後、車体全体のOUTSIDEが確認できない。
+想定例：目標許容誤差、位置ずれ、実際に車体が残っている。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py:4098
+
+27. EXIT_BODY_STOP_TIMEOUT [現設定の自動停止候補]
+退出・停止確認：退出・静止確認の期限超過
+発生条件：退出Nav2成功から180秒以内に入力有効・全車体OUTSIDE・odom静止がそろわない。
+想定例：敷居に残る、自己位置ずれ、odom欠測。先に乗車後の通算180秒が尽きる場合もある。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py:337
+
+28. EXIT_MAP_SWITCH_FAILED * [現設定の自動停止候補]
+地図切替：退出後の地図切替失敗
+発生条件：開始時の車体退出・停止・Nav2終端未確認、座標変換失敗、切替中に静止を失う、サービス失敗/内容不一致/例外、または切替開始から30秒。
+想定例：LoadMap応答欠測、初期姿勢サービス欠測、AMCL/TF不一致、costmap消去や通常設定復帰待ちが解消しない。
+実装：src/elevator_space_navigation/elevator_space_navigation/exit_map_switch.py:192
+
+29. EXPERIMENT_TIMEOUT [現在OFF（条件・設定）]
+研究設定：実験用の時間上限
+発生条件：研究記録が活動し、experiment_timeout_sec>0の時間を超過。
+想定例：現在0、研究記録も未設定。
+実装：src/elevator_space_navigation/elevator_space_navigation/research_ros.py:127
+
+30. INPUT_INVALID * [現設定の自動停止候補]
+共通監視：LiDAR・自己位置が無効
+発生条件：経路確認中またはNav2処理中にscan/poseの受信・ヘッダ鮮度が無効。scanは1秒、poseは2秒、未来時刻許容0.1秒。
+想定例：scan途絶、AMCL停止、時刻ずれ。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:287
+
+31. LIFT_CLOCK_REVERSED [現設定の自動停止候補]
+閉扉・昇降：ROS時刻が乗車開始より前
+発生条件：乗車後の監視でROS時刻がarm時刻より巻き戻った。
+想定例：時計のリセット・時刻同期の変化。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:79
+
+32. LIFT_DIRECTION_SEQUENCE_INVALID [現設定の自動停止候補]
+閉扉・昇降：上下方向の推定順序が不整合
+発生条件：上昇監視中に下降側の状態を受信する等、現在方向と一致しない。
+想定例：波形誤分類、加減速の取り違え。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:197
+
+33. LIFT_EVALUATION_UNAVAILABLE [現在OFF（追加軌道監視）]
+追加軌道監視：乗降中の軌道監視準備喪失
+発生条件：入室後・昇降待ち・退出停止等でsweep_admission_ready=false。
+想定例：sweep_monitor_enabled=trueのみ。現在false。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py:295
+
+34. LIFT_EXIT_AUTHORIZATION_LOST [現設定の自動停止候補]
+退出・停止確認：退出許可の条件を喪失
+発生条件：EXITING/WAIT_EXIT_STOPでcan_exit=false。IMU停止・鮮度・承認・行程期限・停止後開扉の記憶を確認。
+想定例：IMU不調、再閉扉による行程変更、180秒上限など。直前に別理由で停止することもある。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py:335 / src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py:353
+
+35. LIFT_IMU_CLOCK_REVERSED [現設定の自動停止候補]
+IMU入力検査：IMUサンプル時刻が逆転
+発生条件：新しいsequenceなのにstampが前回以下。
+想定例：時刻逆転、異常なパケット順序。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:145
+
+36. LIFT_IMU_INDETERMINATE [現設定の自動停止候補]
+IMU入力検査：IMUが昇降を判断できない
+発生条件：calibratedでない、またはSTOPPED/UP・DOWNの加速・等速・減速以外の状態。
+想定例：CALIBRATING、IMU_TIMEOUT、INVALID_IMU、UNKNOWN。検出器の90秒上限もUNKNOWNになる。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:154
+
+37. LIFT_IMU_INVALID_TIME [現設定の自動停止候補]
+IMU入力検査：IMUサンプル時刻の値不正
+発生条件：stamp/ageが数値でない・非有限・stamp<=0・age<0。
+想定例：無効な時刻、未初期化データ。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:134
+
+38. LIFT_IMU_MISSING [現設定の自動停止候補]
+閉扉・昇降：乗車後の新しいIMU未受信
+発生条件：arm後1.5秒超、新しい有効なIMU監視パケットを受信できない。
+想定例：乗車前の古いパケットしかない、受信切断。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:86
+
+39. LIFT_IMU_PROTOCOL [現設定の自動停止候補]
+IMU入力検査：IMU推定メッセージ形式不正
+発生条件：schemaが整数1でない、monitor_id/frame_idの形式不正、generation/sequence/sample_sequenceの型不正。
+想定例：別ノード・異なる形式・壊れたパケット。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:125 / src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:132
+
+40. LIFT_IMU_SAMPLE_GAP [現設定の自動停止候補]
+IMU入力検査：IMU推定の連続性喪失
+発生条件：新しいパケットの受信間隔またはsample stamp差が1.5秒超。
+想定例：推定や生サンプルの長い欠落。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:148
+
+41. LIFT_IMU_SOURCE_CHANGED [現設定の自動停止候補]
+IMU入力検査：乗車中にIMU推定の出所が変化
+発生条件：monitor_id、generation、frame_idのいずれかが途中変更。
+想定例：IMU監視の再起動・再校正・センサframe変更。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:141
+
+42. LIFT_IMU_STALE [現設定の自動停止候補]
+閉扉・昇降：IMU推定状態が古い
+発生条件：一度受信後、推定の受信間隔またはサンプルの古さが1.5秒超。
+想定例：監視配信停止・生IMU停止・処理遅延。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:83
+
+43. LIFT_IMU_STALE_STAMP [現設定の自動停止候補]
+IMU入力検査：IMUサンプルが古い・未来
+発生条件：stampが受信時ROS時刻より0.1秒超未来、またはサンプル古さ/付帯ageが1.5秒超。
+想定例：時計ずれ、キュー滞留。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:139
+
+44. LIFT_IMU_UNAVAILABLE_DURING_BOARDING [現設定の自動停止候補]
+入室・乗車停止：入室中のIMU準備喪失
+発生条件：ENTERINGまたはWAIT_BOARD_STOPでIMU監視のfresh/calibrated/有効状態を失う。
+想定例：入室中のIMU途絶・再校正・監視ノード再起動。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py:290
+
+45. LIFT_MOTION_WITHOUT_NEW_BASELINE [現設定の自動停止候補]
+閉扉・昇降：閉扉後の停止基準なしで動いた
+発生条件：閉扉確定後の新しいSTOPPEDを受ける前に移動状態、または発進段階で期待しない移動状態を受信。
+想定例：閉扉確定が遅れ、加速・等速から受信した。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:174
+
+46. LIFT_MOVED_AFTER_STOP [現設定の自動停止候補]
+閉扉・昇降：停止後に再移動推定
+発生条件：WAIT_DESTINATION/READY_EXITでSTOPPED以外を受信。現設定の閉扉中再昇降継続はfalse。
+想定例：11/29の13:47試行。途中停止・再移動、または停止推定の誤り。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:220
+
+47. LIFT_OWNER_FINISHED_BEFORE_BODY_EXIT [現設定の自動停止候補]
+退出・停止確認：車体退出前に制御が終了扱い
+発生条件：LiftCycleが活動中なのに上位制御operation_finished=true。
+想定例：処理状態の不整合。終了＝車体退出成功と誤認しないための防御。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py:310
+
+48. LIFT_PREBOARD_DATA_UNAVAILABLE [通常は先に一時待機]
+乗車前・見送り：乗車前のIMU等が準備不足
+発生条件：WAIT_INITIAL_OPEN/WAIT_SKIPでIMU・評価・scan/poseの準備不足。現設定ではpreboard_wait_tickによる一時待機が先に働く。
+想定例：一時待機を使わない構成、または前段の判定後に条件が変化する場合。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py:287
+
+49. LIFT_STOP_WITHOUT_QUALIFIED_MOTION [現設定の自動停止候補]
+閉扉・昇降：有効な昇降の証拠なしに停止推定
+発生条件：減速を確認していない、または発進から2秒未満でSTOPPEDを受信。
+想定例：振動を発進と誤認、短いパルス、減速の欠落。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:187
+
+50. LIFT_WAIT_TIMEOUT [現設定の自動停止候補]
+閉扉・昇降：乗車後の通算期限超過
+発生条件：乗車・車体停止確認でarmしてから180秒。閉扉・発進・停止・開扉待ち・退出完了前まで共有し、途中で延長しない。
+想定例：閉扉見逃し、発進未検出、開扉待ち、退出遅延。再閉扉でも期限はリセットしない。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle.py:76
+
+51. MANUAL_STOP [操作による停止]
+操作：停止ボタン・手動stop
+発生条件：操作者が停止要求を出す。
+想定例：意図した停止。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py:1156
+
+52. NAV_ACCEPT_TIMEOUT [現設定の自動停止候補]
+Nav2・経路：Nav2受付応答の期限超過
+発生条件：NavigateToPose送信後3秒を超えても受付応答なし。
+想定例：Nav2高負荷、通信・応答処理の遅延。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:312
+
+53. NAV_PROFILE_UPDATE_FAILED [現設定の自動停止候補]
+設定切替：入退室・通常設定の更新失敗
+発生条件：global/local costmapやMPPI設定更新で拒否・例外・想定と違う応答。
+想定例：パラメーター名・型・更新拒否。通常設定への復帰時も対象。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py:1371
+
+54. NAV_PROFILE_UPDATE_TIMEOUT [現設定の自動停止候補]
+設定切替：入退室・通常設定の更新待ち超過
+発生条件：パラメーター更新要求が進行中のまま5秒を超え、次の確認呼出しがあった。
+想定例：global/local costmapまたはcontroller設定更新の応答不良。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py:1275
+
+55. NAV_REJECTED [現設定の自動停止候補]
+Nav2・経路：走行ゴールを拒否
+発生条件：Nav2がNavigateToPoseをaccepted=falseで返した。
+想定例：Nav2の非稼働・受付拒否。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:454
+
+56. NAV_RESPONSE_EXCEPTION * [現設定の自動停止候補]
+Nav2・経路：走行受付処理の例外
+発生条件：受付応答や結果待ち登録の処理で例外。
+想定例：Action応答不良・通信異常。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:468
+
+57. NAV_RESULT_EXCEPTION * [現設定の自動停止候補]
+Nav2・経路：走行結果の異常
+発生条件：結果取得で例外、または成功・中止・キャンセル以外の状態を終端結果として受信。
+想定例：結果応答の不正、通信例外。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:480
+
+58. NAV_RESULT_TIMEOUT [現設定の自動停止候補]
+Nav2・経路：走行結果の期限超過
+発生条件：Nav2受付後60秒を超えて終端結果なし。入室・退出の各ゴールで監視。
+想定例：狭い入口で停滞、障害物、復旧動作の長期化。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:314
+
+59. NAV_SEND_EXCEPTION * [現設定の自動停止候補]
+Nav2・経路：走行ゴール送信の例外
+発生条件：NavigateToPose送信処理で例外。届いていないと断定せず停止・取消する。
+想定例：Action通信やクライアントの異常。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:439
+
+60. NAV_TERMINAL_FAILURE * [現設定の自動停止候補]
+Nav2・経路：Nav2が失敗・キャンセル
+発生条件：自分が譲り待ちのため要求した取消を除き、ABORTED/CANCELEDで終端。入室失敗時は安全な退避処理へ進める場合がある。
+想定例：経路不成立、追従不能、外部からの取消。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:510
+
+61. OPERATOR_TAKEOVER [操作による停止]
+操作：自動制御から手動へ引継ぎ
+発生条件：一時待機から明示の手動引継ぎを行う際、自動制御を終了状態へする。
+想定例：意図した引継ぎ。許可条件成立後だけ専用停止ロックを解放。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:373
+
+62. OWNER_STOPPED [既存停止への連動]
+連動状態：上位停止を昇降状態へ反映
+発生条件：既にstop_activeのとき活動中のLiftCycleをFAULTへ。
+想定例：独立した最初の停止原因ではない。最初の原因はsafety.reasonを見る。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py:275
+
+63. PLANNER_RESPONSE_EXCEPTION * [現設定の自動停止候補]
+Nav2・経路：経路受付処理の例外
+発生条件：ComputePathToPose受付応答の取得に失敗。
+想定例：planner応答の例外。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py:3760
+
+64. PLANNER_RESULT_EXCEPTION * [現設定の自動停止候補]
+Nav2・経路：経路結果処理の例外
+発生条件：ComputePathToPoseの結果取得に失敗。
+想定例：planner結果の例外。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py:3825
+
+65. PLANNER_SEND_EXCEPTION * [現設定の自動停止候補]
+Nav2・経路：経路要求送信の例外
+発生条件：ComputePathToPoseの送信時に例外。
+想定例：planner Action通信異常。単なる経路なしは乗車見送りと区別。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py:3732
+
+66. PREBOARD_DATA_LOST_DURING_NAVIGATION [現設定の自動停止候補]
+乗車前・見送り：データ待ちへ移れない走行状態
+発生条件：乗車前の入力不足を一時待機へ移す際、未終端の走行ゴールがある。
+想定例：走行中なのに自動復帰可能な待機へ移行しようとした。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py:233
+
+67. PREBOARD_WAIT_BODY_NOT_OUTSIDE [現設定の自動停止候補]
+乗車前・見送り：待機位置がドア外ではない
+発生条件：乗車前の入力待ちへ移行・維持する際、有効な姿勢で車体領域がOUTSIDEでない。
+想定例：ドアをまたぐ・かご内、またはそのように推定された。
+実装：src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py:236
+
+68. SHUTDOWN [操作による停止]
+操作：活動中の制御終了
+発生条件：乗降・走行などを所有している制御へ終了要求。何も所有しない待機ノードの終了は新しい停止ロックを発行しない。
+想定例：Ctrl+C、GUIの制御終了。異常停止と区別。
+実装：src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py:4395 / src/elevator_space_navigation/elevator_space_navigation/elevator_entry_map_diff.py:4390
+
+69. STOP_ROUTE_UNVERIFIED * [現設定の自動停止候補]
+共通監視：停止経路を未確認
+発生条件：経路確認中・ゴール送信中・走行中にtwist_muxの停止入力・永続ロック・設定照会を確認できなくなった。照会1秒超、最終成功3秒超等。
+想定例：mux停止、サービス欠測、優先度・timeoutの不一致。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:285
+
+70. SWEEP_EVALUATION_TIMEOUT [現在OFF（追加軌道監視）]
+追加軌道監視：軌道評価の配信途絶
+発生条件：走行開始猶予1.5秒後、評価なし/0.6秒超古い。
+想定例：現在false。
+実装：src/elevator_space_navigation/elevator_space_navigation/sweep_protocol.py:145
+
+71. SWEEP_EVALUATION_UNAVAILABLE [現在OFF（追加軌道監視）]
+追加軌道監視：軌道評価が判断不能
+発生条件：判断不能が0.5秒以上継続。
+想定例：現在false。
+実装：src/elevator_space_navigation/elevator_space_navigation/sweep_protocol.py:147
+
+72. SWEEP_FAR_BLOCKED_PERSISTENT [現在OFF（追加軌道監視）]
+追加軌道監視：遠方障害が解消しない
+発生条件：再計画猶予中の遠方BLOCKEDが3秒継続。
+想定例：現在false。
+実装：src/elevator_space_navigation/elevator_space_navigation/sweep_protocol.py:149
+
+73. SWEEP_GOAL_BLOCKED [現在OFF（追加軌道監視）]
+追加軌道監視：目標で車体が収まらない
+発生条件：有効な観測でGOAL_BODY系のBLOCKED評価。
+想定例：現在false。
+実装：src/elevator_space_navigation/elevator_space_navigation/sweep_protocol.py:102
+
+74. SWEEP_MONITOR_RESTARTED [現在OFF（追加軌道監視）]
+追加軌道監視：軌道監視ノードの再起動
+発生条件：走行中に評価器boot_idが変化。
+想定例：sweep_monitor_enabled=trueのみ。現在false。
+実装：src/elevator_space_navigation/elevator_space_navigation/sweep_protocol.py:76
+
+75. SWEEP_NEAR_PATH_BLOCKED [現在OFF（追加軌道監視）]
+追加軌道監視：近い経路に障害
+発生条件：走行軌道の近傍0.65m以内で影響を検出。
+想定例：現在false。
+実装：src/elevator_space_navigation/elevator_space_navigation/sweep_protocol.py:133
+
+76. WATCHDOG_DELAY [現設定の自動停止候補]
+共通監視：監視周期の遅延
+発生条件：走行等の処理中にwatchdogの実行間隔が0.5秒を超えた。設定周期は0.1秒。
+想定例：高負荷、重いコールバック、OSの遅延。
+実装：src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py:289
+

@@ -1,0 +1,1790 @@
+16:09:51.252 roboteq_ros2_driver 20 Odometry data rate: 1.66 KB/s, packets: 6003
+16:10:18.160 koko_waypoint_follower 20 Loaded 10 waypoints from '/home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1018_ele.yaml', start=1, loop=False, frame=robot/base_footprint, stop_on_failure=True, navigation_only=False, navigation_mode=to_pose
+16:10:18.160 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+16:10:18.736 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+16:10:19.822 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+16:10:20.073 koko_waypoint_follower 20 Waiting for initial TF and localization scan history...
+16:10:20.073 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.075 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.075 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.076 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.076 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.077 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.077 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.078 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.078 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.083 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.083 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.085 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.085 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.085 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.086 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.087 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.088 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.090 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.092 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.093 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.093 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.095 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.096 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.096 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.096 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.097 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.098 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.099 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.099 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.101 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.101 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.103 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.103 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.103 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.104 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.105 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.105 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.106 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.106 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.107 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.107 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.107 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.108 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.108 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.109 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.109 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.111 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.111 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.112 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.112 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.113 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.114 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.140 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.140 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.141 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.141 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.142 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.142 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.142 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.143 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.144 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.144 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.145 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.145 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.146 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.146 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.147 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.148 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.148 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.149 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.150 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.156 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.157 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.157 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.157 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.160 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.160 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.163 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.164 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.164 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.166 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.166 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.166 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.167 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.167 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.167 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.169 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.169 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.170 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.171 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.171 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.171 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.172 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.172 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.173 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.173 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.174 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.174 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.175 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.175 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.176 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.176 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.177 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.177 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.178 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.178 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.179 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.179 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.181 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.181 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.181 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.181 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.182 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.182 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.184 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.184 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.186 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.186 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.187 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.187 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.188 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.189 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.189 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.190 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.190 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.191 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.192 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.192 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.193 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.193 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.194 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.194 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.195 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.195 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.196 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.196 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.197 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.197 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.198 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.198 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.200 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.200 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.200 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.200 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.201 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.201 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.202 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.202 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.203 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.204 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.205 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.205 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.206 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.206 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.207 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.207 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.208 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.209 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.209 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.210 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.211 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.211 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.212 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.212 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.213 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.213 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.214 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.215 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.216 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.216 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.217 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.217 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.219 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.219 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.221 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.221 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.223 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.223 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.224 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.225 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.226 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.226 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.229 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.229 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.229 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.229 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.232 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.233 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.238 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.239 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.240 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.264 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.266 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.266 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.298 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.299 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.337 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.338 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.338 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.341 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.341 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.364 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.365 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.365 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.398 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.399 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.420 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.433 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.433 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.440 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.441 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.442 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.465 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.465 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.465 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.467 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.498 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.499 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.531 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.532 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.539 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.541 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.541 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.564 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.565 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.565 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.598 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.599 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.632 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.632 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.642 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.644 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.645 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.664 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.666 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.666 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.698 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.698 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.733 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.733 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.744 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.747 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.747 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.764 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.765 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.765 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.798 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.799 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.831 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.832 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.839 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.840 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.840 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.864 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.865 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.866 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.898 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.898 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.932 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.932 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.941 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.942 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.942 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.964 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.965 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.965 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.998 roboteq_ros2_driver 20 Bumper!!!
+16:10:20.998 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.032 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.032 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.042 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.043 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.044 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.064 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.065 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.065 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.098 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.098 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.131 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.132 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.146 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.146 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.147 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.164 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.165 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.165 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.198 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.198 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.232 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.232 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.243 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.244 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.244 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.264 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.265 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.265 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.281 roboteq_ros2_driver 20 Odometry data rate: 1.68 KB/s, packets: 6301
+16:10:21.298 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.299 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.331 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.332 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.344 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.364 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.365 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.365 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.366 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.367 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.398 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.398 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.433 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.433 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.444 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.464 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.465 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.466 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.467 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.467 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.468 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.498 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.499 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.531 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.532 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.545 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.564 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.565 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.565 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.566 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.566 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.598 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.598 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.631 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.631 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.646 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.665 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.666 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.666 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.667 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.668 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.679 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.679 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.680 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.681 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.682 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.698 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.698 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.732 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.732 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.747 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.764 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.765 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.765 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.766 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.766 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.798 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.798 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.831 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.831 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.848 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.864 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.865 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.865 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.866 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.866 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.898 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.898 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.931 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.932 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.948 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.964 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.965 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.966 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.968 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.968 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.999 roboteq_ros2_driver 20 Bumper!!!
+16:10:21.999 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.031 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.032 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.050 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.064 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.065 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.065 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.066 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.067 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.098 koko_waypoint_follower 20 Initial localization waiting: TF healthy; confirming stability 1.9/2.0s
+16:10:22.099 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.099 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.132 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.132 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.150 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.164 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.165 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.166 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.166 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.167 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.169 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.198 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.198 roboteq_ros2_driver 20 Bumper!!!
+16:10:22.232 roboteq_ros2_driver 20 Restart!!!
+16:10:22.232 koko_waypoint_follower 20 Initial TF and localization scan ready
+16:10:22.233 koko_waypoint_follower 20 [WP:1] 1/10 goal=(14.85, -4.60, 2.80 rad), section_end=WP:1, poses=1
+16:10:22.234 bt_navigator 20 Begin navigating from current location (14.36, -4.37) to (14.85, -4.60)
+16:10:22.255 controller_server 20 Received a goal, begin computing control effort.
+16:10:22.255 controller_server 30 No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded goal_checker . This warning will appear once.
+16:10:22.255 controller_server 30 No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+16:10:22.265 koko_waypoint_follower 20 [WP:1] distance=0.54 m
+16:10:22.265 koko_waypoint_follower 20 [WP:1] threshold reached at 0.54 m
+16:10:22.266 koko_waypoint_follower 20 [WP:2] 2/10 goal=(11.20, -3.70, 2.73 rad), section_end=WP:2, poses=1
+16:10:22.275 bt_navigator 20 Received goal preemption request
+16:10:22.276 bt_navigator 20 Begin navigating from current location (14.36, -4.37) to (11.20, -3.70)
+16:10:23.355 controller_server 20 Passing new path to controller.
+16:10:23.364 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:24.355 controller_server 20 Passing new path to controller.
+16:10:24.365 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:25.355 controller_server 20 Passing new path to controller.
+16:10:25.464 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:26.455 controller_server 20 Passing new path to controller.
+16:10:26.564 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:27.455 controller_server 20 Passing new path to controller.
+16:10:27.665 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:28.455 controller_server 20 Passing new path to controller.
+16:10:28.765 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:29.455 controller_server 20 Passing new path to controller.
+16:10:29.864 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:30.555 controller_server 20 Passing new path to controller.
+16:10:30.864 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:31.555 controller_server 20 Passing new path to controller.
+16:10:31.865 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:32.555 controller_server 20 Passing new path to controller.
+16:10:32.965 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:33.655 controller_server 20 Passing new path to controller.
+16:10:33.965 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:34.655 controller_server 20 Passing new path to controller.
+16:10:35.066 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:35.655 controller_server 20 Passing new path to controller.
+16:10:36.164 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:36.655 controller_server 20 Passing new path to controller.
+16:10:37.265 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:37.757 controller_server 20 Passing new path to controller.
+16:10:38.364 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:38.755 controller_server 20 Passing new path to controller.
+16:10:39.364 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:39.755 controller_server 20 Passing new path to controller.
+16:10:40.365 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:40.755 controller_server 20 Passing new path to controller.
+16:10:41.464 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:41.855 controller_server 20 Passing new path to controller.
+16:10:42.564 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:42.855 controller_server 20 Passing new path to controller.
+16:10:43.565 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:43.855 controller_server 20 Passing new path to controller.
+16:10:44.665 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:44.955 controller_server 20 Passing new path to controller.
+16:10:45.764 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:45.955 controller_server 20 Passing new path to controller.
+16:10:46.866 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:46.955 controller_server 20 Passing new path to controller.
+16:10:47.955 controller_server 20 Passing new path to controller.
+16:10:47.964 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:49.055 controller_server 20 Passing new path to controller.
+16:10:49.065 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:50.055 controller_server 20 Passing new path to controller.
+16:10:50.164 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:51.055 controller_server 20 Passing new path to controller.
+16:10:51.164 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:51.298 roboteq_ros2_driver 20 Odometry data rate: 1.67 KB/s, packets: 6103
+16:10:52.155 controller_server 20 Passing new path to controller.
+16:10:52.165 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:53.155 controller_server 20 Passing new path to controller.
+16:10:53.264 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:54.155 controller_server 20 Passing new path to controller.
+16:10:54.264 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:55.155 controller_server 20 Passing new path to controller.
+16:10:55.364 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:56.255 controller_server 20 Passing new path to controller.
+16:10:56.364 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:57.255 controller_server 20 Passing new path to controller.
+16:10:57.365 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:58.255 controller_server 20 Passing new path to controller.
+16:10:58.464 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:10:59.255 controller_server 20 Passing new path to controller.
+16:10:59.464 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:11:00.355 controller_server 20 Passing new path to controller.
+16:11:00.464 koko_waypoint_follower 20 [WP:2] distance=3.23 m
+16:11:01.165 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.165 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.166 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.166 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.167 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.167 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.167 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.171 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.186 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.198 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.199 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.200 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.200 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.231 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.231 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.255 controller_server 20 Cancellation was successful. Stopping the robot.
+16:11:01.255 controller_server 20 [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+16:11:01.256 bt_navigator 20 [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+16:11:01.256 bt_navigator 20 Goal canceled
+16:11:01.256 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.257 roboteq_ros2_driver 20 Bumper!!!
+16:11:01.257 roboteq_ros2_driver 20 Restart!!!
+16:11:01.257 controller_server 20 Optimizer reset
+16:11:21.316 roboteq_ros2_driver 20 Odometry data rate: 1.66 KB/s, packets: 6023
+16:11:51.373 roboteq_ros2_driver 20 Odometry data rate: 1.66 KB/s, packets: 6001
+16:12:21.334 roboteq_ros2_driver 20 Odometry data rate: 1.66 KB/s, packets: 5999
+16:12:51.648 roboteq_ros2_driver 20 Odometry data rate: 1.66 KB/s, packets: 6001
+16:12:52.229 koko_waypoint_follower 20 Loaded 10 waypoints from '/home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1018_ele.yaml', start=1, loop=False, frame=robot/base_footprint, stop_on_failure=True, navigation_only=False, navigation_mode=to_pose
+16:12:52.229 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+16:12:52.229 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+16:12:52.263 koko_waypoint_follower 20 Waiting for initial TF and localization scan history...
+16:12:52.635 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.636 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.636 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.637 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.637 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.638 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.640 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.640 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.641 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.641 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.642 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.642 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.643 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.643 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.644 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.645 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.646 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.646 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.647 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.648 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.648 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.649 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.650 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.650 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.650 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.651 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.652 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.652 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.653 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.654 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.654 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.654 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.655 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.655 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.656 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.656 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.656 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.657 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.657 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.658 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.658 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.659 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.659 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.660 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.660 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.660 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.661 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.661 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.664 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.665 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.669 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.678 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.698 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.698 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.731 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.732 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.738 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.739 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.765 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.765 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.778 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.798 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.798 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.832 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.833 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.840 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.841 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.841 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.865 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.865 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.879 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.898 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.898 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.933 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.934 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.942 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.943 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.947 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.947 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.965 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.965 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.979 roboteq_ros2_driver 20 Bumper!!!
+16:12:52.984 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.000 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.001 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.032 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.032 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.041 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.041 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.041 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.065 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.065 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.078 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.098 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.098 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.133 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.135 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.153 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.165 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.166 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.173 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.175 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.176 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.177 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.178 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.198 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.198 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.232 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.232 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.240 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.241 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.241 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.265 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.265 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.278 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.298 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.298 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.333 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.333 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.344 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.344 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.344 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.365 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.366 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.378 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.398 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.398 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.432 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.432 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.444 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.445 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.445 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.465 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.465 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.478 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.498 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.499 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.532 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.532 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.546 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.547 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.547 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.565 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.565 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.578 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.598 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.599 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.632 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.632 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.644 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.665 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.666 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.666 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.667 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.670 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.679 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.698 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.698 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.732 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.732 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.744 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.765 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.765 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.766 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.766 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.778 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.798 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.799 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.831 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.832 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.846 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.865 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.865 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.878 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.879 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.879 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.880 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.898 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.898 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.932 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.932 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.940 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.952 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.965 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.965 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.966 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.966 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.979 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.984 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.998 roboteq_ros2_driver 20 Bumper!!!
+16:12:53.999 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.032 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.032 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.049 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.065 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.065 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.066 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.067 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.078 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.098 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.099 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.132 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.132 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.149 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.165 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.165 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.166 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.166 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.171 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.179 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.198 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.199 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.232 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.232 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.267 koko_waypoint_follower 20 Initial localization waiting: TF healthy; confirming stability 1.4/2.0s
+16:12:54.268 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.269 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.269 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.271 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.273 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.281 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.300 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.300 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.332 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.333 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.352 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.365 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.365 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.366 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.366 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.378 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.399 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.399 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.431 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.432 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.451 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.465 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.465 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.466 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.467 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.479 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.498 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.499 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.532 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.532 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.556 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.565 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.565 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.579 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.580 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.581 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.581 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.598 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.599 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.631 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.631 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.658 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.665 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.665 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.666 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.667 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.670 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.678 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.698 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.698 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.731 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.732 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.753 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.765 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.765 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.766 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.766 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.778 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.798 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.798 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.831 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.832 roboteq_ros2_driver 20 Bumper!!!
+16:12:54.856 roboteq_ros2_driver 20 Restart!!!
+16:12:54.856 koko_waypoint_follower 20 Initial TF and localization scan ready
+16:12:54.856 koko_waypoint_follower 20 [WP:1] 1/10 goal=(14.85, -4.60, 2.80 rad), section_end=WP:1, poses=1
+16:12:54.857 bt_navigator 20 Begin navigating from current location (15.10, -4.33) to (14.85, -4.60)
+16:12:54.878 controller_server 20 Received a goal, begin computing control effort.
+16:12:54.879 koko_waypoint_follower 20 [WP:1] distance=0.37 m
+16:12:54.880 koko_waypoint_follower 20 [WP:1] threshold reached at 0.37 m
+16:12:54.881 koko_waypoint_follower 20 [WP:2] 2/10 goal=(11.20, -3.70, 2.73 rad), section_end=WP:2, poses=1
+16:12:54.888 bt_navigator 20 Received goal preemption request
+16:12:54.888 bt_navigator 20 Begin navigating from current location (15.10, -4.33) to (11.20, -3.70)
+16:12:55.978 controller_server 20 Passing new path to controller.
+16:12:55.979 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:12:56.979 controller_server 20 Passing new path to controller.
+16:12:56.981 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:12:57.978 controller_server 20 Passing new path to controller.
+16:12:58.050 robotbase_keyop_v2 20 Koko-chan keyboard teleoperation started
+16:12:58.050 robotbase_keyop_v2 20 w/x: linear +/-   a/d: angular +/-
+16:12:58.050 robotbase_keyop_v2 20 s: zero velocity and yield to Nav2
+16:12:58.051 robotbase_keyop_v2 20 q/e: emergency stop / release
+16:12:58.051 robotbase_keyop_v2 20 p: save 10-second pause waypoint
+16:12:58.051 robotbase_keyop_v2 20 h: record Hokuyo exclusion until two waypoints ahead
+16:12:58.051 robotbase_keyop_v2 20 r: reset pose   Ctrl-C: quit
+16:12:58.079 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:12:59.078 controller_server 20 Passing new path to controller.
+16:12:59.079 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:00.078 controller_server 20 Passing new path to controller.
+16:13:00.080 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:01.079 controller_server 20 Passing new path to controller.
+16:13:01.181 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:02.178 controller_server 20 Passing new path to controller.
+16:13:02.279 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:03.178 controller_server 20 Passing new path to controller.
+16:13:03.379 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:04.178 controller_server 20 Passing new path to controller.
+16:13:04.379 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:05.178 controller_server 20 Passing new path to controller.
+16:13:05.479 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:06.278 controller_server 20 Passing new path to controller.
+16:13:06.579 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:07.278 controller_server 20 Passing new path to controller.
+16:13:07.579 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:08.279 controller_server 20 Passing new path to controller.
+16:13:08.680 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:09.378 controller_server 20 Passing new path to controller.
+16:13:09.779 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:10.378 controller_server 20 Passing new path to controller.
+16:13:10.879 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:11.378 controller_server 20 Passing new path to controller.
+16:13:11.979 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:12.378 controller_server 20 Passing new path to controller.
+16:13:12.980 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:13.478 controller_server 20 Passing new path to controller.
+16:13:14.080 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:14.478 controller_server 20 Passing new path to controller.
+16:13:15.179 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:15.478 controller_server 20 Passing new path to controller.
+16:13:16.179 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:16.578 controller_server 20 Passing new path to controller.
+16:13:17.179 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:17.578 controller_server 20 Passing new path to controller.
+16:13:18.279 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:18.578 controller_server 20 Passing new path to controller.
+16:13:19.279 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:19.578 controller_server 20 Passing new path to controller.
+16:13:20.379 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:20.678 controller_server 20 Passing new path to controller.
+16:13:21.387 roboteq_ros2_driver 20 Odometry data rate: 1.68 KB/s, packets: 6300
+16:13:21.479 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:21.678 controller_server 20 Passing new path to controller.
+16:13:22.579 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:22.678 controller_server 20 Passing new path to controller.
+16:13:23.681 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:23.778 controller_server 20 Passing new path to controller.
+16:13:24.680 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:24.778 controller_server 20 Passing new path to controller.
+16:13:25.778 controller_server 20 Passing new path to controller.
+16:13:25.779 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:26.778 controller_server 20 Passing new path to controller.
+16:13:26.779 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:27.779 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:27.878 controller_server 20 Passing new path to controller.
+16:13:28.880 controller_server 20 Passing new path to controller.
+16:13:28.880 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:29.879 controller_server 20 Passing new path to controller.
+16:13:29.981 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:30.978 controller_server 20 Passing new path to controller.
+16:13:31.079 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:31.978 controller_server 20 Passing new path to controller.
+16:13:32.179 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:32.978 controller_server 20 Passing new path to controller.
+16:13:33.279 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:33.978 controller_server 20 Passing new path to controller.
+16:13:34.279 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:35.078 controller_server 20 Passing new path to controller.
+16:13:35.379 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:36.078 controller_server 20 Passing new path to controller.
+16:13:36.379 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:37.078 controller_server 20 Passing new path to controller.
+16:13:37.479 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:38.179 controller_server 20 Passing new path to controller.
+16:13:38.579 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:39.178 controller_server 20 Passing new path to controller.
+16:13:39.579 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:40.178 controller_server 20 Passing new path to controller.
+16:13:40.679 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:41.178 controller_server 20 Passing new path to controller.
+16:13:41.779 koko_waypoint_follower 20 [WP:2] distance=3.95 m
+16:13:42.278 controller_server 20 Passing new path to controller.
+16:13:42.779 koko_waypoint_follower 20 [WP:2] distance=3.88 m
+16:13:43.278 controller_server 20 Passing new path to controller.
+16:13:43.879 koko_waypoint_follower 20 [WP:2] distance=3.89 m
+16:13:44.278 controller_server 20 Passing new path to controller.
+16:13:44.879 koko_waypoint_follower 20 [WP:2] distance=3.89 m
+16:13:45.378 controller_server 20 Passing new path to controller.
+16:13:45.979 koko_waypoint_follower 20 [WP:2] distance=3.88 m
+16:13:46.378 controller_server 20 Passing new path to controller.
+16:13:46.979 koko_waypoint_follower 20 [WP:2] distance=3.88 m
+16:13:47.378 controller_server 20 Passing new path to controller.
+16:13:48.079 koko_waypoint_follower 20 [WP:2] distance=3.87 m
+16:13:48.378 controller_server 20 Passing new path to controller.
+16:13:49.181 koko_waypoint_follower 20 [WP:2] distance=3.88 m
+16:13:49.478 controller_server 20 Passing new path to controller.
+16:13:50.279 koko_waypoint_follower 20 [WP:2] distance=3.87 m
+16:13:50.478 controller_server 20 Passing new path to controller.
+16:13:51.379 koko_waypoint_follower 20 [WP:2] distance=3.86 m
+16:13:51.387 roboteq_ros2_driver 20 Odometry data rate: 1.71 KB/s, packets: 6837
+16:13:51.478 controller_server 20 Passing new path to controller.
+16:13:52.379 koko_waypoint_follower 20 [WP:2] distance=3.86 m
+16:13:52.578 controller_server 20 Passing new path to controller.
+16:13:53.379 koko_waypoint_follower 20 [WP:2] distance=3.83 m
+16:13:53.578 controller_server 20 Passing new path to controller.
+16:13:54.379 koko_waypoint_follower 20 [WP:2] distance=3.84 m
+16:13:54.578 controller_server 20 Passing new path to controller.
+16:13:54.878 controller_server 40 Failed to make progress
+16:13:54.880 controller_server 20 Optimizer reset
+16:13:54.880 controller_server 30 [follow_path] [ActionServer] Aborting handle.
+16:13:54.898 controller_server 20 Received a goal, begin computing control effort.
+16:13:55.052 controller_server 30 Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 6.4863 Hz.
+16:13:55.479 koko_waypoint_follower 20 [WP:2] distance=3.80 m
+16:13:55.598 controller_server 20 Passing new path to controller.
+16:13:56.482 koko_waypoint_follower 20 [WP:2] distance=3.78 m
+16:13:56.599 controller_server 20 Passing new path to controller.
+16:13:57.580 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:13:57.698 controller_server 20 Passing new path to controller.
+16:13:58.679 koko_waypoint_follower 20 [WP:2] distance=3.81 m
+16:13:58.698 controller_server 20 Passing new path to controller.
+16:13:59.698 controller_server 20 Passing new path to controller.
+16:13:59.779 koko_waypoint_follower 20 [WP:2] distance=3.80 m
+16:14:00.698 controller_server 20 Passing new path to controller.
+16:14:00.779 koko_waypoint_follower 20 [WP:2] distance=3.80 m
+16:14:01.798 controller_server 20 Passing new path to controller.
+16:14:01.879 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:02.798 controller_server 20 Passing new path to controller.
+16:14:02.979 koko_waypoint_follower 20 [WP:2] distance=3.80 m
+16:14:03.798 controller_server 20 Passing new path to controller.
+16:14:04.079 koko_waypoint_follower 20 [WP:2] distance=3.75 m
+16:14:04.898 controller_server 20 Passing new path to controller.
+16:14:05.179 koko_waypoint_follower 20 [WP:2] distance=3.75 m
+16:14:05.898 controller_server 20 Passing new path to controller.
+16:14:06.179 koko_waypoint_follower 20 [WP:2] distance=3.75 m
+16:14:06.898 controller_server 20 Passing new path to controller.
+16:14:07.279 koko_waypoint_follower 20 [WP:2] distance=3.73 m
+16:14:07.899 controller_server 20 Passing new path to controller.
+16:14:08.379 koko_waypoint_follower 20 [WP:2] distance=3.73 m
+16:14:08.999 controller_server 20 Passing new path to controller.
+16:14:09.479 koko_waypoint_follower 20 [WP:2] distance=3.73 m
+16:14:09.998 controller_server 20 Passing new path to controller.
+16:14:10.479 koko_waypoint_follower 20 [WP:2] distance=3.73 m
+16:14:10.998 controller_server 20 Passing new path to controller.
+16:14:11.579 koko_waypoint_follower 20 [WP:2] distance=3.73 m
+16:14:11.998 controller_server 20 Passing new path to controller.
+16:14:12.579 koko_waypoint_follower 20 [WP:2] distance=3.73 m
+16:14:13.098 controller_server 20 Passing new path to controller.
+16:14:13.580 koko_waypoint_follower 20 [WP:2] distance=3.72 m
+16:14:14.098 controller_server 20 Passing new path to controller.
+16:14:15.099 controller_server 20 Passing new path to controller.
+16:14:16.099 controller_server 20 Passing new path to controller.
+16:14:17.199 controller_server 20 Passing new path to controller.
+16:14:18.198 controller_server 20 Passing new path to controller.
+16:14:19.198 controller_server 20 Passing new path to controller.
+16:14:20.298 controller_server 20 Passing new path to controller.
+16:14:21.298 controller_server 20 Passing new path to controller.
+16:14:21.441 roboteq_ros2_driver 20 Odometry data rate: 1.67 KB/s, packets: 6183
+16:14:22.298 controller_server 20 Passing new path to controller.
+16:14:23.399 controller_server 20 Passing new path to controller.
+16:14:24.398 controller_server 20 Passing new path to controller.
+16:14:25.398 controller_server 20 Passing new path to controller.
+16:14:26.398 controller_server 20 Passing new path to controller.
+16:14:27.498 controller_server 20 Passing new path to controller.
+16:14:28.498 controller_server 20 Passing new path to controller.
+16:14:29.498 controller_server 20 Passing new path to controller.
+16:14:30.598 controller_server 20 Passing new path to controller.
+16:14:31.598 controller_server 20 Passing new path to controller.
+16:14:32.598 controller_server 20 Passing new path to controller.
+16:14:33.598 controller_server 20 Passing new path to controller.
+16:14:34.698 controller_server 20 Passing new path to controller.
+16:14:35.698 controller_server 20 Passing new path to controller.
+16:14:36.496 koko_waypoint_follower 20 Loaded 10 waypoints from '/home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1018_ele.yaml', start=1, loop=False, frame=robot/base_footprint, stop_on_failure=True, navigation_only=False, navigation_mode=to_pose
+16:14:36.496 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+16:14:36.496 koko_waypoint_follower 20 Waiting for /navigate_to_pose action server...
+16:14:36.657 koko_waypoint_follower 20 Waiting for initial TF and localization scan history...
+16:14:36.658 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.660 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.661 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.662 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.662 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.663 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.664 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.665 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.665 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.690 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.691 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.691 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.692 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.692 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.692 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.692 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.693 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.693 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.694 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.694 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.695 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.696 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.698 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.698 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.698 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.699 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.699 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.699 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.700 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.701 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.701 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.701 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.702 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.702 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.703 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.703 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.703 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.704 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.704 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.704 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.705 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.705 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.705 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.706 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.706 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.707 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.707 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.708 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.709 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.709 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.710 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.710 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.711 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.711 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.712 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.712 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.713 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.714 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.714 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.714 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.715 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.716 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.716 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.716 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.717 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.717 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.718 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.719 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.719 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.719 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.720 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.721 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.721 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.722 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.723 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.723 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.723 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.724 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.725 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.725 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.725 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.726 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.727 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.728 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.728 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.734 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.734 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.734 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.735 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.735 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.739 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.739 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.739 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.741 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.743 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.749 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.758 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.765 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.765 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.768 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.778 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.788 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.798 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.798 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.798 controller_server 20 Passing new path to controller.
+16:14:36.799 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.809 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.819 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.824 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.829 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.832 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.833 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.833 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.835 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.835 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.839 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.848 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.858 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.865 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.865 roboteq_ros2_driver 20 Bumper!!!
+16:14:36.869 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.211 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.213 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.214 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.216 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.216 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.217 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.217 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.218 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.221 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.221 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.224 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.224 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.225 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.225 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.226 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.226 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.227 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.227 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.227 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.228 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.229 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.229 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.230 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.231 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.231 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.232 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.232 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.233 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.234 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.234 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.235 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.235 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.236 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.236 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.237 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.237 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.237 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.238 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.238 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.239 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.239 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.240 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.240 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.240 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.241 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.242 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.242 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.242 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.243 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.243 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.248 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.258 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.265 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.265 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.268 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.278 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.288 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.298 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.298 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.299 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.308 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.319 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.324 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.329 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.334 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.335 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.336 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.337 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.339 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.348 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.358 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.364 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.365 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.368 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.379 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.388 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.398 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.398 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.399 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.409 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.419 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.424 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.429 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.431 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.432 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.433 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.433 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.439 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.448 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.458 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.465 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.465 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.468 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.478 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.488 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.798 controller_server 20 Passing new path to controller.
+16:14:37.826 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.827 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.829 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.831 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.832 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.834 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.835 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.836 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.837 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.840 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.841 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.846 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.846 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.848 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.848 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.848 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.849 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.849 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.850 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.850 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.852 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.852 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.852 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.853 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.854 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.854 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.855 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.855 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.855 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.856 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.856 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.857 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.857 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.857 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.858 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.858 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.859 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.859 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.860 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.861 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.861 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.862 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.862 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.863 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.863 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.864 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.864 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.865 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.865 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.866 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.866 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.868 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.878 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.888 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.898 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.898 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.899 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.908 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.919 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.925 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.928 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.931 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.932 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.935 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.935 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.939 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.940 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.949 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.959 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.965 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.965 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.968 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.978 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.988 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.998 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.998 roboteq_ros2_driver 20 Bumper!!!
+16:14:37.999 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.008 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.019 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.025 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.028 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.031 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.032 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.037 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.038 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.038 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.039 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.048 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.058 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.065 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.065 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.068 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.079 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.089 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.099 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.099 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.100 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.109 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.122 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.125 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.130 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.133 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.133 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.138 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.142 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.143 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.143 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.149 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.158 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.165 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.165 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.168 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.169 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.179 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.188 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.199 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.199 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.202 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.209 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.218 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.225 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.228 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.231 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.232 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.237 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.238 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.239 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.239 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.248 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.258 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.265 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.265 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.268 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.278 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.288 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.298 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.298 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.299 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.309 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.318 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.324 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.328 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.332 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.332 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.340 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.341 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.341 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.341 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.349 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.359 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.365 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.366 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.369 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.378 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.388 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.399 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.399 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.401 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.409 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.419 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.424 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.429 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.436 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.436 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.439 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.442 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.444 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.444 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.450 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.459 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.465 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.465 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.468 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.479 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.488 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.499 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.499 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.500 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.509 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.518 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.524 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.530 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.533 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.534 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.539 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.548 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.549 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.552 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.553 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.553 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.559 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.565 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.565 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.568 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.578 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.589 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.598 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.598 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.599 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.609 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.619 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.625 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.630 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.630 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.633 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.633 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.639 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.644 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.645 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.646 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.649 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.659 koko_waypoint_follower 20 Initial localization waiting: TF healthy; confirming stability 0.6/2.0s
+16:14:38.660 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.665 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.665 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.669 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.670 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.678 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.689 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.698 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.699 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.699 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.708 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.719 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.724 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.729 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.732 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.732 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.739 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.742 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.743 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.744 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.749 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.759 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.765 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.765 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.768 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.779 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.788 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.800 controller_server 20 Passing new path to controller.
+16:14:38.803 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.803 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.803 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.809 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.819 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.824 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.828 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.832 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.832 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.840 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.845 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.846 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.847 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.850 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.859 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.865 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.865 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.869 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.878 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.889 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.898 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.899 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.899 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.910 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.919 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.924 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.928 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.932 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.932 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.942 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.942 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.946 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.947 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.947 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.950 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.959 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.965 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.965 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.969 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.979 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.988 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.998 roboteq_ros2_driver 20 Bumper!!!
+16:14:38.999 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.000 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.009 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.019 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.024 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.028 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.032 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.032 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.039 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.048 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.051 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.058 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.065 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.065 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.066 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.066 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.069 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.078 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.088 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.098 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.099 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.100 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.109 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.119 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.125 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.129 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.134 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.134 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.140 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.149 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.155 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.158 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.166 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.167 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.168 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.168 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.169 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.170 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.179 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.189 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.199 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.199 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.200 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.209 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.219 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.224 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.228 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.231 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.232 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.238 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.247 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.248 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.258 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.265 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.265 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.266 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.267 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.268 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.278 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.288 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.298 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.299 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.300 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.308 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.318 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.324 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.328 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.332 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.332 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.339 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.349 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.351 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.358 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.365 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.365 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.369 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.369 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.370 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.370 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.378 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.389 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.398 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.399 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.399 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.409 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.419 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.424 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.429 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.431 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.431 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.439 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.448 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.449 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.459 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.465 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.465 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.466 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.466 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.468 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.478 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.489 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.498 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.498 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.499 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.509 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.519 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.524 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.528 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.531 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.532 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.539 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.549 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.550 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.559 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.565 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.565 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.566 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.566 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.568 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.578 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.588 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.598 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.598 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.599 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.608 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.619 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.624 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.628 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.630 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.631 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.632 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.639 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.648 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.653 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.658 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.665 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.665 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.666 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.667 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.668 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.669 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.678 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.688 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.698 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.699 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.699 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.708 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.719 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.724 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.729 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.731 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.732 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.741 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.749 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.751 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.758 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.765 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.765 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.766 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.766 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.769 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.778 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.789 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.798 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.798 controller_server 20 Passing new path to controller.
+16:14:39.798 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.800 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.809 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.818 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.824 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.828 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.831 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.832 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.839 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.848 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.851 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.858 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.865 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.865 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.866 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.866 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.868 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.878 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.888 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.898 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.898 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.900 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.909 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.919 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.924 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.928 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.932 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.932 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.939 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.941 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.949 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.956 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.959 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.966 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.966 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.967 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.968 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.969 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.979 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.988 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.999 roboteq_ros2_driver 20 Bumper!!!
+16:14:39.999 roboteq_ros2_driver 20 Bumper!!!
+16:14:40.000 roboteq_ros2_driver 20 Bumper!!!
+16:14:40.008 roboteq_ros2_driver 20 Bumper!!!
+16:14:40.018 roboteq_ros2_driver 20 Bumper!!!
+16:14:40.024 roboteq_ros2_driver 20 Bumper!!!
+16:14:40.028 roboteq_ros2_driver 20 Bumper!!!
+16:14:40.031 roboteq_ros2_driver 20 Bumper!!!
+16:14:40.032 roboteq_ros2_driver 20 Bumper!!!
+16:14:40.038 roboteq_ros2_driver 20 Restart!!!
+16:14:40.039 koko_waypoint_follower 20 Initial TF and localization scan ready
+16:14:40.040 koko_waypoint_follower 20 [WP:1] 1/10 goal=(14.85, -4.60, 2.80 rad), section_end=WP:1, poses=1
+16:14:40.047 bt_navigator 20 Received goal preemption request
+16:14:40.048 bt_navigator 20 Begin navigating from current location (14.95, -4.30) to (14.85, -4.60)
+16:14:40.125 koko_waypoint_follower 20 [WP:1] distance=0.32 m
+16:14:40.126 koko_waypoint_follower 20 [WP:1] threshold reached at 0.32 m
+16:14:40.128 koko_waypoint_follower 20 [WP:2] 2/10 goal=(11.20, -3.70, 2.73 rad), section_end=WP:2, poses=1
+16:14:40.138 bt_navigator 20 Received goal preemption request
+16:14:40.138 bt_navigator 20 Begin navigating from current location (14.95, -4.30) to (11.20, -3.70)
+16:14:40.898 controller_server 20 Passing new path to controller.
+16:14:41.225 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:41.898 controller_server 20 Passing new path to controller.
+16:14:42.225 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:42.898 controller_server 20 Passing new path to controller.
+16:14:43.325 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:43.898 controller_server 20 Passing new path to controller.
+16:14:44.325 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:44.999 controller_server 20 Passing new path to controller.
+16:14:45.325 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:45.998 controller_server 20 Passing new path to controller.
+16:14:46.425 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:46.998 controller_server 20 Passing new path to controller.
+16:14:47.425 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:47.998 controller_server 20 Passing new path to controller.
+16:14:48.425 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:49.098 controller_server 20 Passing new path to controller.
+16:14:49.525 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:50.098 controller_server 20 Passing new path to controller.
+16:14:50.625 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:51.098 controller_server 20 Passing new path to controller.
+16:14:51.452 roboteq_ros2_driver 20 Odometry data rate: 1.71 KB/s, packets: 6712
+16:14:51.725 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:52.198 controller_server 20 Passing new path to controller.
+16:14:52.725 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:53.198 controller_server 20 Passing new path to controller.
+16:14:53.725 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:54.198 controller_server 20 Passing new path to controller.
+16:14:54.825 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:55.098 controller_server 40 Failed to make progress
+16:14:55.100 controller_server 20 Optimizer reset
+16:14:55.100 controller_server 30 [follow_path] [ActionServer] Aborting handle.
+16:14:55.198 controller_server 20 Received a goal, begin computing control effort.
+16:14:55.825 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:56.298 controller_server 20 Passing new path to controller.
+16:14:56.925 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:57.298 controller_server 20 Passing new path to controller.
+16:14:57.925 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:58.300 controller_server 20 Passing new path to controller.
+16:14:59.025 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:14:59.398 controller_server 20 Passing new path to controller.
+16:15:00.025 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:15:00.398 controller_server 20 Passing new path to controller.
+16:15:01.125 koko_waypoint_follower 20 [WP:2] distance=3.79 m
+16:15:01.398 controller_server 20 Passing new path to controller.
+16:15:02.398 controller_server 20 Passing new path to controller.
+16:15:03.498 controller_server 20 Passing new path to controller.
+16:15:04.498 controller_server 20 Passing new path to controller.
+16:15:05.498 controller_server 20 Passing new path to controller.
+16:15:06.498 controller_server 20 Passing new path to controller.
+16:15:07.598 controller_server 20 Passing new path to controller.
+16:15:08.598 controller_server 20 Passing new path to controller.
+16:15:09.598 controller_server 20 Passing new path to controller.
+16:15:10.598 controller_server 20 Passing new path to controller.
+16:15:11.698 controller_server 20 Passing new path to controller.
+16:15:12.698 controller_server 20 Passing new path to controller.
+16:15:13.698 controller_server 20 Passing new path to controller.
+16:15:14.698 controller_server 20 Passing new path to controller.
+16:15:15.798 controller_server 20 Passing new path to controller.
+16:15:16.798 controller_server 20 Passing new path to controller.
+16:15:17.798 controller_server 20 Passing new path to controller.
+16:15:18.898 controller_server 20 Passing new path to controller.
+16:15:19.898 controller_server 20 Passing new path to controller.
+16:15:20.898 controller_server 20 Passing new path to controller.
+16:15:21.464 roboteq_ros2_driver 20 Odometry data rate: 1.66 KB/s, packets: 6001
+16:15:21.898 controller_server 20 Passing new path to controller.
+16:15:22.998 controller_server 20 Passing new path to controller.
+16:15:23.998 controller_server 20 Passing new path to controller.
+16:15:24.998 controller_server 20 Passing new path to controller.

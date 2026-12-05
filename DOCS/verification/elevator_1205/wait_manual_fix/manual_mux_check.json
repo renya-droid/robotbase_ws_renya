@@ -1,0 +1,10 @@
+{
+  "domain": 177,
+  "all_velocity_and_lock_topics_remapped": true,
+  "automatic_navigation_received": true,
+  "elevator_stop_blocks_navigation": true,
+  "keyop_overrides_elevator_and_stop_locks": true,
+  "keyboard_q_blocks_movement_keys_until_e": true,
+  "no_motion_command_sent_to_robot_topics": true,
+  "sample_count": 4844
+}

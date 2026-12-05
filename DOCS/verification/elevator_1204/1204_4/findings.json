@@ -1,0 +1,1174 @@
+{
+  "bag": "/home/koko-chan-nuc/rosbag2_data/1204_4",
+  "arrival": "2026-12-04T21:23:44.296+09:00",
+  "stop": "2026-12-04T21:25:14.704+09:00",
+  "wait_sec": 90.40840315818787,
+  "events": [
+    {
+      "sequence": 84,
+      "event": "amcl_position_step",
+      "stamp_ros": 1796386800.879354,
+      "stamp_unix": 1796386800.8793683,
+      "run_manifest_path": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_6gra_aa9/manifest.json",
+      "status_reason": "入室開始待ち：② 入室開始で開始します",
+      "steady_time_sec": 99261.763922613,
+      "phase": "WAIT_START",
+      "nav_token": 0,
+      "stop_latched": false,
+      "operator_handoff": false,
+      "stop_latching_enabled": true,
+      "cancel_in_progress": false,
+      "reason": null,
+      "session_id": "ab05ffe054d741f38a85b1608108cc34",
+      "shutdown_requested": false,
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.023902248998638242,
+          "stamp_age_sec": 0.03748655319213867,
+          "stamp_progress_age_sec": 0.023902248998638242,
+          "stamp_sec": 1796386800.8418875
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.4113486050046049,
+          "stamp_age_sec": 0.4409196376800537,
+          "stamp_progress_age_sec": 0.4113486050046049,
+          "stamp_sec": 1796386800.4384544
+        }
+      },
+      "door_source_valid": false,
+      "door": "UNKNOWN",
+      "doorway_region": "OUTSIDE",
+      "entry_door_check_once": true,
+      "entry_door_open_committed": false,
+      "exit_door_check_once": true,
+      "exit_door_open_committed": false,
+      "nav_pending": false,
+      "nav_terminal": true,
+      "cancel_state": "NONE",
+      "watchdog_period_sec": 0.1,
+      "watchdog_interval_sec": 0.0984976129984716,
+      "watchdog_max_interval_sec": 0.37378062700736336,
+      "stop_route": {
+        "required": true,
+        "verified": true,
+        "reason": "VERIFIED",
+        "last_verified_age_sec": 0.9767323800042504
+      },
+      "arrival_wait_reasons": [],
+      "tf": {
+        "state": "NOT_CHECKED"
+      },
+      "amcl_covariance_xy_yaw": [
+        0.006287269263310056,
+        0.017564017517238607,
+        0.01364568905048352
+      ],
+      "odom": {
+        "receipt_age_sec": 0.017205341995577328,
+        "stamp_ros": 1796386800.8606284
+      },
+      "imu": {
+        "state": "STOPPED_ESTIMATED",
+        "receipt_age_sec": 0.2216856420127442
+      },
+      "sweep_monitor": {
+        "enabled": false,
+        "record_only": false,
+        "latest_path": null,
+        "last_decision": "NO_DATA",
+        "reject_reason": null,
+        "last_evaluation": null,
+        "receipt_age": null
+      },
+      "physical_stop_verified": false,
+      "previous": [
+        0.12362668903677203,
+        -0.22497640164934382
+      ],
+      "current": [
+        13.500931817600973,
+        -3.844900107900106
+      ],
+      "sample_stamp_ros": 1796386800.8418875,
+      "frame_id": "map"
+    },
+    {
+      "sequence": 231,
+      "event": "phase_transition",
+      "stamp_ros": 1796386956.7008867,
+      "stamp_unix": 1796386956.7009008,
+      "run_manifest_path": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_6gra_aa9/manifest.json",
+      "status_reason": "waypoint到達：2基の開扉を監視して到着かごを待っています",
+      "steady_time_sec": 99417.585455999,
+      "phase": "WAIT_ARRIVAL",
+      "nav_token": 0,
+      "stop_latched": false,
+      "operator_handoff": false,
+      "stop_latching_enabled": true,
+      "cancel_in_progress": false,
+      "reason": null,
+      "session_id": "ab05ffe054d741f38a85b1608108cc34",
+      "shutdown_requested": false,
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.01200625101046171,
+          "stamp_age_sec": 0.0280609130859375,
+          "stamp_progress_age_sec": 0.01200625101046171,
+          "stamp_sec": 1796386956.6728468
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.39862069200898986,
+          "stamp_age_sec": 0.4315469264984131,
+          "stamp_progress_age_sec": 0.39862069200898986,
+          "stamp_sec": 1796386956.2693608
+        }
+      },
+      "door_source_valid": false,
+      "door": "UNKNOWN",
+      "doorway_region": "OUTSIDE",
+      "entry_door_check_once": true,
+      "entry_door_open_committed": false,
+      "exit_door_check_once": true,
+      "exit_door_open_committed": false,
+      "nav_pending": false,
+      "nav_terminal": true,
+      "cancel_state": "NONE",
+      "watchdog_period_sec": 0.1,
+      "watchdog_interval_sec": 0.09976479300530627,
+      "watchdog_max_interval_sec": 0.37378062700736336,
+      "stop_route": {
+        "required": true,
+        "verified": true,
+        "reason": "VERIFIED",
+        "last_verified_age_sec": 0.79624907199468
+      },
+      "arrival_wait_reasons": [],
+      "tf": {
+        "state": "NOT_CHECKED"
+      },
+      "amcl_covariance_xy_yaw": [
+        0.008436585384131945,
+        0.03717493105150993,
+        0.009911065509170335
+      ],
+      "odom": {
+        "receipt_age_sec": 0.007598766009323299,
+        "stamp_ros": 1796386956.6907287
+      },
+      "imu": {
+        "state": "STOPPED_ESTIMATED",
+        "receipt_age_sec": 0.04289373999927193
+      },
+      "sweep_monitor": {
+        "enabled": false,
+        "record_only": false,
+        "latest_path": null,
+        "last_decision": "NO_DATA",
+        "reject_reason": null,
+        "last_evaluation": null,
+        "receipt_age": null
+      },
+      "physical_stop_verified": false,
+      "previous_phase": "WAIT_START"
+    },
+    {
+      "sequence": 277,
+      "event": "bank_arrival_bound",
+      "stamp_ros": 1796387003.408534,
+      "stamp_unix": 1796387003.4085417,
+      "run_manifest_path": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_6gra_aa9/manifest.json",
+      "status_reason": "waypoint到達：2基の開扉を監視して到着かごを待っています",
+      "steady_time_sec": 99464.293097189,
+      "phase": "WAIT_ARRIVAL",
+      "nav_token": 0,
+      "stop_latched": false,
+      "operator_handoff": false,
+      "stop_latching_enabled": true,
+      "cancel_in_progress": false,
+      "reason": null,
+      "session_id": "ab05ffe054d741f38a85b1608108cc34",
+      "shutdown_requested": false,
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.024304542006575502,
+          "stamp_age_sec": 0.03693890571594238,
+          "stamp_progress_age_sec": 0.024304542006575502,
+          "stamp_sec": 1796387003.3716106
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.6060685420088703,
+          "stamp_age_sec": 0.6421103477478027,
+          "stamp_progress_age_sec": 0.6060685420088703,
+          "stamp_sec": 1796387002.7664392
+        }
+      },
+      "door_source_valid": false,
+      "door": "UNKNOWN",
+      "doorway_region": "OUTSIDE",
+      "entry_door_check_once": true,
+      "entry_door_open_committed": false,
+      "exit_door_check_once": true,
+      "exit_door_open_committed": false,
+      "nav_pending": false,
+      "nav_terminal": true,
+      "cancel_state": "NONE",
+      "watchdog_period_sec": 0.1,
+      "watchdog_interval_sec": 0.10086306800076272,
+      "watchdog_max_interval_sec": 0.37378062700736336,
+      "stop_route": {
+        "required": true,
+        "verified": true,
+        "reason": "VERIFIED",
+        "last_verified_age_sec": 0.4061818409973057
+      },
+      "arrival_wait_reasons": [],
+      "tf": {
+        "state": "NOT_CHECKED"
+      },
+      "amcl_covariance_xy_yaw": [
+        0.0008094650135346271,
+        0.0030594874254035176,
+        7.150499306710064e-05
+      ],
+      "odom": {
+        "receipt_age_sec": 0.005762089000199921,
+        "stamp_ros": 1796387003.400652
+      },
+      "imu": {
+        "state": "STOPPED_ESTIMATED",
+        "receipt_age_sec": 0.2514347130054375
+      },
+      "sweep_monitor": {
+        "enabled": false,
+        "record_only": false,
+        "latest_path": null,
+        "last_decision": "NO_DATA",
+        "reject_reason": null,
+        "last_evaluation": null,
+        "receipt_age": null
+      },
+      "physical_stop_verified": false,
+      "selected_id": 2,
+      "geometry_file": "/home/koko-chan-nuc/kuwa_ws2/config/profiles/current_2cars/arrival.local.yaml",
+      "waypoint_file": "/home/koko-chan-nuc/robotbase_ws_renya/maps_waypoints/waypoints/1121way.yaml"
+    },
+    {
+      "sequence": 278,
+      "event": "bank_arrival_selected",
+      "stamp_ros": 1796387003.4125032,
+      "stamp_unix": 1796387003.4125175,
+      "run_manifest_path": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_6gra_aa9/manifest.json",
+      "status_reason": "waypoint到達：2基の開扉を監視して到着かごを待っています",
+      "steady_time_sec": 99464.297073287,
+      "phase": "BANK_APPROACH",
+      "nav_token": 0,
+      "stop_latched": false,
+      "operator_handoff": false,
+      "stop_latching_enabled": true,
+      "cancel_in_progress": false,
+      "reason": null,
+      "session_id": "ab05ffe054d741f38a85b1608108cc34",
+      "shutdown_requested": false,
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.028279374004341662,
+          "stamp_age_sec": 0.04091334342956543,
+          "stamp_progress_age_sec": 0.028279374004341662,
+          "stamp_sec": 1796387003.3716106
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.6100433740066364,
+          "stamp_age_sec": 0.6460847854614258,
+          "stamp_progress_age_sec": 0.6100433740066364,
+          "stamp_sec": 1796387002.7664392
+        }
+      },
+      "door_source_valid": true,
+      "door": "OPEN",
+      "doorway_region": "OUTSIDE",
+      "entry_door_check_once": true,
+      "entry_door_open_committed": false,
+      "exit_door_check_once": true,
+      "exit_door_open_committed": false,
+      "nav_pending": false,
+      "nav_terminal": true,
+      "cancel_state": "NONE",
+      "watchdog_period_sec": 0.1,
+      "watchdog_interval_sec": 0.10086306800076272,
+      "watchdog_max_interval_sec": 0.37378062700736336,
+      "stop_route": {
+        "required": true,
+        "verified": true,
+        "reason": "VERIFIED",
+        "last_verified_age_sec": 0.4101512639899738
+      },
+      "arrival_wait_reasons": [],
+      "tf": {
+        "state": "NOT_CHECKED"
+      },
+      "amcl_covariance_xy_yaw": [
+        0.0008094650135346271,
+        0.0030594874254035176,
+        7.150499306710064e-05
+      ],
+      "odom": {
+        "receipt_age_sec": 0.009728036005981266,
+        "stamp_ros": 1796387003.400652
+      },
+      "imu": {
+        "state": "STOPPED_ESTIMATED",
+        "receipt_age_sec": 0.25539973500417545
+      },
+      "sweep_monitor": {
+        "enabled": false,
+        "record_only": false,
+        "latest_path": null,
+        "last_decision": "NO_DATA",
+        "reject_reason": null,
+        "last_evaluation": null,
+        "receipt_age": null
+      },
+      "physical_stop_verified": false,
+      "selected_id": 2,
+      "source": "door_callback"
+    },
+    {
+      "sequence": 279,
+      "event": "phase_transition",
+      "stamp_ros": 1796387003.4130938,
+      "stamp_unix": 1796387003.4131255,
+      "run_manifest_path": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_6gra_aa9/manifest.json",
+      "status_reason": "EV2の開扉を確認：ドア外の接近点へ移動します",
+      "steady_time_sec": 99464.297680073,
+      "phase": "BANK_APPROACH",
+      "nav_token": 0,
+      "stop_latched": false,
+      "operator_handoff": false,
+      "stop_latching_enabled": true,
+      "cancel_in_progress": false,
+      "reason": null,
+      "session_id": "ab05ffe054d741f38a85b1608108cc34",
+      "shutdown_requested": false,
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.028885883002658375,
+          "stamp_age_sec": 0.04152083396911621,
+          "stamp_progress_age_sec": 0.028885883002658375,
+          "stamp_sec": 1796387003.3716106
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.6106498830049532,
+          "stamp_age_sec": 0.6466922760009766,
+          "stamp_progress_age_sec": 0.6106498830049532,
+          "stamp_sec": 1796387002.7664392
+        }
+      },
+      "door_source_valid": true,
+      "door": "OPEN",
+      "doorway_region": "OUTSIDE",
+      "entry_door_check_once": true,
+      "entry_door_open_committed": false,
+      "exit_door_check_once": true,
+      "exit_door_open_committed": false,
+      "nav_pending": false,
+      "nav_terminal": true,
+      "cancel_state": "NONE",
+      "watchdog_period_sec": 0.1,
+      "watchdog_interval_sec": 0.10086306800076272,
+      "watchdog_max_interval_sec": 0.37378062700736336,
+      "stop_route": {
+        "required": true,
+        "verified": true,
+        "reason": "VERIFIED",
+        "last_verified_age_sec": 0.4107658569992054
+      },
+      "arrival_wait_reasons": [],
+      "tf": {
+        "state": "NOT_CHECKED"
+      },
+      "amcl_covariance_xy_yaw": [
+        0.0008094650135346271,
+        0.0030594874254035176,
+        7.150499306710064e-05
+      ],
+      "odom": {
+        "receipt_age_sec": 0.010342317997128703,
+        "stamp_ros": 1796387003.400652
+      },
+      "imu": {
+        "state": "STOPPED_ESTIMATED",
+        "receipt_age_sec": 0.25601343100424856
+      },
+      "sweep_monitor": {
+        "enabled": false,
+        "record_only": false,
+        "latest_path": null,
+        "last_decision": "NO_DATA",
+        "reject_reason": null,
+        "last_evaluation": null,
+        "receipt_age": null
+      },
+      "physical_stop_verified": false,
+      "previous_phase": "WAIT_ARRIVAL"
+    },
+    {
+      "sequence": 280,
+      "event": "nav_requested",
+      "stamp_ros": 1796387003.7090971,
+      "stamp_unix": 1796387003.709105,
+      "run_manifest_path": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_6gra_aa9/manifest.json",
+      "status_reason": "EV2の開扉を確認：ドア外の接近点へ移動します",
+      "steady_time_sec": 99464.593659874,
+      "phase": "ENTERING",
+      "nav_token": 1,
+      "stop_latched": false,
+      "operator_handoff": false,
+      "stop_latching_enabled": true,
+      "cancel_in_progress": false,
+      "reason": null,
+      "session_id": "ab05ffe054d741f38a85b1608108cc34",
+      "shutdown_requested": false,
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.02012731799914036,
+          "stamp_age_sec": 0.03491950035095215,
+          "stamp_progress_age_sec": 0.02012731799914036,
+          "stamp_sec": 1796387003.674191
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.20609685700037517,
+          "stamp_age_sec": 0.2366178035736084,
+          "stamp_progress_age_sec": 0.20609685700037517,
+          "stamp_sec": 1796387003.4724927
+        }
+      },
+      "door_source_valid": true,
+      "door": "OPEN",
+      "doorway_region": "OUTSIDE",
+      "entry_door_check_once": true,
+      "entry_door_open_committed": false,
+      "exit_door_check_once": true,
+      "exit_door_open_committed": false,
+      "nav_pending": true,
+      "nav_terminal": false,
+      "cancel_state": "NONE",
+      "watchdog_period_sec": 0.1,
+      "watchdog_interval_sec": 0.09901409500162117,
+      "watchdog_max_interval_sec": 0.37378062700736336,
+      "stop_route": {
+        "required": true,
+        "verified": true,
+        "reason": "VERIFIED",
+        "last_verified_age_sec": 0.7067348889977438
+      },
+      "arrival_wait_reasons": [],
+      "tf": {
+        "state": "NOT_CHECKED"
+      },
+      "amcl_covariance_xy_yaw": [
+        0.0009167787219928059,
+        0.0028884720856439117,
+        8.884705362463742e-05
+      ],
+      "odom": {
+        "receipt_age_sec": 0.01682666700799018,
+        "stamp_ros": 1796387003.690645
+      },
+      "imu": {
+        "state": "STOPPED_ESTIMATED",
+        "receipt_age_sec": 0.05128151499957312
+      },
+      "sweep_monitor": {
+        "enabled": false,
+        "record_only": false,
+        "latest_path": null,
+        "last_decision": "NO_DATA",
+        "reject_reason": null,
+        "last_evaluation": null,
+        "receipt_age": null
+      },
+      "physical_stop_verified": false,
+      "x": 2.225052,
+      "y": 10.033521,
+      "mode": "bank_approach",
+      "frame_id": "map",
+      "yaw": 2.831009
+    },
+    {
+      "sequence": 281,
+      "event": "nav_accepted",
+      "stamp_ros": 1796387003.7344198,
+      "stamp_unix": 1796387003.7344267,
+      "run_manifest_path": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_6gra_aa9/manifest.json",
+      "status_reason": "EV2の開扉を確認：ドア外の接近点へ移動します",
+      "steady_time_sec": 99464.618982491,
+      "phase": "BANK_APPROACH",
+      "nav_token": 1,
+      "stop_latched": false,
+      "operator_handoff": false,
+      "stop_latching_enabled": true,
+      "cancel_in_progress": false,
+      "reason": null,
+      "session_id": "ab05ffe054d741f38a85b1608108cc34",
+      "shutdown_requested": false,
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.045453038008417934,
+          "stamp_age_sec": 0.06024575233459473,
+          "stamp_progress_age_sec": 0.045453038008417934,
+          "stamp_sec": 1796387003.674191
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.23142257700965274,
+          "stamp_age_sec": 0.261944055557251,
+          "stamp_progress_age_sec": 0.23142257700965274,
+          "stamp_sec": 1796387003.4724927
+        }
+      },
+      "door_source_valid": true,
+      "door": "OPEN",
+      "doorway_region": "OUTSIDE",
+      "entry_door_check_once": true,
+      "entry_door_open_committed": false,
+      "exit_door_check_once": true,
+      "exit_door_open_committed": false,
+      "nav_pending": false,
+      "nav_terminal": false,
+      "cancel_state": "NONE",
+      "watchdog_period_sec": 0.1,
+      "watchdog_interval_sec": 0.11573014099849388,
+      "watchdog_max_interval_sec": 0.37378062700736336,
+      "stop_route": {
+        "required": true,
+        "verified": true,
+        "reason": "VERIFIED",
+        "last_verified_age_sec": 0.7320885559893213
+      },
+      "arrival_wait_reasons": [],
+      "tf": {
+        "state": "NOT_CHECKED"
+      },
+      "amcl_covariance_xy_yaw": [
+        0.0009167787219928059,
+        0.0028884720856439117,
+        8.884705362463742e-05
+      ],
+      "odom": {
+        "receipt_age_sec": 0.011665929996524937,
+        "stamp_ros": 1796387003.710901
+      },
+      "imu": {
+        "state": "STOPPED_ESTIMATED",
+        "receipt_age_sec": 0.07663990199216641
+      },
+      "sweep_monitor": {
+        "enabled": false,
+        "record_only": false,
+        "latest_path": null,
+        "last_decision": "NO_DATA",
+        "reject_reason": null,
+        "last_evaluation": null,
+        "receipt_age": null
+      },
+      "physical_stop_verified": false,
+      "goal_uuid": "5f917bc8c325471c9d9bcfef7d6ebeee"
+    },
+    {
+      "sequence": 302,
+      "event": "nav_terminal_result",
+      "stamp_ros": 1796387024.293111,
+      "stamp_unix": 1796387024.293128,
+      "run_manifest_path": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_6gra_aa9/manifest.json",
+      "status_reason": "EV2の開扉を確認：ドア外の接近点へ移動します",
+      "steady_time_sec": 99485.177684042,
+      "phase": "BANK_APPROACH",
+      "nav_token": 1,
+      "stop_latched": false,
+      "operator_handoff": false,
+      "stop_latching_enabled": true,
+      "cancel_in_progress": false,
+      "reason": null,
+      "session_id": "ab05ffe054d741f38a85b1608108cc34",
+      "shutdown_requested": false,
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.0018427070026518777,
+          "stamp_age_sec": 0.04323768615722656,
+          "stamp_progress_age_sec": 0.0018427070026518777,
+          "stamp_sec": 1796387024.2499006
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.32424446400546003,
+          "stamp_age_sec": 0.34583234786987305,
+          "stamp_progress_age_sec": 0.32424446400546003,
+          "stamp_sec": 1796387023.947306
+        }
+      },
+      "door_source_valid": true,
+      "door": "CLOSED",
+      "doorway_region": "OUTSIDE",
+      "entry_door_check_once": true,
+      "entry_door_open_committed": false,
+      "exit_door_check_once": true,
+      "exit_door_open_committed": false,
+      "nav_pending": false,
+      "nav_terminal": true,
+      "cancel_state": "NONE",
+      "watchdog_period_sec": 0.1,
+      "watchdog_interval_sec": 0.132754924998153,
+      "watchdog_max_interval_sec": 0.37378062700736336,
+      "stop_route": {
+        "required": true,
+        "verified": true,
+        "reason": "VERIFIED",
+        "last_verified_age_sec": 0.39074811700265855
+      },
+      "arrival_wait_reasons": [],
+      "tf": {
+        "state": "NOT_CHECKED"
+      },
+      "amcl_covariance_xy_yaw": [
+        0.007447301096164871,
+        0.022236826411273114,
+        0.00905272504913702
+      ],
+      "odom": {
+        "receipt_age_sec": 0.004134433998842724,
+        "stamp_ros": 1796387024.2706425
+      },
+      "imu": {
+        "state": "STOPPED_ESTIMATED",
+        "receipt_age_sec": 0.13391287400736474
+      },
+      "sweep_monitor": {
+        "enabled": false,
+        "record_only": false,
+        "latest_path": null,
+        "last_decision": "NO_DATA",
+        "reject_reason": null,
+        "last_evaluation": null,
+        "receipt_age": null
+      },
+      "physical_stop_verified": false,
+      "result_status": 4,
+      "error_code": 0,
+      "error_msg": ""
+    },
+    {
+      "sequence": 303,
+      "event": "phase_transition",
+      "stamp_ros": 1796387024.2961175,
+      "stamp_unix": 1796387024.2961257,
+      "run_manifest_path": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_6gra_aa9/manifest.json",
+      "status_reason": "EV2前へ到達：新鮮な開扉・IMU・静止を再確認中",
+      "steady_time_sec": 99485.180680206,
+      "phase": "WAIT_START",
+      "nav_token": 1,
+      "stop_latched": false,
+      "operator_handoff": false,
+      "stop_latching_enabled": true,
+      "cancel_in_progress": false,
+      "reason": null,
+      "session_id": "ab05ffe054d741f38a85b1608108cc34",
+      "shutdown_requested": false,
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.004836378007894382,
+          "stamp_age_sec": 0.04623079299926758,
+          "stamp_progress_age_sec": 0.004836378007894382,
+          "stamp_sec": 1796387024.2499006
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.32723813501070254,
+          "stamp_age_sec": 0.34882545471191406,
+          "stamp_progress_age_sec": 0.32723813501070254,
+          "stamp_sec": 1796387023.947306
+        }
+      },
+      "door_source_valid": true,
+      "door": "CLOSED",
+      "doorway_region": "OUTSIDE",
+      "entry_door_check_once": true,
+      "entry_door_open_committed": false,
+      "exit_door_check_once": true,
+      "exit_door_open_committed": false,
+      "nav_pending": false,
+      "nav_terminal": true,
+      "cancel_state": "NONE",
+      "watchdog_period_sec": 0.1,
+      "watchdog_interval_sec": 0.132754924998153,
+      "watchdog_max_interval_sec": 0.37378062700736336,
+      "stop_route": {
+        "required": true,
+        "verified": true,
+        "reason": "VERIFIED",
+        "last_verified_age_sec": 0.3937272799958009
+      },
+      "arrival_wait_reasons": [],
+      "tf": {
+        "state": "NOT_CHECKED"
+      },
+      "amcl_covariance_xy_yaw": [
+        0.007447301096164871,
+        0.022236826411273114,
+        0.00905272504913702
+      ],
+      "odom": {
+        "receipt_age_sec": 0.007110417005605996,
+        "stamp_ros": 1796387024.2706425
+      },
+      "imu": {
+        "state": "STOPPED_ESTIMATED",
+        "receipt_age_sec": 0.136888271998032
+      },
+      "sweep_monitor": {
+        "enabled": false,
+        "record_only": false,
+        "latest_path": null,
+        "last_decision": "NO_DATA",
+        "reject_reason": null,
+        "last_evaluation": null,
+        "receipt_age": null
+      },
+      "physical_stop_verified": false,
+      "previous_phase": "BANK_APPROACH"
+    },
+    {
+      "sequence": 390,
+      "event": "phase_transition",
+      "stamp_ros": 1796387114.7014391,
+      "stamp_unix": 1796387114.7014656,
+      "run_manifest_path": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_6gra_aa9/manifest.json",
+      "status_reason": "安全停止要求を保持：BANK_OPEN_RECONFIRM_TIMEOUT（実停止は未確認）",
+      "steady_time_sec": 99575.586020143,
+      "phase": "STOP_LATCHED",
+      "nav_token": 1,
+      "stop_latched": true,
+      "operator_handoff": false,
+      "stop_latching_enabled": true,
+      "cancel_in_progress": false,
+      "reason": "BANK_OPEN_RECONFIRM_TIMEOUT",
+      "session_id": "ab05ffe054d741f38a85b1608108cc34",
+      "shutdown_requested": false,
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.062345872007426806,
+          "stamp_age_sec": 0.07988619804382324,
+          "stamp_progress_age_sec": 0.062345872007426806,
+          "stamp_sec": 1796387114.621585
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.4662300820054952,
+          "stamp_age_sec": 0.48331618309020996,
+          "stamp_progress_age_sec": 0.4662300820054952,
+          "stamp_sec": 1796387114.218155
+        }
+      },
+      "door_source_valid": true,
+      "door": "OPEN",
+      "doorway_region": "OUTSIDE",
+      "entry_door_check_once": true,
+      "entry_door_open_committed": false,
+      "exit_door_check_once": true,
+      "exit_door_open_committed": false,
+      "nav_pending": false,
+      "nav_terminal": true,
+      "cancel_state": "NONE",
+      "watchdog_period_sec": 0.1,
+      "watchdog_interval_sec": 0.09902057399449404,
+      "watchdog_max_interval_sec": 0.37378062700736336,
+      "stop_route": {
+        "required": true,
+        "verified": true,
+        "reason": "VERIFIED",
+        "last_verified_age_sec": 0.19802979700034484
+      },
+      "arrival_wait_reasons": [],
+      "tf": {
+        "state": "NOT_CHECKED"
+      },
+      "amcl_covariance_xy_yaw": [
+        0.00045006539546932345,
+        0.0032387136446061504,
+        5.5031330959156045e-05
+      ],
+      "odom": {
+        "receipt_age_sec": 0.02918069899897091,
+        "stamp_ros": 1796387114.6706421
+      },
+      "imu": {
+        "state": "STOPPED_ESTIMATED",
+        "receipt_age_sec": 0.04393157101003453
+      },
+      "sweep_monitor": {
+        "enabled": false,
+        "record_only": false,
+        "latest_path": null,
+        "last_decision": "NO_DATA",
+        "reject_reason": null,
+        "last_evaluation": null,
+        "receipt_age": null
+      },
+      "physical_stop_verified": false,
+      "previous_phase": "WAIT_START"
+    },
+    {
+      "sequence": 391,
+      "event": "stop_requested",
+      "stamp_ros": 1796387114.7045207,
+      "stamp_unix": 1796387114.7045379,
+      "run_manifest_path": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_6gra_aa9/manifest.json",
+      "status_reason": "安全停止要求を保持：BANK_OPEN_RECONFIRM_TIMEOUT（実停止は未確認）",
+      "steady_time_sec": 99575.589092555,
+      "phase": "STOP_LATCHED",
+      "nav_token": 1,
+      "stop_latched": true,
+      "operator_handoff": false,
+      "stop_latching_enabled": true,
+      "cancel_in_progress": false,
+      "reason": "BANK_OPEN_RECONFIRM_TIMEOUT",
+      "session_id": "ab05ffe054d741f38a85b1608108cc34",
+      "shutdown_requested": false,
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.06541984599607531,
+          "stamp_age_sec": 0.08296060562133789,
+          "stamp_progress_age_sec": 0.06541984599607531,
+          "stamp_sec": 1796387114.621585
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.4693040559941437,
+          "stamp_age_sec": 0.4863905906677246,
+          "stamp_progress_age_sec": 0.4693040559941437,
+          "stamp_sec": 1796387114.218155
+        }
+      },
+      "door_source_valid": true,
+      "door": "OPEN",
+      "doorway_region": "OUTSIDE",
+      "entry_door_check_once": true,
+      "entry_door_open_committed": false,
+      "exit_door_check_once": true,
+      "exit_door_open_committed": false,
+      "nav_pending": false,
+      "nav_terminal": true,
+      "cancel_state": "NONE",
+      "watchdog_period_sec": 0.1,
+      "watchdog_interval_sec": 0.09902057399449404,
+      "watchdog_max_interval_sec": 0.37378062700736336,
+      "stop_route": {
+        "required": true,
+        "verified": true,
+        "reason": "VERIFIED",
+        "last_verified_age_sec": 0.20110469099017791
+      },
+      "arrival_wait_reasons": [],
+      "tf": {
+        "state": "NOT_CHECKED"
+      },
+      "amcl_covariance_xy_yaw": [
+        0.00045006539546932345,
+        0.0032387136446061504,
+        5.5031330959156045e-05
+      ],
+      "odom": {
+        "receipt_age_sec": 0.0012280579976504669,
+        "stamp_ros": 1796387114.7006338
+      },
+      "imu": {
+        "state": "STOPPED_ESTIMATED",
+        "receipt_age_sec": 0.04700762699940242
+      },
+      "sweep_monitor": {
+        "enabled": false,
+        "record_only": false,
+        "latest_path": null,
+        "last_decision": "NO_DATA",
+        "reject_reason": null,
+        "last_evaluation": null,
+        "receipt_age": null
+      },
+      "physical_stop_verified": false
+    },
+    {
+      "sequence": 431,
+      "event": "shutdown_requested",
+      "stamp_ros": 1796387155.7256756,
+      "stamp_unix": 1796387155.7256985,
+      "run_manifest_path": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_6gra_aa9/manifest.json",
+      "status_reason": "安全停止要求を保持：BANK_OPEN_RECONFIRM_TIMEOUT（実停止は未確認）",
+      "steady_time_sec": 99616.610253964,
+      "phase": "STOP_LATCHED",
+      "nav_token": 1,
+      "stop_latched": true,
+      "operator_handoff": false,
+      "stop_latching_enabled": true,
+      "cancel_in_progress": false,
+      "reason": "BANK_OPEN_RECONFIRM_TIMEOUT",
+      "session_id": "ab05ffe054d741f38a85b1608108cc34",
+      "shutdown_requested": true,
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.04136231499433052,
+          "stamp_age_sec": 0.0535893440246582,
+          "stamp_progress_age_sec": 0.04136231499433052,
+          "stamp_sec": 1796387155.6721175
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.2133340609871084,
+          "stamp_age_sec": 0.25529980659484863,
+          "stamp_progress_age_sec": 0.2133340609871084,
+          "stamp_sec": 1796387155.470407
+        }
+      },
+      "door_source_valid": true,
+      "door": "CLOSED",
+      "doorway_region": "OUTSIDE",
+      "entry_door_check_once": true,
+      "entry_door_open_committed": false,
+      "exit_door_check_once": true,
+      "exit_door_open_committed": false,
+      "nav_pending": false,
+      "nav_terminal": true,
+      "cancel_state": "NONE",
+      "watchdog_period_sec": 0.1,
+      "watchdog_interval_sec": 0.10232678199827205,
+      "watchdog_max_interval_sec": 0.37378062700736336,
+      "stop_route": {
+        "required": true,
+        "verified": true,
+        "reason": "VERIFIED",
+        "last_verified_age_sec": 0.12319865799508989
+      },
+      "arrival_wait_reasons": [],
+      "tf": {
+        "state": "NOT_CHECKED"
+      },
+      "amcl_covariance_xy_yaw": [
+        0.00035795994133103193,
+        0.0031798796235307236,
+        7.30901200590803e-05
+      ],
+      "odom": {
+        "receipt_age_sec": 0.008610678996774368,
+        "stamp_ros": 1796387155.7149305
+      },
+      "imu": {
+        "state": "STOPPED_ESTIMATED",
+        "receipt_age_sec": 0.06731152199790813
+      },
+      "sweep_monitor": {
+        "enabled": false,
+        "record_only": false,
+        "latest_path": null,
+        "last_decision": "NO_DATA",
+        "reject_reason": null,
+        "last_evaluation": null,
+        "receipt_age": null
+      },
+      "physical_stop_verified": false,
+      "passive": false
+    },
+    {
+      "sequence": 432,
+      "event": "shutdown_complete",
+      "stamp_ros": 1796387155.7601895,
+      "stamp_unix": 1796387155.7601948,
+      "run_manifest_path": "/home/koko-chan-nuc/kuwa_ws2/records/runs/run_6gra_aa9/manifest.json",
+      "status_reason": "安全停止要求を保持：BANK_OPEN_RECONFIRM_TIMEOUT（実停止は未確認）",
+      "steady_time_sec": 99616.644752689,
+      "phase": "STOP_LATCHED",
+      "nav_token": 1,
+      "stop_latched": true,
+      "operator_handoff": false,
+      "stop_latching_enabled": true,
+      "cancel_in_progress": false,
+      "reason": "BANK_OPEN_RECONFIRM_TIMEOUT",
+      "session_id": "ab05ffe054d741f38a85b1608108cc34",
+      "shutdown_requested": true,
+      "inputs": {
+        "scan": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.07585950799693819,
+          "stamp_age_sec": 0.08808565139770508,
+          "stamp_progress_age_sec": 0.07585950799693819,
+          "stamp_sec": 1796387155.6721175
+        },
+        "pose": {
+          "state": "OK",
+          "valid": true,
+          "receipt_age_sec": 0.24783125398971606,
+          "stamp_age_sec": 0.2897961139678955,
+          "stamp_progress_age_sec": 0.24783125398971606,
+          "stamp_sec": 1796387155.470407
+        }
+      },
+      "door_source_valid": true,
+      "door": "CLOSED",
+      "doorway_region": "OUTSIDE",
+      "entry_door_check_once": true,
+      "entry_door_open_committed": false,
+      "exit_door_check_once": true,
+      "exit_door_open_committed": false,
+      "nav_pending": false,
+      "nav_terminal": true,
+      "cancel_state": "NONE",
+      "watchdog_period_sec": 0.1,
+      "watchdog_interval_sec": 0.10232678199827205,
+      "watchdog_max_interval_sec": 0.37378062700736336,
+      "stop_route": {
+        "required": true,
+        "verified": true,
+        "reason": "VERIFIED",
+        "last_verified_age_sec": 0.1576770269894041
+      },
+      "arrival_wait_reasons": [],
+      "tf": {
+        "state": "NOT_CHECKED"
+      },
+      "amcl_covariance_xy_yaw": [
+        0.00035795994133103193,
+        0.0031798796235307236,
+        7.30901200590803e-05
+      ],
+      "odom": {
+        "receipt_age_sec": 0.04308574600145221,
+        "stamp_ros": 1796387155.7149305
+      },
+      "imu": {
+        "state": "STOPPED_ESTIMATED",
+        "receipt_age_sec": 0.10178505699150264
+      },
+      "sweep_monitor": {
+        "enabled": false,
+        "record_only": false,
+        "latest_path": null,
+        "last_decision": "NO_DATA",
+        "reject_reason": null,
+        "last_evaluation": null,
+        "receipt_age": null
+      },
+      "physical_stop_verified": false,
+      "nav_unresolved": false,
+      "profile_restored": true,
+      "odom_stop_observed": true
+    }
+  ],
+  "navigation_modes": {
+    "bank_approach": 1
+  },
+  "doors_while_waiting": {
+    "2": {
+      "count": 904,
+      "raw_counts": {
+        "CLOSED": 858,
+        "OPEN": 41,
+        "BLOCKED": 5
+      },
+      "confirmed_open_count": 20,
+      "invalid_count": 0,
+      "confirmed_open_times": [
+        "2026-12-04T21:25:10.707+09:00",
+        "2026-12-04T21:25:10.806+09:00",
+        "2026-12-04T21:25:10.906+09:00",
+        "2026-12-04T21:25:11.006+09:00",
+        "2026-12-04T21:25:11.106+09:00",
+        "2026-12-04T21:25:11.206+09:00",
+        "2026-12-04T21:25:13.306+09:00",
+        "2026-12-04T21:25:13.406+09:00",
+        "2026-12-04T21:25:13.506+09:00",
+        "2026-12-04T21:25:13.606+09:00",
+        "2026-12-04T21:25:13.706+09:00",
+        "2026-12-04T21:25:13.806+09:00",
+        "2026-12-04T21:25:13.906+09:00",
+        "2026-12-04T21:25:14.006+09:00",
+        "2026-12-04T21:25:14.106+09:00",
+        "2026-12-04T21:25:14.206+09:00",
+        "2026-12-04T21:25:14.306+09:00",
+        "2026-12-04T21:25:14.406+09:00",
+        "2026-12-04T21:25:14.506+09:00",
+        "2026-12-04T21:25:14.606+09:00"
+      ]
+    },
+    "3": {
+      "count": 904,
+      "raw_counts": {
+        "CLOSED": 1,
+        "BLOCKED": 903
+      },
+      "confirmed_open_count": 0,
+      "invalid_count": 0,
+      "confirmed_open_times": []
+    }
+  },
+  "failed_startup_checks": {
+    "door_open": 89,
+    "body_stopped": 1
+  },
+  "source_checks": {
+    "src/elevator_space_navigation/elevator_space_navigation/elevator_bank_ros.py": {
+      "current": "b61cf3cc1c7e00383c17b8b6ea8e023bca35be45847833c45e0b625ce55de4bb",
+      "recorded": "b61cf3cc1c7e00383c17b8b6ea8e023bca35be45847833c45e0b625ce55de4bb",
+      "matches": true
+    },
+    "src/elevator_space_navigation/elevator_space_navigation/motion_watchdog.py": {
+      "current": "07be51204c387d7eb6a32d9f85e81a1123d85543d78efd59936274a2b6455616",
+      "recorded": "07be51204c387d7eb6a32d9f85e81a1123d85543d78efd59936274a2b6455616",
+      "matches": true
+    },
+    "src/elevator_space_navigation/elevator_space_navigation/lift_cycle_ros.py": {
+      "current": "19a0ea207afa37643cb8ee311b784be3370ad76a51937d8ca94223221ee89183",
+      "recorded": "19a0ea207afa37643cb8ee311b784be3370ad76a51937d8ca94223221ee89183",
+      "matches": true
+    }
+  }
+}

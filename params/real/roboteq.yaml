@@ -9,7 +9,7 @@ roboteq_ros2_driver:
     port: /dev/roboteq
     baud: 230400
     open_loop: false
-    wheel_circumference: 0.6283
+    wheel_circumference: 0.594
     track_width: 0.435
     max_amps: 12.0
     max_rpm: 58

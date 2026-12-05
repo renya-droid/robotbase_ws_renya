@@ -1,0 +1,60 @@
+[
+  {
+    "bag": "1204_1",
+    "before": true,
+    "injected_map_tf_outage": false,
+    "ready": false,
+    "elapsed_sec": 20.017309427261353,
+    "shutdown": "Initial localization timed out: Lookup would require extrapolation into the future.  Requested time 1796376398.006661 but the latest data is at time 1796376397.985553, when looking up transform from frame [robot/lidar_link] to frame [map]",
+    "stop_released": false,
+    "logs": [
+      "Waiting for initial TF and localization scan history...",
+      "Initial localization waiting: TF healthy; confirming stability 0.0/2.0s",
+      "Initial localization waiting: TF healthy; confirming stability 0.0/2.0s",
+      "Initial localization waiting: TF healthy; confirming stability 0.0/2.0s",
+      "Initial localization waiting: TF healthy; confirming stability 0.0/2.0s",
+      "Initial localization waiting: TF healthy; confirming stability 0.0/2.0s",
+      "Initial localization waiting: TF healthy; confirming stability 0.1/2.0s",
+      "Initial localization waiting: Lookup would require extrapolation into the future.  Requested time 1796376392.055926 but the latest data is at time 1796376392.052271, when looking up transform from frame [robot/lidar_link] to frame [map]",
+      "Initial localization waiting: TF healthy; confirming stability 0.2/2.0s",
+      "Initial localization waiting: TF healthy; confirming stability 0.1/2.0s",
+      "Initial localization timed out: Lookup would require extrapolation into the future.  Requested time 1796376398.006661 but the latest data is at time 1796376397.985553, when looking up transform from frame [robot/lidar_link] to frame [map]"
+    ]
+  },
+  {
+    "bag": "1204_1",
+    "before": false,
+    "injected_map_tf_outage": false,
+    "ready": true,
+    "elapsed_sec": 3.0742762088775635,
+    "shutdown": "",
+    "stop_released": true,
+    "logs": [
+      "Waiting for initial TF and localization scan history...",
+      "Initial localization waiting: TF healthy; confirming stability 1.0/2.0s",
+      "Initial TF and localization scan ready"
+    ]
+  },
+  {
+    "bag": "1204_1",
+    "before": false,
+    "injected_map_tf_outage": true,
+    "ready": false,
+    "elapsed_sec": 20.017309427261353,
+    "shutdown": "Initial localization timed out: TF ('map', 'robot/odom') is missing or not updating",
+    "stop_released": false,
+    "logs": [
+      "Waiting for initial TF and localization scan history...",
+      "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+      "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+      "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+      "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+      "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+      "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+      "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+      "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+      "Initial localization waiting: TF ('map', 'robot/odom') is missing or not updating",
+      "Initial localization timed out: TF ('map', 'robot/odom') is missing or not updating"
+    ]
+  }
+]

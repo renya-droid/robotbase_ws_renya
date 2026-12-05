@@ -9,9 +9,10 @@ twist_mux:
         timeout: 0.5
         priority: 254
       teleop:
-        topic: cmd_vel_teleop
+        topic: /cmd_vel_teleop
         timeout: 0.5
-        priority: 100
+        # Manual keyboard control can override every software mux stop.
+        priority: 255
       direct:
         topic: cmd_vel_direct
         timeout: 0.5
